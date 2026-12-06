@@ -46,20 +46,22 @@
 Everything happens in this browser tab. Nothing is sent anywhere except the one Gemini
 call in test 0a, which goes straight from here to Google.</p>
 
-<div class="warn"><strong>About the key.</strong> Type it in below when you run 0a. It lives
-in a variable in this tab and nowhere else. It is never saved, never put in the page source
-and never committed. Close the tab and it is gone. Delete the key in AI Studio when the
-testing is finished.</div>
+<div class="warn"><strong>No API key is ever typed into this page.</strong> This page is
+public. An earlier version asked for the Gemini key here, which was wrong, and that field is
+gone. The key now lives in a Cloudflare Worker secret. This page calls the Worker, the Worker
+calls Google. See <code>worker/README.md</code> in the repo for the three commands that
+deploy it.</div>
 
 <hr>
 
 <h2>Test 0a: can Gemini read a dance into joint angles</h2>
 <p>Decides whether the common case needs zero clicks from you. One API call, about 20
-seconds. Default range is the Hype Boy chorus.</p>
+seconds. Default range is the Hype Boy chorus. Needs the Worker deployed first.</p>
 
 <div class="row">
-  <label style="width:110px">Gemini key</label>
-  <input type="password" id="key" placeholder="paste, not saved" style="flex:1;min-width:240px">
+  <label style="width:110px">Worker URL</label>
+  <input type="text" id="proxy" autocomplete="off" spellcheck="false"
+         placeholder="https://dance-gemini-proxy.your-subdomain.workers.dev" style="flex:1">
 </div>
 <div class="row">
   <label style="width:110px">Model</label>
@@ -157,8 +159,9 @@ rotation toward or away from the camera because that cannot be seen in 2D), and 
 with all ten keys: ${JOINTS.join(", ")}.`;
 
 $("runA").addEventListener("click", async () => {
-  const key = $("key").value.trim();
-  if (!key) { $("statusA").textContent = "Paste a key first."; return; }
+  const proxy = $("proxy").value.trim().replace(/\/$/, "");
+  if (!proxy) { $("statusA").textContent = "Deploy the Worker and paste its URL first."; return; }
+  if (!/^https:\/\//.test(proxy)) { $("statusA").textContent = "The Worker URL must be https."; return; }
   const model = $("model").value.trim() || "gemini-2.5-flash";
   const url = $("url").value.trim();
   const s = Number($("start").value), e = Number($("end").value);
@@ -169,6 +172,7 @@ $("runA").addEventListener("click", async () => {
   $("verdictA").textContent = "Running.";
 
   const body = {
+    model,
     contents: [{ parts: [
       { file_data: { file_uri: url },
         video_metadata: { start_offset: s + "s", end_offset: e + "s" } },
@@ -179,25 +183,24 @@ $("runA").addEventListener("click", async () => {
 
   let txt = "";
   try {
-    const r = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-      { method: "POST",
-        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify(body) });
+    const r = await fetch(proxy, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body) });
     const j = await r.json();
     $("rawA").textContent = JSON.stringify(j, null, 2);
     if (!r.ok) {
       $("statusA").textContent = "HTTP " + r.status;
       $("verdictA").textContent = "0a FAILED at the API call. HTTP " + r.status +
-        "\nRead the raw response. A 400 on the model name means swap the model. A 400 on " +
-        "the file_uri means the video is not public.";
+        "\nRead the raw response. 403 means the Worker rejected this origin. 400 on the " +
+        "model name means swap the model. 400 on the file_uri means the video is not public.";
       $("runA").disabled = false; return;
     }
     txt = j.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
   } catch (err) {
     $("statusA").textContent = "Request failed.";
-    $("verdictA").textContent = "0a FAILED before Google answered: " + err.message +
-      "\nIf this says CORS, the browser route is closed and 0a needs a Worker instead.";
+    $("verdictA").textContent = "0a FAILED before the Worker answered: " + err.message +
+      "\nCheck the Worker URL, and that it was deployed with the secret set.";
     $("runA").disabled = false; return;
   }
 
