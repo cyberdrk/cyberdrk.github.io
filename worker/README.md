@@ -2,19 +2,45 @@
 
 Holds the Gemini API key so the public test page never sees it.
 
-## Deploy
+## Deploy with no terminal, about 6 minutes
 
-```
-cd worker
-npx wrangler login
-npx wrangler secret put GEMINI_API_KEY    # paste the key when prompted
-npx wrangler deploy
-```
+Cloudflare's dashboard does all of this in a browser. Button labels shift between
+redesigns, so each step says what you are looking for rather than only what it is called.
 
-Wrangler prints a URL like `https://dance-gemini-proxy.<subdomain>.workers.dev`.
-Paste that into the Worker URL field at https://cyberdrk.github.io/dance/.
+1. Sign in at dash.cloudflare.com. A free account is enough.
+2. Find **Workers** in the left sidebar, then the button that creates a new Worker. Name it
+   `dance-gemini-proxy` and deploy the starter it gives you. Deploying the placeholder
+   first is normal, you replace the code next.
+3. Open the Worker, find **Edit code**, select everything in the editor, delete it, and
+   paste the whole contents of `index.js` from this folder. Save and deploy.
+4. Go to the Worker's **Settings**, then the section for variables and secrets. Add one.
+   Choose the **secret** type rather than plain text, so the value is encrypted and cannot
+   be read back. Name it exactly `GEMINI_API_KEY` and paste the key as the value. Deploy
+   again so the secret is picked up.
+5. Copy the Worker's URL from the top of its page. It looks like
+   `https://dance-gemini-proxy.<your-subdomain>.workers.dev`.
+6. Paste that URL into the Worker URL field at https://cyberdrk.github.io/dance/ and run
+   test 0a.
 
-## What it enforces, in code
+## Set the real spend ceiling, about 2 minutes
+
+Do this once, in Google Cloud, on the key itself. The Worker cannot enforce it.
+
+1. Open the key from AI Studio, or find it under APIs and Services, then Credentials.
+2. Restrict the key to the Generative Language API only.
+3. Set a daily request quota on that API.
+
+An origin check is not an authentication control, because anything that is not a browser
+can set an Origin header. If the Worker URL ever leaks, this quota is the only thing
+between a stranger and your bill.
+
+## Terminal alternative
+
+If you ever want it: `npx wrangler login`, `npx wrangler secret put GEMINI_API_KEY`,
+`npx wrangler deploy` from this folder. `wrangler.toml` is already here. The dashboard
+route above produces the same Worker.
+
+## What the code enforces
 
 | Rule | Why |
 |---|---|
@@ -26,7 +52,4 @@ Paste that into the Worker URL field at https://cyberdrk.github.io/dance/.
 
 ## What it does not enforce
 
-There is no spend cap in the Worker. An origin check is not an authentication control,
-because an origin header can be set by anything that is not a browser. Set the real
-ceiling at Google: AI Studio, then the key, then restrict it to the Generative Language
-API and set a daily quota. That is the only cap that holds when the Worker URL leaks.
+Spend. See the Google Cloud steps above. That is the cap that holds.
