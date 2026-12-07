@@ -147,6 +147,15 @@
       b.remove();
     }, life);
   }
+  // While the pointer is held, one bubble grows under it. On release it floats away.
+  var grow = null;
+  function setSize(el, x, y, s) {
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    el.style.width = s + "px";
+    el.style.height = s + "px";
+    el.style.margin = -s / 2 + "px 0 0 " + -s / 2 + "px";
+  }
   root.addEventListener("pointerdown", function (e) {
     if (!sea || !layer) return;
     if (e.target.closest("a, button, input, select, textarea, label, summary")) return;
@@ -154,18 +163,39 @@
     hx = Math.round(e.clientX - r.left);
     hy = Math.round(e.clientY - r.top);
     t0 = Date.now();
+    held = null;
     clearInterval(timer);
     timer = setInterval(function () {
       var h = Date.now() - t0;
-      if (h > 260) held = Math.round(Math.min(180, 24 + (h - 260) * 0.12));
-    }, 40);
+      if (h <= 260) return;
+      held = Math.round(Math.min(180, 24 + (h - 260) * 0.12));
+      if (!grow) {
+        grow = document.createElement("span");
+        grow.className = "bub holding";
+        layer.appendChild(grow);
+      }
+      setSize(grow, hx, hy, held);
+    }, 30);
+  });
+  root.addEventListener("pointermove", function (e) {
+    if (!grow) return;
+    var r = root.getBoundingClientRect();
+    hx = Math.round(e.clientX - r.left);
+    hy = Math.round(e.clientY - r.top);
+    setSize(grow, hx, hy, held);
   });
   function up() {
     if (timer === null) return;
     clearInterval(timer);
     timer = null;
-    if (held) bubble("bub big", hx, hy, held, 0, 7200);
-    else
+    if (grow) {
+      var g = grow;
+      grow = null;
+      g.className = "bub big";
+      setTimeout(function () {
+        g.remove();
+      }, 7200);
+    } else
       for (var i = 0; i < 6; i++) {
         var s = 8 + Math.round(Math.random() * 16);
         bubble("bub", Math.round(hx + (Math.random() - 0.5) * 50), Math.round(hy + (Math.random() - 0.5) * 20), s, (i * 0.08).toFixed(2), 3400);
@@ -175,4 +205,47 @@
   ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
     root.addEventListener(ev, up);
   });
+
+  // Photo: hovering (or tapping) steps through the other photos.
+  var photo = document.querySelector(".photo");
+  if (photo) {
+    var imgs = [photo.querySelector(".p1"), photo.querySelector(".p2"), photo.querySelector(".p3")].filter(Boolean);
+    photo.classList.add("js");
+    var step = 0;
+    var cycle = null;
+    var order = function () {
+      return sea ? [imgs[1], imgs[0]].concat(imgs.slice(2)) : imgs;
+    };
+    var show = function () {
+      var o = order();
+      o.forEach(function (im, k) {
+        im.style.opacity = k === step % o.length ? "1" : "0";
+      });
+    };
+    var start = function () {
+      if (cycle) return;
+      step = 1;
+      show();
+      cycle = setInterval(function () {
+        step++;
+        if (step % order().length === 0) step++;
+        show();
+      }, 1800);
+    };
+    var stop = function () {
+      clearInterval(cycle);
+      cycle = null;
+      step = 0;
+      show();
+    };
+    photo.addEventListener("mouseenter", start);
+    photo.addEventListener("mouseleave", stop);
+    photo.addEventListener("click", function () {
+      if (cycle) return;
+      step++;
+      show();
+    });
+    if (seaBtn) seaBtn.addEventListener("click", stop);
+    show();
+  }
 })();

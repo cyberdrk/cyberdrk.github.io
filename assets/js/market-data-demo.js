@@ -75,14 +75,49 @@
     ["1wk", "Weekly"],
     ["1mo", "Monthly"],
   ];
+  // Yahoo Finance sends no CORS headers, so the browser reaches it through public relays.
+  // Each relay is tried against both Yahoo hosts at once and the first good answer wins.
+  // "wrap" relays return {contents: "<the JSON as text>"}.
   var RELAYS = [
-    function (u) {
-      return "https://corsproxy.io/?url=" + encodeURIComponent(u);
+    {
+      name: "allorigins",
+      wrap: true,
+      url: function (u) {
+        return "https://api.allorigins.win/get?url=" + encodeURIComponent(u);
+      },
     },
-    function (u) {
-      return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u);
+    {
+      name: "codetabs",
+      url: function (u) {
+        return "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u);
+      },
+    },
+    {
+      name: "corsproxy",
+      url: function (u) {
+        return "https://corsproxy.io/?url=" + encodeURIComponent(u);
+      },
+    },
+    {
+      name: "allorigins-raw",
+      url: function (u) {
+        return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u);
+      },
+    },
+    {
+      name: "cors.lol",
+      url: function (u) {
+        return "https://api.cors.lol/?url=" + encodeURIComponent(u);
+      },
+    },
+    {
+      name: "thingproxy",
+      url: function (u) {
+        return "https://thingproxy.freeboard.io/fetch/" + u;
+      },
     },
   ];
+  var HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"];
 
   var state = {
     tickers: ["RELIANCE.NS", "^NSEI"],
@@ -242,23 +277,62 @@
       }),
     ]);
   }
-  function fetchJSON(url) {
-    var i = 0;
-    function next() {
-      if (i >= RELAYS.length) return Promise.reject(new Error("All relays failed"));
-      var u = RELAYS[i++](url);
-      return withTimeout(fetch(u, { credentials: "omit" }), 15000)
-        .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
-          return r.json();
-        })
-        .then(function (j) {
-          if (!j || !j.chart || !j.chart.result) throw new Error("No data");
-          return j;
-        })
-        .catch(next);
-    }
-    return next();
+  function anyOf(promises) {
+    return new Promise(function (res, rej) {
+      var left = promises.length;
+      if (!left) rej(new Error("none"));
+      promises.forEach(function (p) {
+        p.then(res, function () {
+          if (--left === 0) rej(new Error("All relays failed"));
+        });
+      });
+    });
+  }
+  function tryRelay(relay, url) {
+    return withTimeout(fetch(relay.url(url), { credentials: "omit", cache: "no-store" }), 12000)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (txt) {
+        var j = JSON.parse(txt);
+        if (relay.wrap) j = JSON.parse(j.contents);
+        if (!j || !j.chart || !j.chart.result || !j.chart.result[0] || !j.chart.result[0].timestamp) throw new Error("No data");
+        return { j: j, relay: relay.name };
+      });
+  }
+  var lastGood = null;
+  try {
+    lastGood = localStorage.getItem("md-relay");
+  } catch (e) {}
+  // path is the part after the host, for example /v8/finance/chart/TCS.NS?range=1y
+  function fetchJSON(path) {
+    var order = RELAYS.slice().sort(function (a, b) {
+      return (b.name === lastGood) - (a.name === lastGood);
+    });
+    // First wave: the two relays most likely to work, on both hosts. Then everything else.
+    var first = order.slice(0, 2);
+    var rest = order.slice(2);
+    var wave = function (rs) {
+      var ps = [];
+      rs.forEach(function (r) {
+        HOSTS.forEach(function (h) {
+          ps.push(tryRelay(r, h + path));
+        });
+      });
+      return anyOf(ps);
+    };
+    return wave(first)
+      .catch(function () {
+        return wave(rest);
+      })
+      .then(function (hit) {
+        lastGood = hit.relay;
+        try {
+          localStorage.setItem("md-relay", hit.relay);
+        } catch (e) {}
+        return hit.j;
+      });
   }
 
   var xlsxReady = null;
@@ -352,13 +426,7 @@
           chain = chain.then(function () {
             status("Fetching " + t + " (" + (n + 1) + " of " + tickers.length + ")…");
             var url =
-              "https://query1.finance.yahoo.com/v8/finance/chart/" +
-              encodeURIComponent(t) +
-              "?range=" +
-              state.period +
-              "&interval=" +
-              state.interval +
-              "&includeAdjustedClose=true";
+              "/v8/finance/chart/" + encodeURIComponent(t) + "?range=" + state.period + "&interval=" + state.interval + "&includeAdjustedClose=true";
             return fetchJSON(url)
               .then(function (j) {
                 results.push({ t: t, d: rowsFrom(j, price) });
@@ -371,7 +439,14 @@
         return chain;
       })
       .then(function () {
-        if (!results.length) throw new Error("No data came back. The free relay may be busy. Try again in a minute, or use the Python script.");
+        if (!results.length) {
+          openScript();
+          throw new Error(
+            "None of the " +
+              RELAYS.length +
+              " public relays answered just now, so the browser could not reach Yahoo Finance. The Python script below gets the same data in Google Colab, for every ticker and field."
+          );
+        }
         var wb = XLSX.utils.book_new();
         var used = {};
         results.forEach(function (r) {
@@ -441,6 +516,10 @@
     c.hidden = !c.hidden;
     this.textContent = c.hidden ? "Show the Python script" : "Hide the Python script";
   });
+  function openScript() {
+    $("md-code").hidden = false;
+    $("md-show").textContent = "Hide the Python script";
+  }
   $("md-copy").addEventListener("click", function () {
     var b = this;
     var done = function () {
