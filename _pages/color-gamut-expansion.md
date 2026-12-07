@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: v7project
 title: Colour Gamut Expansion
 permalink: /projects/color-gamut-expansion/
 description: Making HD content use the full colour range of a UHD screen. Research internship, Imaging Systems Lab, Changwon National University, South Korea, 2018.

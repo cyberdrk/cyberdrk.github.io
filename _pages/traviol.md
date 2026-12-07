@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: v7project
 title: TraViol
 permalink: /projects/traviol/
 description: Automatic traffic-violation detection from one roadside camera. Electronics in Service to Society project, VJTI Mumbai, 2018.
