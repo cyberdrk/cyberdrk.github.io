@@ -1,7 +1,7 @@
 ---
 layout: about
 title: About
-permalink: /
+permalink: /old/
 subtitle: Investment Professional, Private Credit · IIM Calcutta '24 (Aditya Birla Scholar) · VJTI '19
 
 # To add a photo: upload it as assets/img/prof_pic.jpg, then uncomment the profile block below.
