@@ -1,0 +1,343 @@
+---
+---
+
+// Project pages in the v7 look: one column, no boxes, the same type and colours as the home page.
+// The demos' own styles (_gamut, _traviol) read the variables below.
+
+:root {
+  --global-text-color: #16384a;
+  --global-text-color-light: #4a5a63;
+  --global-theme-color: #12506a;
+  --global-hover-text-color: #0b2434;
+  --global-code-bg-color: rgba(255, 255, 255, 0.6);
+  --ocean-glass: rgba(255, 255, 255, 0.55);
+  --ocean-border: rgba(11, 36, 52, 0.14);
+  --ocean-line: rgba(11, 36, 52, 0.12);
+  --ocean-shadow: rgba(11, 36, 52, 0.12);
+}
+html[data-theme="dark"] {
+  --global-text-color: #dce8ec;
+  --global-text-color-light: #a9bac2;
+  --global-theme-color: #8fd0dc;
+  --global-hover-text-color: #ffffff;
+  --global-code-bg-color: rgba(255, 255, 255, 0.06);
+  --ocean-glass: rgba(255, 255, 255, 0.05);
+  --ocean-border: rgba(255, 255, 255, 0.14);
+  --ocean-line: rgba(255, 255, 255, 0.12);
+  --ocean-shadow: rgba(0, 0, 0, 0.3);
+}
+
+@import "gamut";
+@import "traviol";
+
+.v7top {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 28px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  justify-content: space-between;
+}
+.v7top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+}
+.v7top-links > a {
+  font-size: 15px;
+  color: #12506a;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.v7top-links > a:hover,
+.v7top-links > a:focus-visible {
+  background: rgba(18, 80, 106, 0.08);
+}
+.v7main {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px 48px;
+  color: var(--global-text-color);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.v7title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #0b2434;
+}
+.v7lead {
+  margin: 10px 0 0;
+  max-width: 720px;
+  font-size: 16px;
+  color: var(--global-text-color-light);
+}
+.v7content {
+  margin-top: 24px;
+}
+.v7content h2,
+.v7content h3,
+.v7content h4 {
+  color: #12506a;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.v7content h2,
+.v7content h4 {
+  display: inline-block;
+  margin: 28px 0 10px -14px;
+  padding: 4px 14px 5px;
+  border-radius: 10px;
+  font-size: 20px;
+  background: linear-gradient(
+    115deg,
+    rgba(150, 222, 226, 0.55),
+    rgba(198, 240, 236, 0.6) 28%,
+    rgba(182, 222, 244, 0.6) 52%,
+    rgba(204, 242, 230, 0.6) 76%,
+    rgba(160, 226, 232, 0.55)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+}
+.v7content h3 {
+  font-size: 17px;
+  margin: 22px 0 6px;
+}
+.v7content p,
+.v7content li {
+  max-width: 760px;
+}
+.v7content a {
+  color: #12506a;
+  text-underline-offset: 3px;
+}
+.v7content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.v7content code {
+  background: var(--global-code-bg-color);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.92em;
+}
+.v7content table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 15px;
+}
+.v7content th,
+.v7content td {
+  text-align: left;
+  padding: 8px 10px;
+  border-top: 1px solid var(--ocean-line);
+  vertical-align: top;
+}
+
+// Sections: no white boxes, a thin rule between them.
+.v7content .ocean-section {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--ocean-line);
+  border-radius: 0;
+  padding: 8px 0 20px;
+  margin: 0 0 8px;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+.v7content .ocean-section:hover {
+  box-shadow: none;
+  transform: none;
+}
+.v7content .ocean-section::after {
+  display: none;
+}
+
+.theme-dark .v7title {
+  color: #eef6f6;
+}
+.theme-dark .v7content h2,
+.theme-dark .v7content h4 {
+  color: #8fd0dc;
+  background: linear-gradient(
+    115deg,
+    rgba(143, 208, 220, 0.2),
+    rgba(120, 200, 210, 0.12) 40%,
+    rgba(150, 200, 240, 0.18) 70%,
+    rgba(143, 220, 200, 0.16)
+  );
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.theme-dark .v7content h3,
+.theme-dark .v7content a,
+.theme-dark .v7top-links > a {
+  color: #8fd0dc;
+}
+
+// Market data downloader
+.md-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 8px;
+}
+.md-step h3 {
+  margin: 0 0 8px;
+}
+.md-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.md-chip {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 80, 106, 0.25);
+  background: rgba(255, 255, 255, 0.6);
+  color: #16384a;
+  cursor: pointer;
+  min-height: 36px;
+}
+.md-chip[aria-pressed="true"] {
+  background: #12506a;
+  border-color: #12506a;
+  color: #fff;
+}
+.md-chip:focus-visible,
+.md-btn:focus-visible,
+.md-input:focus-visible {
+  outline: 2px solid #5fb3c2;
+  outline-offset: 2px;
+}
+.md-group {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--global-text-color-light);
+}
+.md-add {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.md-input {
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(18, 80, 106, 0.25);
+  background: rgba(255, 255, 255, 0.8);
+  color: #16384a;
+  min-width: 0;
+  flex: 1 1 220px;
+}
+.md-btn {
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid #12506a;
+  background: transparent;
+  color: #12506a;
+  cursor: pointer;
+  min-height: 40px;
+}
+.md-btn.primary {
+  background: #0b2434;
+  border-color: #0b2434;
+  color: #fff;
+}
+.md-btn:disabled {
+  opacity: 0.55;
+  cursor: progress;
+}
+.md-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.md-status {
+  font-size: 14px;
+  color: var(--global-text-color-light);
+  margin: 8px 0 0;
+}
+.md-status.err {
+  color: #a3352a;
+}
+.md-code {
+  position: relative;
+  margin-top: 10px;
+}
+.md-code pre {
+  margin: 0;
+  max-height: 340px;
+  overflow: auto;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #0b2434;
+  color: #dce8ec;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.md-code .md-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0b2434;
+  border-color: transparent;
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 13px;
+}
+.md-preview {
+  overflow-x: auto;
+  margin-top: 12px;
+}
+.md-preview table {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.md-preview td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.theme-dark .md-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #dce8ec;
+}
+.theme-dark .md-chip[aria-pressed="true"] {
+  background: #8fd0dc;
+  border-color: #8fd0dc;
+  color: #0b2434;
+}
+.theme-dark .md-input {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #dce8ec;
+}
+.theme-dark .md-btn {
+  border-color: #8fd0dc;
+  color: #8fd0dc;
+}
+.theme-dark .md-btn.primary {
+  background: #8fd0dc;
+  color: #0b2434;
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      {{ page.title }}
+      · Dipti R. Kulkarni
+    </title>
+    <meta name="description" content="{{ page.description | escape }}">
+    <meta property="og:title" content="{{ page.title }} · Dipti R. Kulkarni">
+    <meta property="og:description" content="{{ page.description | escape }}">
+    <link rel="icon" href="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png">
+    {% include v7-fonts.html %}
+    <link rel="stylesheet" href="{{ '/assets/v7/v7.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/v7/v7-projects.css' | relative_url }}">
+  </head>
+  <body>
+    <div
+      class="pg"
+      style="font-family: Inter, -apple-system, BlinkMacSystemFont, sans-serif; background: radial-gradient(55% 28% at 12% 6%, rgba(206, 242, 242, 0.85), transparent 70%), radial-gradient(45% 26% at 88% 14%, rgba(204, 234, 242, 0.9), transparent 70%), radial-gradient(50% 30% at 22% 48%, rgba(196, 238, 230, 0.75), transparent 70%), radial-gradient(45% 30% at 84% 62%, rgba(208, 232, 242, 0.8), transparent 70%), radial-gradient(50% 25% at 30% 88%, rgba(200, 236, 236, 0.7), transparent 70%), linear-gradient(rgb(245, 251, 251) 0%, rgb(234, 246, 246) 50%, rgb(221, 239, 241) 100%);"
+    >
+      {% include v7-sea.html %}
+      <div class="theme">
+        <header class="v7top">
+          <a class="who" href="{{ '/' | relative_url }}"
+            ><img class="av" src="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" alt="" width="30" height="30">Dipti R. Kulkarni</a
+          >
+          <nav class="v7top-links" aria-label="Site">
+            <a href="{{ '/#projects' | relative_url }}">All projects</a>
+            <button type="button" class="seabtn" aria-pressed="false">Sea mode off</button>
+            <button type="button" class="seabtn" aria-pressed="false">Dark mode off</button>
+          </nav>
+        </header>
+        <main class="v7main">
+          <h1 class="v7title">{{ page.title }}</h1>
+          {% if page.description %}
+            <p class="v7lead">{{ page.description }}</p>
+          {% endif %}
+          <div class="v7content">{{ content }}</div>
+        </main>
+        {% include v7-foot.html %}
+      </div>
+      <div class="bub-layer" aria-hidden="true"></div>
+    </div>
+    <script src="{{ '/assets/js/v7.js' | relative_url }}"></script>
+  </body>
+</html>
