@@ -92,8 +92,13 @@ failed and Gemini drops to finding timestamps only.</p>
 <hr>
 
 <h2>Test 0b: does tab capture feed MediaPipe</h2>
-<p>Decides whether link paste survives on the accurate route. No key needed. Half a day in
-the plan, about two minutes in practice.</p>
+<p>Two things, split, because they need different browsers.</p>
+<p><strong>0b-pose</strong> asks whether the pose model runs well enough on this machine.
+Choose a video file. Works in any browser, including Safari and Firefox.</p>
+<p><strong>0b-capture</strong> asks whether a shared tab can feed the model, which is what
+keeps link paste alive on the accurate route. Chromium only: Chrome, Edge, Brave, Arc or
+Opera. Safari and Firefox accept the call and return no audio track, so the beat grid has
+nothing to read and this half cannot pass there.</p>
 
 <ol>
   <li>Open a dance clip in another tab and pause it at the start.</li>
@@ -105,7 +110,12 @@ the plan, about two minutes in practice.</p>
 </ol>
 
 <div class="row">
-  <button id="startB" disabled>Start capture</button>
+  <label for="fileB" style="width:110px">0b-pose</label>
+  <input type="file" id="fileB" accept="video/*" disabled>
+</div>
+<div class="row">
+  <label style="width:110px">0b-capture</label>
+  <button id="startB" disabled>Start tab capture</button>
   <button id="stopB" disabled>Stop and show verdict</button>
   <span id="statusB" class="muted">Loading the pose model.</span>
 </div>
@@ -294,6 +304,7 @@ function drawFigures(poses) {
 const canvas = $("out"), ctx = canvas.getContext("2d");
 let landmarker = null, stream = null, video = null, running = false, drawer = null;
 let frames = 0, confSum = 0, goodFrames = 0, poseFrames = 0, t0 = 0;
+let sourceMode = "capture";
 
 const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
                   "pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
@@ -322,6 +333,7 @@ try {
     ? "Model ready on GPU."
     : "Model ready on CPU. No WebGL here, so the frame rate will read low.";
   $("startB").disabled = false;
+  $("fileB").disabled = false;
 } catch (err) {
   $("statusB").textContent = "Model failed to load.";
   $("m-delegate").textContent = "failed";
@@ -329,7 +341,39 @@ try {
     "\nThis is a network or browser problem rather than a design problem.";
 }
 
+$("fileB").addEventListener("change", async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  sourceMode = "file";
+  stream = null;
+  $("m-audio").textContent = "not applicable, file mode";
+
+  video = document.createElement("video");
+  video.src = URL.createObjectURL(file);
+  video.muted = true;
+  video.playsInline = true;
+  try { await video.play(); }
+  catch (err) {
+    $("statusB").textContent = "The browser would not play that file.";
+    $("verdictB").textContent = "0b-pose FAILED to decode the file: " + err.message +
+      "\nTry an mp4. A codec this browser cannot decode is a file problem, not a pose problem.";
+    return;
+  }
+
+  canvas.width = video.videoWidth || 1280;
+  canvas.height = video.videoHeight || 720;
+  $("m-size").textContent = canvas.width + " by " + canvas.height;
+  video.addEventListener("ended", stopAll);
+
+  frames = confSum = goodFrames = poseFrames = 0;
+  t0 = performance.now(); running = true;
+  $("startB").disabled = true; $("fileB").disabled = true; $("stopB").disabled = false;
+  $("statusB").textContent = "Reading the file. Let it run, or press Stop.";
+  loop();
+});
+
 $("startB").addEventListener("click", async () => {
+  sourceMode = "capture";
   try {
     stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
   } catch (err) {
@@ -337,7 +381,8 @@ $("startB").addEventListener("click", async () => {
     $("verdictB").textContent = "0b FAILED at capture. " + err.name + ": " + err.message;
     return;
   }
-  $("m-audio").textContent = stream.getAudioTracks().length > 0 ? "yes" : "NO, retick the box";
+  const audioOk = stream.getAudioTracks().length > 0;
+  $("m-audio").textContent = audioOk ? "yes" : "NO, not supported or box unticked";
 
   video = document.createElement("video");
   video.srcObject = stream; video.muted = true;
@@ -349,7 +394,7 @@ $("startB").addEventListener("click", async () => {
 
   frames = confSum = goodFrames = poseFrames = 0;
   t0 = performance.now(); running = true;
-  $("startB").disabled = true; $("stopB").disabled = false;
+  $("startB").disabled = true; $("fileB").disabled = true; $("stopB").disabled = false;
   $("statusB").textContent = "Capturing. Play the clip now.";
   loop();
 });
@@ -386,9 +431,10 @@ function loop() {
 function stopAll() {
   if (!running) return;
   running = false;
-  $("stopB").disabled = true; $("startB").disabled = false;
+  $("stopB").disabled = true; $("startB").disabled = false; $("fileB").disabled = false;
   $("statusB").textContent = "Stopped.";
   if (stream) stream.getTracks().forEach(t => t.stop());
+  if (video && !stream) { video.pause(); }
 
   const secs = (performance.now() - t0) / 1000;
   const fps = frames / secs;
@@ -396,20 +442,30 @@ function stopAll() {
   const good = frames ? goodFrames / frames : 0;
   const audio = $("m-audio").textContent === "yes";
 
+  const fileMode = sourceMode === "file";
   const checks = [
-    ["Ran for at least 30 seconds", secs >= 30, secs.toFixed(0) + "s"],
+    ["Ran for at least " + (fileMode ? 10 : 30) + " seconds", secs >= (fileMode ? 10 : 30),
+      secs.toFixed(0) + "s"],
     ["Processing rate above 20 fps", fps > 20, fps.toFixed(1) + " fps on " + delegateUsed],
     ["Mean joint confidence above 85%", conf > 0.85, pct(conf)],
-    ["All 33 joints on over 80% of frames", good > 0.80, pct(good)],
-    ["Tab audio shared", audio, audio ? "yes" : "no"]
+    ["All 33 joints on over 80% of frames", good > 0.80, pct(good)]
   ];
+  if (!fileMode) checks.push(["Tab audio shared", audio, audio ? "yes" : "no"]);
+
   const passed = checks.filter(c => c[1]).length;
-  const head = passed === 5 ? "0b PASSES. Tab capture plus link paste works here."
-             : passed >= 3  ? "0b PARTIAL. Usable, with the failing rows to fix."
-             :                "0b FAILS on this machine. Fall back to upload only.";
+  const label = fileMode ? "0b-pose" : "0b-capture";
+  const head = passed === checks.length
+      ? label + " PASSES."
+      : passed >= checks.length - 1
+        ? label + " PARTIAL. Usable, with the failing rows to fix."
+        : label + " FAILS on this machine.";
+  const tail = fileMode
+    ? "\n\nThis says the pose model runs here. It says nothing about tab capture, " +
+      "which needs Chrome, Edge, Brave, Arc or Opera."
+    : "";
   $("verdictB").textContent = head + "\n\n" +
     checks.map(c => (c[1] ? "PASS  " : "FAIL  ") + c[0] + "   " + c[2]).join("\n") +
-    "\n\nPaste this whole block back into the chat.";
+    tail + "\n\nPaste this whole block back into the chat.";
 }
 </script>
 </body>
