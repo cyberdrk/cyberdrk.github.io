@@ -1,0 +1,2641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dipti R. Kulkarni</title>
+    <meta
+      name="description"
+      content="Dipti R. Kulkarni: investment professional in private markets at Nixa Asset Management, IIM Calcutta MBA, former engineer in robotics, AI and cloud."
+    />
+    <meta property="og:title" content="Dipti R. Kulkarni" />
+    <meta
+      property="og:description"
+      content="Investment professional in private markets. IIM Calcutta MBA. Former engineer in robotics, AI and cloud."
+    />
+    <meta property="og:image" content="https://cyberdrk.github.io/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" />
+    <meta property="og:url" content="https://cyberdrk.github.io/" />
+    <link rel="icon" href="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <style>
+      body {
+        margin: 0;
+      }
+      .pg {
+        position: relative;
+        overflow: hidden;
+        color: #0b2434;
+        min-width: 0;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pg a {
+        color: inherit;
+      }
+      .pg main,
+      .pg nav,
+      .pg footer {
+        position: relative;
+        z-index: 1;
+      }
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 40px;
+      }
+      .kick {
+        margin: 0 0 14px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      .lede {
+        font-size: 19px;
+        line-height: 1.65;
+        max-width: 620px;
+      }
+      .rule {
+        height: 1px;
+        background: currentColor;
+        opacity: 0.16;
+        border: 0;
+        margin: 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 46px;
+        padding: 0 22px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+      }
+      .btn-ink {
+        background: #0b2434;
+        color: #f4fafa !important;
+      }
+      .btn-line {
+        border: 1px solid currentColor;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.62);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 18px;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      .deep {
+        background: rgba(8, 30, 44, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        color: #eef6f6;
+      }
+      .nav {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 30px 40px 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        text-decoration: none;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px;
+        font-size: 15px;
+      }
+      .tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        text-decoration: none;
+        opacity: 0.78;
+      }
+      .tab:hover {
+        opacity: 1;
+      }
+      .tab.on {
+        opacity: 1;
+        box-shadow: inset 0 -1px 0 currentColor;
+      }
+      .tab::before {
+        content: "";
+        position: absolute;
+        top: -12px;
+        left: 50%;
+        width: 20px;
+        height: 16px;
+        margin-left: -10px;
+        background: url("/assets/img/v7/b4f12fe611abaaae2d2818c234be09cc.svg") no-repeat;
+        background-size: 20px 16px;
+        background-position: center 20px;
+        transition: background-position 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        pointer-events: none;
+        opacity: 0.8;
+      }
+      .sea-on .tab:hover::before {
+        background-position: center 0;
+      }
+      .seabtn {
+        margin-left: 8px;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(11, 36, 52, 0.3);
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .sea-on,
+      .sea-on * {
+        cursor:
+          url("/assets/img/v7/5d5772ff3b09703ca410c9d953ef5567.svg") 16 3,
+          auto;
+      }
+      .sea-on:active,
+      .sea-on:active * {
+        cursor:
+          url("/assets/img/v7/735680e3393f2357e949625e713665b2.svg") 16 3,
+          auto;
+      }
+      .light-off {
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 900px;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.55;
+        background: radial-gradient(40% 30% at 20% 10%, rgba(255, 255, 255, 0.9), transparent 70%),
+          radial-gradient(30% 25% at 80% 5%, rgba(255, 255, 255, 0.7), transparent 70%),
+          radial-gradient(35% 20% at 55% 30%, rgba(255, 255, 255, 0.5), transparent 70%);
+        animation: drift 28s ease-in-out infinite alternate;
+      }
+      @keyframes drift {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(-40px, 18px, 0);
+        }
+      }
+      .lines {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        width: 100%;
+        height: 100%;
+      }
+      .life {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        color: rgba(11, 36, 52, 0.09);
+      }
+      .life svg {
+        position: absolute;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        animation: float 22s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        0% {
+          transform: translateY(0);
+        }
+        100% {
+          transform: translateY(-24px);
+        }
+      }
+      .num {
+        line-height: 1;
+        letter-spacing: -0.01em;
+      }
+      .honour {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 6px 28px;
+        padding: 22px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.14);
+      }
+      .honour:last-child {
+        border-bottom: 1px solid rgba(11, 36, 52, 0.14);
+      }
+      .chip {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      @media (max-width: 680px) {
+        .wrap,
+        .nav {
+          padding-left: 20px;
+          padding-right: 20px;
+        }
+        .honour {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .light,
+        .life svg,
+        .bub,
+        .tab::before {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+      .bub-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .bub {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 7%, rgba(255, 255, 255, 0) 20%),
+          conic-gradient(
+            from 30deg,
+            rgba(255, 170, 210, 0.28),
+            rgba(150, 210, 255, 0.28),
+            rgba(170, 255, 220, 0.28),
+            rgba(255, 236, 170, 0.28),
+            rgba(255, 170, 210, 0.28)
+          );
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+          inset 0 0 14px rgba(255, 255, 255, 0.55),
+          0 2px 10px rgba(10, 31, 51, 0.12);
+        opacity: 0;
+        animation:
+          bub-rise 2.8s ease-out forwards,
+          bub-iri 5s linear infinite;
+      }
+      .bub.big {
+        animation:
+          bub-float 7s ease-in forwards,
+          bub-iri 5s linear infinite;
+        opacity: 1;
+      }
+      .bub.holding {
+        opacity: 1;
+        animation:
+          bub-iri 5s linear infinite,
+          bub-wobble 1.6s ease-in-out infinite;
+      }
+      @keyframes bub-rise {
+        0% {
+          transform: translate(0, 0) scale(0.5);
+          opacity: 0;
+        }
+        15% {
+          opacity: 1;
+        }
+        100% {
+          transform: translate(14px, -280px) scale(1);
+          opacity: 0;
+        }
+      }
+      @keyframes bub-float {
+        0% {
+          transform: translate(0, 0);
+        }
+        35% {
+          transform: translate(-26px, -500px);
+        }
+        70% {
+          transform: translate(18px, -1100px);
+        }
+        100% {
+          transform: translate(-10px, -1700px);
+          opacity: 0.15;
+        }
+      }
+      @keyframes bub-iri {
+        to {
+          filter: hue-rotate(360deg);
+        }
+      }
+      @keyframes bub-wobble {
+        0%,
+        100% {
+          border-radius: 50%;
+        }
+        50% {
+          border-radius: 47% 53% 51% 49%;
+        }
+      }
+      .drift {
+        display: none;
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        color: #1b5e78;
+      }
+      .sea-on .drift {
+        display: block;
+      }
+      .dr {
+        position: absolute;
+        left: 0;
+        opacity: 0.55;
+      }
+      .dr svg {
+        display: block;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dr.swim {
+        animation: swim linear infinite;
+      }
+      .dr.swimb {
+        animation: swimb linear infinite;
+      }
+      .dr.swimb svg {
+        transform: scaleX(-1);
+      }
+      .dr.bob {
+        left: auto;
+        animation: bob ease-in-out infinite alternate;
+      }
+      .dr.bob:nth-of-type(odd) {
+        right: 6%;
+      }
+      .dr.bob:nth-of-type(even) {
+        left: 5%;
+      }
+      @keyframes swim {
+        0% {
+          transform: translate(110vw, 0);
+        }
+        50% {
+          transform: translate(45vw, -24px);
+        }
+        100% {
+          transform: translate(-20vw, 0);
+        }
+      }
+      @keyframes swimb {
+        0% {
+          transform: translate(-20vw, 0);
+        }
+        50% {
+          transform: translate(45vw, 22px);
+        }
+        100% {
+          transform: translate(110vw, 0);
+        }
+      }
+      @keyframes bob {
+        0% {
+          transform: translateY(0) rotate(-4deg);
+        }
+        100% {
+          transform: translateY(-40px) rotate(4deg);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .dr {
+          animation: none !important;
+        }
+      }
+
+      .pg {
+        font-size: 17px;
+        line-height: 1.7;
+        color: #0b2434;
+      }
+      .wrap {
+        max-width: 880px;
+      }
+      .nav {
+        max-width: 880px;
+      }
+      .kick {
+        margin: 0 0 10px;
+        font-size: 14px;
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        opacity: 1;
+        color: #4a5a63;
+      }
+      .pg footer .kick {
+        color: #cfe6e8;
+      }
+      .lede {
+        font-size: 17px;
+        line-height: 1.7;
+        max-width: 600px;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 16px;
+      }
+      .panel {
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 20px;
+        padding: 44px 44px 40px;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      .panel .glass {
+        background: transparent;
+        border: 1px solid rgba(11, 36, 52, 0.12);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+      .tab::after {
+        content: none;
+      }
+      @media (max-width: 680px) {
+        .panel {
+          padding: 28px 22px;
+        }
+      }
+
+      .panel {
+        padding: 32px 34px 30px;
+      }
+      .glass.card {
+        padding: 28px 30px;
+      }
+      .logo {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        border: 1px solid rgba(11, 36, 52, 0.12);
+        background: #fff;
+        object-fit: contain;
+        flex: none;
+        display: block;
+      }
+      .logo.sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 7px;
+      }
+      .mono {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        color: #12506a;
+        background: #eaf3f5;
+      }
+      .num {
+        color: #12506a;
+      }
+      .type {
+        display: inline-block;
+        clip-path: inset(0 100% 0 0);
+        animation: typing 1.1s steps(24, end) 0.15s forwards;
+      }
+      .caret {
+        display: inline-block;
+        width: 2px;
+        height: 0.85em;
+        margin-left: 4px;
+        vertical-align: -1px;
+        background: currentColor;
+        animation:
+          blink 0.7s steps(1) 4,
+          caretgone 0s 2.9s forwards;
+      }
+      @keyframes typing {
+        to {
+          clip-path: inset(0 0 0 0);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes caretgone {
+        to {
+          opacity: 0;
+        }
+      }
+      .row7 {
+        display: grid;
+        grid-template-columns: 44px 1fr auto;
+        gap: 4px 18px;
+        align-items: start;
+        padding: 18px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .row7:first-of-type {
+        border-top: 0;
+      }
+      .hrow {
+        display: grid;
+        grid-template-columns: 36px 92px 1fr;
+        gap: 4px 16px;
+        align-items: start;
+        padding: 16px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .yr {
+        font-size: 16px;
+        font-weight: 500;
+        color: #2c3e48;
+        padding-top: 6px;
+      }
+      .contact-h {
+        position: relative;
+        display: inline-block;
+        margin: 0;
+      }
+      .flip {
+        display: inline-grid;
+        margin: 0;
+        font-weight: 500;
+        font-size: 22px;
+        line-height: 1.3;
+        perspective: 400px;
+      }
+      .flip span {
+        grid-area: 1/1;
+        transition:
+          transform 0.5s ease,
+          opacity 0.4s ease;
+        backface-visibility: hidden;
+      }
+      .flip .f2 {
+        opacity: 0;
+        transform: rotateX(90deg);
+      }
+      .sea-on .contact-h:hover .f1 {
+        opacity: 0;
+        transform: rotateX(-90deg);
+      }
+      .sea-on .contact-h:hover .f2 {
+        opacity: 1;
+        transform: none;
+      }
+      .sub {
+        position: absolute;
+        left: 100%;
+        bottom: -6px;
+        margin-left: 18px;
+        width: 96px;
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.3s ease;
+        pointer-events: none;
+        color: #cfe6e8;
+      }
+      .sea-on .contact-h:hover .sub {
+        opacity: 1;
+        transform: translateY(-4px);
+      }
+      .foot a {
+        color: #eef6f6;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .type {
+          animation: none;
+          clip-path: none;
+        }
+        .caret {
+          display: none;
+        }
+        .flip span,
+        .sub {
+          transition: none;
+        }
+      }
+      @media (max-width: 680px) {
+        .row7 {
+          grid-template-columns: 44px 1fr;
+        }
+        .hrow {
+          grid-template-columns: 36px 1fr;
+        }
+      }
+      .dr.swim.fr svg {
+        transform: scaleX(-1);
+      }
+      .dr.swimb.fr svg {
+        transform: none;
+      }
+
+      .av {
+        width: 30px;
+        height: 30px;
+        border-radius: 7px;
+        object-fit: cover;
+        flex: none;
+        display: block;
+      }
+      .panel {
+        padding: 22px 24px 20px !important;
+      }
+      .glass.card {
+        padding: 18px 22px !important;
+      }
+      .logo {
+        width: 56px !important;
+        height: 56px !important;
+      }
+      .logo.sm {
+        width: 44px !important;
+        height: 44px !important;
+      }
+      .wr {
+        padding: 12px 0 !important;
+      }
+      .bl {
+        padding: 6px 0 !important;
+      }
+      .ct {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.3;
+        color: #12506a;
+      }
+      .ct::before {
+        content: "";
+        flex: none;
+        width: 16px;
+        height: 3px;
+        border-radius: 2px;
+        background: #5fb3c2;
+      }
+      .theme-dark .ct {
+        color: #8fd0dc;
+      }
+      .hstat {
+        margin: 6px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #2c3e48;
+      }
+      .hstat b {
+        color: #12506a;
+        font-weight: 600;
+      }
+      .theme-dark .hstat b {
+        color: #8fd0dc;
+      }
+      .theme-dark .hstat {
+        color: #c9d6dc;
+      }
+      .theme-dark .yr {
+        color: #a9bac2 !important;
+      }
+      .theme-dark [style*="color: #4A5A63"] {
+        color: #a9bac2 !important;
+      }
+      .panel {
+        padding: 26px 28px 24px;
+      }
+      .glass.card {
+        padding: 22px 24px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+      }
+      .logo.sm {
+        width: 44px;
+        height: 44px;
+      }
+      .nav .tab.on {
+        color: #12506a;
+        background: rgba(18, 80, 106, 0.09);
+        border-radius: 10px;
+        box-shadow: none;
+        opacity: 1;
+        font-weight: 500;
+      }
+      .ph2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #12506a;
+      }
+      .ph2::before {
+        content: "";
+        flex: none;
+        width: 18px;
+        height: 3px;
+        border-radius: 2px;
+        background: #5fb3c2;
+      }
+      .orgt {
+        color: #12506a;
+      }
+      .photo {
+        position: relative;
+        width: 240px;
+        height: 240px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .photo img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.45s ease;
+      }
+      .photo .p2 {
+        opacity: 0;
+      }
+      .photo:hover .p1 {
+        opacity: 0;
+      }
+      .photo:hover .p2 {
+        opacity: 1;
+      }
+      .sea-on .photo .p1 {
+        opacity: 0;
+      }
+      .sea-on .photo .p2 {
+        opacity: 1;
+      }
+      .sea-on .photo:hover .p1 {
+        opacity: 1;
+      }
+      .sea-on .photo:hover .p2 {
+        opacity: 0;
+      }
+      .cap2 {
+        display: none;
+      }
+      .sea-on .cap1 {
+        display: none;
+      }
+      .sea-on .cap2 {
+        display: inline;
+      }
+      .ico {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(238, 246, 246, 0.35);
+        text-decoration: none;
+        color: #eef6f6 !important;
+        font-size: 15px;
+      }
+      .ico svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .ico:hover {
+        background: rgba(238, 246, 246, 0.1);
+      }
+      .wr {
+        display: grid;
+        grid-template-columns: 48px 1fr 190px;
+        gap: 4px 18px;
+        align-items: start;
+        padding: 16px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+        text-decoration: none;
+      }
+      .wr:first-of-type {
+        border-top: 0;
+      }
+      .pos {
+        font-size: 14px;
+        font-weight: 600;
+        text-align: right;
+        line-height: 1.4;
+      }
+      .nat {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: #4a5a63;
+        margin-top: 2px;
+      }
+      .subh {
+        margin: 14px 0 2px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #2a7393;
+      }
+      .bl {
+        margin: 0;
+        padding: 7px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+        font-size: 15px;
+        line-height: 1.6;
+      }
+      .subh + .bl {
+        border-top: 0;
+      }
+      .theme-dark .subh {
+        color: #8fd0dc;
+      }
+      .theme-dark .bl {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .stat-n {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.3;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .stat-l {
+        margin: 4px 0 0;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      @media (max-width: 680px) {
+        .wr {
+          grid-template-columns: 48px 1fr;
+        }
+        .pos {
+          grid-column: 2;
+          text-align: left;
+        }
+      }
+      /* dark mode */
+      .pg:has(.theme-dark) {
+        background: linear-gradient(180deg, #0e1f2a 0%, #102a3a 45%, #0b1d28 80%, #08151d 100%) !important;
+        color: #e3eef1;
+      }
+      .theme-dark {
+        color: #e3eef1;
+      }
+      .theme-dark .panel,
+      .theme-dark .glass {
+        background: rgba(22, 44, 58, 0.88) !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+      }
+      .theme-dark .panel .glass {
+        background: transparent !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+      }
+      .theme-dark [style*="color: #4A5A63"],
+      .theme-dark .nat,
+      .theme-dark .kick {
+        color: #a9bec6 !important;
+      }
+      .theme-dark [style*="color: #2C3E48"] {
+        color: #c8d7dc !important;
+      }
+      .theme-dark .num,
+      .theme-dark .ph2,
+      .theme-dark .orgt,
+      .theme-dark .nav .tab.on {
+        color: #8fd0dc !important;
+      }
+      .theme-dark .nav .tab.on {
+        background: rgba(143, 208, 220, 0.12);
+      }
+      .theme-dark [style*="rgba(11,36,52,.12)"],
+      .theme-dark .wr,
+      .theme-dark .hrow,
+      .theme-dark .row7 {
+        border-color: rgba(255, 255, 255, 0.12) !important;
+      }
+      .theme-dark .btn-ink {
+        background: #e3eef1 !important;
+        color: #0b2434 !important;
+      }
+      .theme-dark .seabtn {
+        border-color: rgba(227, 238, 241, 0.35) !important;
+        color: #e3eef1;
+      }
+      .theme-dark .mono {
+        background: #1c3a4c;
+        color: #8fd0dc;
+      }
+      .theme-dark a {
+        color: #e3eef1;
+      }
+      .theme-dark .figc {
+        color: #a9bec6 !important;
+      }
+
+      .v7 {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 44px;
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 40px 36px 24px;
+        position: relative;
+        z-index: 1;
+      }
+      .rail {
+        position: sticky;
+        top: 28px;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: inherit;
+        font-weight: 500;
+        font-size: 17px;
+      }
+      .who-sub {
+        margin: -8px 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #4a5a63;
+      }
+      .toc {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        margin-left: -12px;
+      }
+      .toc a {
+        align-self: flex-start;
+        font-size: 15px;
+        line-height: 1.4;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #2c3e48;
+        transition: background 0.2s;
+      }
+      .toc a:hover,
+      .toc a:focus-visible {
+        background: rgba(18, 80, 106, 0.06);
+        color: #12506a;
+      }
+      .toc a.on {
+        background: linear-gradient(
+          115deg,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(206, 244, 240, 0.95) 30%,
+          rgba(196, 230, 246, 0.95) 55%,
+          rgba(214, 246, 236, 0.95) 80%,
+          rgba(255, 255, 255, 0.95) 100%
+        );
+        background-size: 220% 100%;
+        animation: sheen 7s ease-in-out infinite alternate;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+          0 1px 4px rgba(11, 36, 52, 0.14);
+        color: #12506a;
+        font-weight: 500;
+      }
+      @keyframes sheen {
+        from {
+          background-position: 0% 50%;
+        }
+        to {
+          background-position: 100% 50%;
+        }
+      }
+      .pg {
+        overflow: clip !important;
+      }
+      .olink {
+        color: inherit;
+        text-decoration: none;
+      }
+      .olink:hover,
+      .olink:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .rico {
+        display: flex;
+        gap: 8px;
+      }
+      .rico a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        color: #12506a;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 0 0 1px rgba(18, 80, 106, 0.2);
+      }
+      .rico a:hover,
+      .rico a:focus-visible {
+        background: #fff;
+      }
+      .rico svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .theme-dark .rico a {
+        color: #bfe9ef;
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      }
+      .btn-ico svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        margin-right: 8px;
+        vertical-align: -3px;
+      }
+      .v7 .photo {
+        width: 220px;
+        height: 220px;
+      }
+      .foot {
+        background: linear-gradient(180deg, #1c4d61 0%, #0b2434 100%);
+        margin-top: 48px;
+      }
+      .h7 {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0;
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: #12506a;
+      }
+      .h7 > span {
+        margin-left: -14px;
+        padding: 4px 14px 5px;
+        border-radius: 10px;
+        background: linear-gradient(
+          115deg,
+          rgba(150, 222, 226, 0.55) 0%,
+          rgba(198, 240, 236, 0.6) 28%,
+          rgba(182, 222, 244, 0.6) 52%,
+          rgba(204, 242, 230, 0.6) 76%,
+          rgba(160, 226, 232, 0.55) 100%
+        );
+        background-size: 220% 100%;
+        animation: sheen 9s ease-in-out infinite alternate;
+        box-shadow:
+          inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+          inset 0 6px 10px -6px rgba(255, 255, 255, 0.9);
+      }
+      .tw {
+        font-style: normal;
+        display: inline-block;
+        white-space: nowrap;
+      }
+      html.v7typing .h7:not(.seen) .tw {
+        clip-path: inset(0 100% 0 0);
+      }
+      html.v7typing .h7.seen .tw {
+        animation: typing 0.9s steps(14, end) both;
+      }
+      .h7::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: rgba(11, 36, 52, 0.2);
+      }
+      .h7s {
+        display: inline-block;
+        margin: 22px 0 6px -10px;
+        padding: 2px 10px 3px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #3c5560;
+        background: linear-gradient(100deg, rgba(110, 204, 212, 0.26), rgba(176, 228, 236, 0.24));
+      }
+      .col {
+        gap: 56px !important;
+      }
+      .hi7 {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .hi7 li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 0;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .hi7 img,
+      .hi7 .mono {
+        width: 24px !important;
+        height: 24px !important;
+        border-radius: 6px;
+        flex: none;
+        font-size: 9px;
+      }
+      .sch {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      .rail .seabtn {
+        align-self: flex-start;
+      }
+      .col {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        min-width: 0;
+      }
+      .s7 {
+        scroll-margin-top: 24px;
+      }
+      .r7 {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .r7:first-of-type {
+        border-top: 0;
+        padding-top: 4px;
+      }
+      .hr7 {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .theme-dark .hr7 {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .r7:has(details[open]) .sub7 {
+        display: none;
+      }
+      .r7 .sub7 {
+        margin: 8px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .r7 .sub7 li {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2a7393;
+        line-height: 1.45;
+        padding: 3px 0;
+      }
+      details.more {
+        margin-top: 8px;
+      }
+      details.more summary {
+        cursor: pointer;
+        font-size: 14px;
+        color: #12506a;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        list-style: none;
+        padding: 4px 0;
+      }
+      details.more summary::-webkit-details-marker {
+        display: none;
+      }
+      details.more[open] summary {
+        margin-bottom: 4px;
+      }
+      details.more .cl,
+      details.more[open] .op {
+        display: none;
+      }
+      details.more[open] .cl {
+        display: inline;
+      }
+      .hc {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin-top: 16px;
+      }
+      .hc > div {
+        padding: 4px 20px 8px;
+      }
+      .hc > div:first-child {
+        padding-left: 0;
+      }
+      .hc > div + div {
+        border-left: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .pj {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+        margin-top: 14px;
+      }
+      @media (max-width: 980px) {
+        .sk {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .v7 {
+          grid-template-columns: 168px minmax(0, 1fr);
+          gap: 28px;
+          padding: 32px 22px 16px;
+        }
+        .who-sub {
+          display: none;
+        }
+        .who {
+          font-size: 15px;
+        }
+        .hc > div + div {
+          border-left: 0;
+          border-top: 1px solid rgba(11, 36, 52, 0.12);
+        }
+        .hc > div {
+          padding-left: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        .v7 {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 16px;
+          padding: 0 16px 16px;
+        }
+        .rail {
+          position: sticky;
+          top: 0;
+          z-index: 5;
+          gap: 8px;
+          margin: 0 -16px;
+          padding: 10px 16px;
+          background: rgba(242, 250, 250, 0.94);
+          -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+          box-shadow: 0 1px 0 rgba(11, 36, 52, 0.1);
+        }
+        .toc {
+          flex-direction: row;
+          flex-wrap: wrap;
+          gap: 2px 4px;
+          margin-left: -8px;
+        }
+        .toc a {
+          padding: 4px 8px;
+          font-size: 14px;
+        }
+        .rail .seabtn {
+          min-height: 32px;
+          padding: 0 12px;
+          font-size: 13px;
+        }
+      }
+      .theme-dark .rail {
+        background: transparent;
+      }
+      @media (max-width: 640px) {
+        .theme-dark .rail {
+          background: rgba(14, 31, 42, 0.94);
+          box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+      }
+      .theme-dark .toc a {
+        color: #c9d6dc;
+      }
+      .theme-dark .toc a:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #8fd0dc;
+      }
+      .theme-dark .toc a.on {
+        background: rgba(143, 208, 220, 0.16);
+        color: #dff3f6;
+      }
+      .theme-dark .h7 {
+        color: #8fd0dc;
+      }
+      .theme-dark .h7::after {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .theme-dark .h7s {
+        color: #c9d6dc;
+        background: rgba(143, 208, 220, 0.12);
+      }
+      .theme-dark .h7 > span {
+        background: linear-gradient(
+          115deg,
+          rgba(143, 208, 220, 0.2),
+          rgba(120, 200, 210, 0.12) 40%,
+          rgba(150, 200, 240, 0.18) 70%,
+          rgba(143, 220, 200, 0.16)
+        );
+        background-size: 220% 100%;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      }
+      .theme-dark .toc a.on {
+        background: linear-gradient(115deg, rgba(143, 208, 220, 0.22), rgba(150, 200, 240, 0.16) 50%, rgba(143, 220, 200, 0.2));
+        background-size: 220% 100%;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: flex-start;
+        gap: 8px;
+        margin: 6px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .chips li {
+        font-size: 14px;
+        line-height: 1.3;
+        padding: 5px 11px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.6);
+        box-shadow: inset 0 0 0 1px rgba(18, 80, 106, 0.16);
+        color: #16384a;
+      }
+      .theme-dark .chips li {
+        background: rgba(255, 255, 255, 0.06);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+        color: #dce8ec;
+      }
+      .sk {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr);
+        gap: 8px 16px;
+        padding: 10px 0;
+        border-top: 1px solid rgba(11, 36, 52, 0.12);
+      }
+      .sk > p {
+        margin: 5px 0 0;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .theme-dark .sk {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .demo {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #0b2434;
+        background: linear-gradient(115deg, #ffffff, #d3f4ef 45%, #cbe7f7);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        animation: bob 4s ease-in-out infinite;
+      }
+      .pflip {
+        position: relative;
+        height: 220px;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .pflip img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        animation: pflip 12s infinite;
+      }
+      .pflip img:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .pflip img:nth-child(2) {
+        animation-delay: 6s;
+      }
+      @keyframes pflip {
+        0% {
+          opacity: 0;
+        }
+        8% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 1;
+        }
+        58% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pflip img {
+          animation: none;
+        }
+        .pflip img:first-child {
+          opacity: 1;
+        }
+        .demo,
+        .toc a.on,
+        .h7 > span {
+          animation: none;
+        }
+        html.v7typing .h7 .tw {
+          clip-path: none;
+          animation: none;
+        }
+      }
+      .hr7 {
+        grid-template-columns: 56px 32px minmax(0, 1fr) !important;
+      }
+      .hr7 .logo {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 8px;
+      }
+      .hr7 .mono {
+        font-size: 9px;
+      }
+      .sch-r {
+        display: grid;
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+        margin-top: 8px;
+      }
+      .sch-r .logo {
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 8px;
+      }
+      .theme-dark .who-sub {
+        color: #a9bac2;
+      }
+      .theme-dark .r7,
+      .theme-dark .hc,
+      .theme-dark .hc > div + div {
+        border-color: rgba(255, 255, 255, 0.12);
+      }
+      .theme-dark .r7 .sub7 li {
+        color: #8fd0dc;
+      }
+      .theme-dark details.more summary {
+        color: #8fd0dc;
+      }
+
+      .dr.swim.fr svg {
+        transform: scaleX(-1);
+      }
+      .dr.swimb.fr svg {
+        transform: none;
+      }
+      .drift .dr {
+        opacity: 0.4;
+      }
+      .v7 ~ .dr,
+      .drift .dr.bob {
+        left: auto;
+      }
+      .theme-dark .mt {
+        color: #a9bac2 !important;
+      }
+    </style>
+    <style>
+      html,
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="pg"
+      data-dc-tpl="4"
+      style="
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        background: radial-gradient(55% 28% at 12% 6%, rgba(206, 242, 242, 0.85), transparent 70%),
+          radial-gradient(45% 26% at 88% 14%, rgba(204, 234, 242, 0.9), transparent 70%),
+          radial-gradient(50% 30% at 22% 48%, rgba(196, 238, 230, 0.75), transparent 70%),
+          radial-gradient(45% 30% at 84% 62%, rgba(208, 232, 242, 0.8), transparent 70%),
+          radial-gradient(50% 25% at 30% 88%, rgba(200, 236, 236, 0.7), transparent 70%),
+          linear-gradient(rgb(245, 251, 251) 0%, rgb(234, 246, 246) 50%, rgb(221, 239, 241) 100%);
+      "
+    >
+      <div aria-hidden="true" class="light"></div>
+      <svg aria-hidden="true" style="display: none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <g id="sea-face">
+            <circle cx="-6" cy="0" fill="currentColor" r="2.2" stroke="none"></circle>
+            <circle cx="6" cy="0" fill="currentColor" r="2.2" stroke="none"></circle>
+            <path d="M-4 5 Q0 8.5 4 5"></path>
+          </g>
+        </defs>
+        <symbol id="sea-jellyfish" viewbox="0 0 100 120">
+          <path d="M18 52 Q18 14 50 14 Q82 14 82 52 Q76 58 70 52 Q64 58 58 52 Q52 58 46 52 Q40 58 34 52 Q28 58 24 52 Q21 56 18 52Z"></path>
+          <path d="M30 30 Q34 22 42 20"></path>
+          <use href="#sea-face" x="50" y="38"></use>
+          <path d="M28 58 Q24 72 30 84 Q36 96 30 110"></path>
+          <path d="M42 60 Q38 74 44 86 Q50 98 44 112"></path>
+          <path d="M56 60 Q60 74 54 86 Q48 98 54 112"></path>
+          <path d="M70 58 Q74 72 68 84 Q62 96 68 110"></path>
+        </symbol>
+        <symbol id="sea-whale" viewbox="0 0 130 90">
+          <path d="M14 56 Q14 26 52 26 Q86 26 98 50 Q104 40 114 34 Q120 46 110 56 Q120 62 120 72 Q108 70 100 62 Q92 80 56 80 Q14 80 14 56Z"></path>
+          <path d="M20 62 Q50 72 92 60"></path>
+          <use href="#sea-face" x="40" y="48"></use>
+          <path d="M50 26 Q48 16 42 12 M50 26 Q52 14 58 10 M50 26 Q50 14 50 8"></path>
+        </symbol>
+        <symbol id="sea-starfish" viewbox="0 0 100 100">
+          <path d="M61.2 34.6 Q93.7 35.8 68.1 55.9 Q77 87.2 50 69 Q23 87.2 31.9 55.9 Q6.3 35.8 38.8 34.6 Q50 4 61.2 34.6Z"></path>
+          <use href="#sea-face" x="50" y="48"></use>
+          <circle cx="50" cy="24" fill="currentColor" r="1.4" stroke="none"></circle>
+          <circle cx="74" cy="42" fill="currentColor" r="1.4" stroke="none"></circle>
+          <circle cx="64" cy="70" fill="currentColor" r="1.4" stroke="none"></circle>
+          <circle cx="36" cy="70" fill="currentColor" r="1.4" stroke="none"></circle>
+          <circle cx="26" cy="42" fill="currentColor" r="1.4" stroke="none"></circle>
+        </symbol>
+        <symbol id="sea-seahorse" viewbox="0 0 80 130">
+          <path
+            d="M56 22 L70 23 Q73 26 70 29 L56 30 Q52 40 54 46 Q48 52 50 62 Q54 78 46 92 Q46 100 42 108 Q36 106 34 112 Q32 120 40 122 Q50 124 52 114 Q54 104 44 98 Q32 90 28 74 Q24 56 34 44 Q30 34 32 22 Q34 10 44 10 Q54 10 56 22Z"
+          ></path>
+          <path d="M40 10 L37 3 M46 10 L47 2 M52 13 L57 8"></path>
+          <path d="M30 50 Q18 52 18 64 Q26 66 30 63 M22 56 L28 57 M21 61 L28 61"></path>
+          <path d="M38 58 L48 58 M36 68 L49 68 M37 78 L49 78"></path>
+          <circle cx="46" cy="19" fill="currentColor" r="2.6" stroke="none"></circle>
+          <path d="M58 32 Q61 34 64 32"></path>
+        </symbol>
+        <symbol id="sea-crab" viewbox="0 0 120 90">
+          <path d="M28 50 Q28 30 60 30 Q92 30 92 50 Q92 70 60 70 Q28 70 28 50Z"></path>
+          <path d="M48 30 L44 16 M72 30 L76 16"></path>
+          <circle cx="44" cy="13" r="4"></circle>
+          <circle cx="76" cy="13" r="4"></circle>
+          <circle cx="44" cy="13" fill="currentColor" r="1.4" stroke="none"></circle>
+          <circle cx="76" cy="13" fill="currentColor" r="1.4" stroke="none"></circle>
+          <path d="M54 52 Q60 57 66 52"></path>
+          <path d="M30 42 Q18 36 14 26 Q6 22 8 14 Q16 16 18 22 Q22 14 28 18 Q24 24 20 26"></path>
+          <path d="M90 42 Q102 36 106 26 Q114 22 112 14 Q104 16 102 22 Q98 14 92 18 Q96 24 100 26"></path>
+          <path d="M32 58 Q20 62 16 72 M34 64 Q24 70 22 80 M88 58 Q100 62 104 72 M86 64 Q96 70 98 80"></path>
+        </symbol>
+        <symbol id="sea-turtle" viewbox="0 0 120 90">
+          <path d="M24 56 Q24 20 60 20 Q96 20 96 56Z"></path>
+          <path d="M24 56 L96 56"></path>
+          <path d="M46 26 L42 40 L54 50 L66 50 L78 40 L74 26 M42 40 L28 46 M78 40 L92 46 M54 50 L52 56 M66 50 L68 56 M60 20 L60 30"></path>
+          <path d="M96 48 Q112 42 114 54 Q114 66 100 62 Q96 60 96 56"></path>
+          <circle cx="106" cy="52" fill="currentColor" r="1.8" stroke="none"></circle>
+          <path d="M102 58 Q105 60 108 58"></path>
+          <path d="M30 56 Q24 70 34 74 Q40 66 42 56 M80 56 Q84 70 94 70 Q96 62 88 56"></path>
+          <path d="M24 52 Q14 54 12 60 Q18 60 24 58"></path>
+        </symbol>
+        <symbol id="sea-octopus" viewbox="0 0 110 110">
+          <path d="M26 54 Q20 12 55 12 Q90 12 84 54"></path>
+          <path d="M36 26 Q40 20 48 18"></path>
+          <use href="#sea-face" x="55" y="40"></use>
+          <path d="M26 54 Q18 70 8 72 Q12 82 22 76 Q32 70 36 60"></path>
+          <path d="M36 60 Q32 82 22 94 Q30 100 38 90 Q46 78 46 62"></path>
+          <path d="M46 62 Q48 86 42 102 Q52 104 54 92 Q56 78 55 62"></path>
+          <path d="M55 62 Q58 82 66 96 Q74 98 70 86 Q64 74 64 62"></path>
+          <path d="M64 62 Q70 80 82 88 Q90 84 84 76 Q74 70 74 60"></path>
+          <path d="M74 60 Q84 70 98 68 Q102 60 92 58 Q86 58 84 54"></path>
+        </symbol>
+        <symbol id="sea-shell" viewbox="0 0 100 90">
+          <path d="M50 78 Q14 76 10 44 Q10 14 50 12 Q90 14 90 44 Q86 76 50 78Z"></path>
+          <path d="M50 78 L50 14 M50 78 L30 18 M50 78 L70 18 M50 78 L16 32 M50 78 L84 32"></path>
+          <path d="M38 78 L36 86 L64 86 L62 78"></path>
+        </symbol>
+        <symbol id="sea-dolphin" viewbox="0 0 130 90">
+          <path d="M22 52 Q50 22 92 30 Q108 32 112 42 L123 46 Q127 50 120 52 Q108 54 98 58 Q66 72 34 60 Q28 57 22 52Z"></path>
+          <path d="M66 27 Q70 12 82 8 Q78 18 80 30"></path>
+          <path d="M78 59 Q76 70 66 75 Q70 65 70 61"></path>
+          <path d="M22 52 Q12 40 4 42 Q12 50 18 54 Q8 62 6 70 Q16 64 24 56"></path>
+          <circle cx="104" cy="40" fill="currentColor" r="2.6" stroke="none"></circle>
+          <path d="M108 49 Q113 52 119 50"></path>
+        </symbol>
+        <symbol id="sea-weed" viewbox="0 0 80 120">
+          <path d="M24 118 Q14 96 24 76 Q34 56 22 34 Q14 20 22 6"></path>
+          <path d="M40 118 Q50 98 40 80 Q30 62 42 44 Q50 30 44 16"></path>
+          <path d="M56 118 Q64 104 58 90 Q52 76 62 62"></path>
+          <path d="M24 76 Q34 72 34 64 M22 34 Q12 32 10 24 M40 80 Q30 76 30 68 M42 44 Q52 40 54 32"></path>
+        </symbol>
+        <symbol id="sea-bubbles" viewbox="0 0 60 80">
+          <circle cx="30" cy="66" r="10"></circle>
+          <circle cx="16" cy="38" r="6"></circle>
+          <circle cx="38" cy="22" r="8"></circle>
+          <circle cx="22" cy="8" r="4"></circle>
+          <path d="M25 62 Q26 58 30 57"></path>
+        </symbol>
+        <symbol id="sea-fin" viewbox="0 0 60 50">
+          <path d="M4 48 Q22 44 30 28 Q38 10 54 4 Q46 24 50 48Z"></path>
+        </symbol>
+      </svg>
+      <div aria-hidden="true" class="drift">
+        <div class="dr swim" style="top: 3%; animation-duration: 60s; animation-delay: -6s">
+          <svg style="width: 110px" viewbox="0 0 130 90"><use href="#sea-whale"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 8%; right: 6%; animation-duration: 9s; animation-delay: -2s">
+          <svg style="width: 58px" viewbox="0 0 100 120"><use href="#sea-jellyfish"></use></svg>
+        </div>
+        <div class="dr swimb fr" style="top: 13%; animation-duration: 44s; animation-delay: -18s">
+          <svg style="width: 86px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 18%; left: 5%; animation-duration: 8s; animation-delay: -4s">
+          <svg style="width: 40px" viewbox="0 0 100 100"><use href="#sea-shell"></use></svg>
+        </div>
+        <div class="dr swim fr" style="top: 23%; animation-duration: 70s; animation-delay: -30s">
+          <svg style="width: 84px" viewbox="0 0 120 90"><use href="#sea-turtle"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 28%; right: 6%; animation-duration: 11s; animation-delay: -5s">
+          <svg style="width: 60px" viewbox="0 0 110 110"><use href="#sea-octopus"></use></svg>
+        </div>
+        <div class="dr swim fr" style="top: 33%; animation-duration: 52s; animation-delay: -9s">
+          <svg style="width: 72px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 38%; left: 5%; animation-duration: 10s; animation-delay: -7s">
+          <svg style="width: 44px" viewbox="0 0 80 130"><use href="#sea-seahorse"></use></svg>
+        </div>
+        <div class="dr swimb" style="top: 43%; animation-duration: 66s; animation-delay: -40s">
+          <svg style="width: 92px" viewbox="0 0 130 90"><use href="#sea-whale"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 48%; right: 6%; animation-duration: 8s; animation-delay: -3s">
+          <svg style="width: 44px" viewbox="0 0 100 100"><use href="#sea-starfish"></use></svg>
+        </div>
+        <div class="dr swimb fr" style="top: 53%; animation-duration: 74s; animation-delay: -22s">
+          <svg style="width: 76px" viewbox="0 0 120 90"><use href="#sea-turtle"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 58%; left: 5%; animation-duration: 12s; animation-delay: -6s">
+          <svg style="width: 50px" viewbox="0 0 100 120"><use href="#sea-jellyfish"></use></svg>
+        </div>
+        <div class="dr swimb fr" style="top: 63%; animation-duration: 48s; animation-delay: -33s">
+          <svg style="width: 80px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 68%; right: 6%; animation-duration: 7s; animation-delay: -1s">
+          <svg style="width: 56px" viewbox="0 0 120 90"><use href="#sea-crab"></use></svg>
+        </div>
+        <div class="dr swim" style="top: 73%; animation-duration: 64s; animation-delay: -15s">
+          <svg style="width: 100px" viewbox="0 0 130 90"><use href="#sea-whale"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 78%; left: 5%; animation-duration: 9s; animation-delay: -2s">
+          <svg style="width: 38px" viewbox="0 0 100 100"><use href="#sea-shell"></use></svg>
+        </div>
+        <div class="dr swim fr" style="top: 83%; animation-duration: 68s; animation-delay: -50s">
+          <svg style="width: 80px" viewbox="0 0 120 90"><use href="#sea-turtle"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 88%; right: 6%; animation-duration: 11s; animation-delay: -8s">
+          <svg style="width: 42px" viewbox="0 0 80 130"><use href="#sea-seahorse"></use></svg>
+        </div>
+        <div class="dr swim fr" style="top: 6%; animation-duration: 46s; animation-delay: -24s">
+          <svg style="width: 64px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 16%; left: 5%; animation-duration: 7s; animation-delay: -3s">
+          <svg style="width: 36px" viewbox="0 0 100 100"><use href="#sea-bubbles"></use></svg>
+        </div>
+        <div class="dr swimb" style="top: 26%; animation-duration: 62s; animation-delay: -12s">
+          <svg style="width: 80px" viewbox="0 0 130 90"><use href="#sea-whale"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 36%; right: 6%; animation-duration: 8s; animation-delay: -5s">
+          <svg style="width: 32px" viewbox="0 0 100 100"><use href="#sea-bubbles"></use></svg>
+        </div>
+        <div class="dr swimb fr" style="top: 46%; animation-duration: 70s; animation-delay: -44s">
+          <svg style="width: 66px" viewbox="0 0 120 90"><use href="#sea-turtle"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 56%; left: 5%; animation-duration: 8s; animation-delay: -2s">
+          <svg style="width: 50px" viewbox="0 0 120 90"><use href="#sea-crab"></use></svg>
+        </div>
+        <div class="dr swim fr" style="top: 66%; animation-duration: 50s; animation-delay: -36s">
+          <svg style="width: 70px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 76%; right: 6%; animation-duration: 10s; animation-delay: -4s">
+          <svg style="width: 52px" viewbox="0 0 110 110"><use href="#sea-octopus"></use></svg>
+        </div>
+        <div class="dr swimb" style="top: 86%; animation-duration: 58s; animation-delay: -20s">
+          <svg style="width: 86px" viewbox="0 0 130 90"><use href="#sea-whale"></use></svg>
+        </div>
+        <div class="dr bob" style="top: 93%; left: 5%; animation-duration: 9s; animation-delay: -6s">
+          <svg style="width: 38px" viewbox="0 0 100 100"><use href="#sea-starfish"></use></svg>
+        </div>
+        <div class="dr swimb fr" style="top: 96%; animation-duration: 44s; animation-delay: -10s">
+          <svg style="width: 68px" viewbox="0 0 130 90"><use href="#sea-dolphin"></use></svg>
+        </div>
+      </div>
+      <div class="theme">
+        <div class="v7">
+          <aside aria-label="Page" class="rail">
+            <a class="who" href="#about"
+              ><img alt="" class="av" height="30" src="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" width="30" />Dipti R. Kulkarni</a
+            >
+            <nav aria-label="Sections" class="toc">
+              <a aria-current="location" class="on" href="#about">About</a><a aria-current="false" class="" href="#education">Education</a
+              ><a aria-current="false" class="" href="#work">Work</a><a aria-current="false" class="" href="#skills">Skills</a
+              ><a aria-current="false" class="" href="#honours">Honours</a><a aria-current="false" class="" href="#projects">Projects</a
+              ><a aria-current="false" class="" href="#outside">Personal</a><a aria-current="false" class="" href="#contact">Contact</a>
+            </nav>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px">
+              <button aria-pressed="false" class="seabtn" type="button">Sea mode <span class="sc-interp">off</span></button
+              ><button aria-pressed="false" class="seabtn" type="button">Dark mode <span class="sc-interp">off</span></button>
+            </div>
+            <div class="rico">
+              <a aria-label="LinkedIn" href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/" title="LinkedIn"
+                ><svg viewbox="0 0 24 24">
+                  <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+                  <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg></a
+              ><a aria-label="GitHub" href="https://github.com/cyberdrk" title="GitHub"
+                ><svg viewbox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  ></path></svg
+              ></a>
+            </div>
+          </aside>
+          <main class="col">
+            <section class="s7" id="about">
+              <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+                <figure style="flex: 0 0 220px; margin: 6px 0px 0px">
+                  <div class="photo">
+                    <img alt="Dipti Kulkarni" class="p1" src="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" /><img
+                      alt="Dipti freediving in the Andamans"
+                      class="p2"
+                      src="/assets/img/v7/f5f5483d9ba0673ab8c29d70ece9a7b1.jpg"
+                    />
+                  </div>
+                </figure>
+                <div style="flex: 1 1 340px; min-width: 0px">
+                  <h1 style="margin: 0px; font-weight: 500; font-size: 28px; line-height: 1.25; letter-spacing: -0.01em">
+                    <span class="type"><span class="sc-interp">Hi, I’m Dipti.</span><span aria-hidden="true" class="caret"></span></span>
+                  </h1>
+                  <p style="margin: 14px 0px 0px; max-width: 580px">
+                    I’m an <b>IIM Calcutta</b> MBA with about 5 years across finance, strategy and tech. Today I’m an investment professional in
+                    private markets at <b>Nixa Asset Management</b>. Before that, I worked in Global Markets at BNP Paribas, traded on the proprietary
+                    desk at Edelweiss and ran IIM Calcutta’s student investment fund.
+                  </p>
+                  <p style="margin: 10px 0px 0px; max-width: 580px">
+                    Before my MBA, I worked extensively across deep tech: AI, robotics and cloud. I built collaborative robots and warehouse
+                    automation (including digital twins) in <b>Tokyo</b>, did computer vision research in <b>South Korea</b> and wrote secure cloud
+                    software in <b>India</b>.
+                  </p>
+                  <ul class="hi7">
+                    <li>
+                      <img alt="Aditya Birla Group logo" class="logo" src="/assets/img/v7/2f59729dc94c5f1ac6847fe66b6a15ee.png" /><span
+                        ><b>Aditya Birla Group Scholar</b>, 1 of 15 across the top 8 IIMs</span
+                      >
+                    </li>
+                    <li>
+                      <img alt="IIM Calcutta logo" class="logo" src="/assets/img/v7/1c5d1552888d5867de5a93d9e3ab0b29.png" /><span
+                        ><b>Female All Rounder Award</b>, IIM Calcutta Convocation 2024</span
+                      >
+                    </li>
+                  </ul>
+                  <div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 10px">
+                    <a class="btn btn-ink" href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/">LinkedIn</a
+                    ><a class="btn btn-line btn-ico" href="https://github.com/cyberdrk"
+                      ><svg viewbox="0 0 24 24">
+                        <path
+                          d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                        ></path></svg
+                      >GitHub</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="s7" id="education">
+              <h2 class="h7">
+                <span><i class="tw">Education</i></span>
+              </h2>
+              <div class="r7">
+                <img alt="Indian Institute of Management Calcutta logo" class="logo" src="/assets/img/v7/1c5d1552888d5867de5a93d9e3ab0b29.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.iimcal.ac.in/">Indian Institute of Management Calcutta</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">MBA</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">2022 to 2024 · Kolkata</p>
+                  <p class="bl">Ranked <b>13th of 480</b> on the admission merit list. One of the top 3 women admitted.</p>
+                  <p class="bl">Fund Manager, Joka Advantage Fund. Raised INR 1m+ from 100+ students and returned 22% annualised.</p>
+                </div>
+              </div>
+              <div class="r7">
+                <img
+                  alt="Veermata Jijabai Technological Institute (VJTI) logo"
+                  class="logo"
+                  src="/assets/img/v7/b8191ade4d9dd705c65316842b45bc80.png"
+                />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://vjti.ac.in/">Veermata Jijabai Technological Institute (VJTI)</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">B.Tech, Electronics Engineering</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">2015 to 2019 · Mumbai</p>
+                  <p class="bl">Won 2 awards at the VJTI Electrical Engineering Department’s official farewell.</p>
+                  <p class="bl">Media Strategist, College Sports Committee. Guest on All India Radio twice.</p>
+                  <p class="bl">
+                    Led a team of juniors and seniors that invited Dr. Seema Rao, India’s first woman commando trainer and a 2016 Nari Shakti Puraskar
+                    winner, to speak at VJTI.
+                    <a
+                      href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/overlay/Education/446029013/treasury/?profileId=ACoAACL9z6oBj3E1aSIv-UGJtrW2fCk5bfyT-Lo"
+                      >LinkedIn post</a
+                    >
+                    · <a href="https://www.facebook.com/media/set/?set=a.10155365586459427&amp;type=3">Photos on Facebook</a>
+                  </p>
+                </div>
+              </div>
+              <div class="r7">
+                <img alt="Nowrosjee Wadia College, Pune logo" class="logo" src="/assets/img/v7/d6c4b2fd2dfad14fe276189aec40b83f.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://nowrosjeewadia.mespune.org/">Nowrosjee Wadia College, Pune</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">HSC, Mathematics and Computer Science</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">2013 to 2015</p>
+                  <p class="bl">Ranked <b>5th of 1,200</b> in the batch. Scored 86%.</p>
+                  <p class="bl">96/100 in Computer Science, the highest in college.</p>
+                </div>
+              </div>
+              <div class="r7">
+                <span aria-hidden="true" class="logo mono">PPS</span>
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.ppspune.com/">Pawar Public School, Pune</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">ICSE, Mathematics and Computer Science</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">2009 to 2013</p>
+                  <p class="bl">Ranked <b>1st</b> in the 2012-13 batch and topper in 5 subjects. Scored 95.5%.</p>
+                  <p class="bl">100/100 in Computer Applications, the highest in school.</p>
+                </div>
+              </div>
+            </section>
+            <section class="s7" id="work">
+              <h2 class="h7">
+                <span><i class="tw">Work</i></span>
+              </h2>
+              <p class="mt" style="margin: 6px 0px 0px; font-size: 15px; color: rgb(74, 90, 99)">31 months in finance and 27 in engineering.</p>
+              <h3 class="h7s">Finance</h3>
+              <div class="r7">
+                <img alt="Nixa Asset Management logo" class="logo" src="/assets/img/v7/69583800f236628d61fd8fed507a83a3.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">Nixa Asset Management</h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">Investment Professional (PE / Credit)</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Mar 2025 to now · Mumbai</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">
+                    A sector-agnostic PE and credit fund. One of a three-member investments team.
+                  </p>
+                  <ul class="sub7">
+                    <li>Underwriting: Hybrid, HoldCo / OpCo, Pre-IPO, Acquisition, Special Situations and Distressed Deals</li>
+                    <li>Origination, Fundraising and Data Tools</li>
+                  </ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="subh">Underwriting: Hybrid, HoldCo / OpCo, Pre-IPO, Acquisition, Special Situations and Distressed Deals</p>
+                    <p class="bl">Drafted term sheets, investment committee memos and financial models.</p>
+                    <p class="bl">Took mandates to the pre-investment committee stage across oil and gas, power, real estate and technology.</p>
+                    <p class="bl">
+                      Presented to senior leadership and management. Coordinated with internal and external stakeholders (lawyers, bankers and company
+                      CEOs and CFOs).
+                    </p>
+                    <p class="subh">Origination, Fundraising and Data Tools</p>
+                    <p class="bl">Originated a promoter financing for a stake buyback at a hostel chain. Arranged meetings with the CEO and CFO.</p>
+                    <p class="bl">Built a fundraising database of family offices.</p>
+                    <p class="bl">
+                      Wrote a Python tool that collects data on listed peers, in place of a paid data service.
+                      <a href="https://github.com/cyberdrk/Yfinance-data-fetcher">Code on GitHub</a>
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="r7">
+                <img alt="BNP Paribas logo" class="logo" src="/assets/img/v7/7d61f2199812b87c291094f29de8bb9a.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.bnpparibas.co.in/">BNP Paribas</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">
+                    Analyst, Global Markets Front Office (India Equities). Reported to the CEO.
+                  </p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Apr 2024 to Jan 2025 · Mumbai</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">
+                    One of 4 hired in India. Worked in the CEO’s Office on strategy for boosting the P&amp;L of the Indian equities business.
+                  </p>
+                  <ul class="sub7">
+                    <li>Drove AI Integration for the APAC Front Office</li>
+                    <li>Led a Cross-Functional Fix of the Client Onboarding Process with the COO</li>
+                    <li>Spearheaded USD xxxm+ Long-Term Growth Opportunities, Identifying India / APAC Ex-Japan Investors in the US, UK and EMEA</li>
+                    <li>Pioneered a Data-Driven CRM Strategy to Identify and Target Key Decision Makers</li>
+                    <li>Institutional Equities Sales and Capital Markets</li>
+                  </ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="subh">Drove AI Integration for the APAC Front Office</p>
+                    <p class="bl">
+                      Negotiated early access to Mistral by coordinating with 10+ departments across EMEA and APAC. Client queries now turn around 4x
+                      faster.
+                    </p>
+                    <p class="subh">Led a Cross-Functional Fix of the Client Onboarding Process with the COO</p>
+                    <p class="bl">
+                      Achieved a topline unlock of USD xxm. Reduced client onboarding time from 2 years to 3 months by debottlenecking the process
+                      flow.
+                    </p>
+                    <p class="subh">
+                      Spearheaded USD xxxm+ Long-Term Growth Opportunities, Identifying India / APAC Ex-Japan Investors in the US, UK and EMEA
+                    </p>
+                    <p class="bl">Boosted coverage of international investors by xx%.</p>
+                    <p class="subh">Pioneered a Data-Driven CRM Strategy to Identify and Target Key Decision Makers</p>
+                    <p class="bl">Segmented clients by stock coverage.</p>
+                    <p class="bl">Raised the views of India products by x times in 4 months by mapping and targeting decision makers.</p>
+                    <p class="subh">Institutional Equities Sales and Capital Markets</p>
+                    <p class="bl">Wrote daily market roundups and research emails. Answered client queries on Bloomberg.</p>
+                    <p class="bl">Arranged roadshows between company CFOs and investors. Worked on an IPO and block deals.</p>
+                  </details>
+                </div>
+              </div>
+              <div class="r7">
+                <img alt="Edelweiss Global Markets logo" class="logo" src="/assets/img/v7/892648ffcc0472d3fd25149e2c60cc1b.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.edelweissfin.com/">Edelweiss Global Markets</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">Discretionary Trading Intern, Long/Short Prop Desk</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Apr to Jun 2023 · Mumbai</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">MBA internship.</p>
+                  <ul class="sub7">
+                    <li>Discretionary Trading Through Live Earnings Calls</li>
+                  </ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="subh">Discretionary Trading Through Live Earnings Calls</p>
+                    <p class="bl">Built a quantitative model using Bloomberg earnings data.</p>
+                  </details>
+                </div>
+              </div>
+              <h3 class="h7s">Engineering and Research</h3>
+              <div class="r7">
+                <img alt="Rapyuta Robotics logo" class="logo" src="/assets/img/v7/ebe6ea8c0d09541e72af2081aae1a483.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.rapyuta-robotics.com/">Rapyuta Robotics</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">Robotics Software Engineer, Professional Services</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Jul 2019 to Aug 2020 · Tokyo and Bengaluru</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">
+                    Robot integration, warehouse automation and digital twins for the world’s largest Japanese conglomerates.
+                    <b>3.5 months on site in Tokyo, Japan.</b>
+                  </p>
+                  <p style="margin: 6px 0px 0px; font-size: 15px; line-height: 1.6">
+                    Showed multi-robot collaboration to clients and press at the Kyoto Smart City Expo 2019, with the CEO on live TV. The demo won
+                    Kyoto government R&amp;D funding, and the Kyoto Shimbun covered it.
+                    <a href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/details/experience/">Press coverage on LinkedIn</a>
+                  </p>
+                  <ul class="sub7"></ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="bl">Automated forklift and rack operator roles in client warehouses.</p>
+                    <p class="bl">
+                      Won a Spot Award for architecting and building the digital twin simulation stack, which made overnight releases of new features
+                      to clients possible.
+                    </p>
+                  </details>
+                </div>
+              </div>
+              <div class="r7">
+                <img alt="Protegrity logo" class="logo" src="/assets/img/v7/169e27321fd54382fa76aa73ffefeca3.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.protegrity.com/">Protegrity</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">Software Engineer, Global Cloud and Data Security R&amp;D</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Jan 2021 to Mar 2022 · India</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">AI and data security for enterprises.</p>
+                  <ul class="sub7">
+                    <li>AWS / Python Migration Strategy Impacting xxx+ Global Enterprise Customers</li>
+                    <li>Cloud Strategy and Microservices Transformation with the Director</li>
+                    <li>Revamped the Product Rollout and Testing Process Through Root-Cause Analysis of Bottlenecks</li>
+                  </ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="subh">AWS / Python Migration Strategy Impacting xxx+ Global Enterprise Customers</p>
+                    <p class="bl">Devised the OS and Python migration of the product, from roadmap to production on AWS.</p>
+                    <p class="subh">Cloud Strategy and Microservices Transformation with the Director</p>
+                    <p class="bl">
+                      Saved xx% of the team’s maintenance time by eliminating xxx+ redundant features, moving from a monolithic to a microservices
+                      structure.
+                    </p>
+                    <p class="subh">Revamped the Product Rollout and Testing Process Through Root-Cause Analysis of Bottlenecks</p>
+                    <p class="bl">Halved the rollout cycle and raised the testing pass rate to 100%.</p>
+                  </details>
+                </div>
+              </div>
+              <div class="r7">
+                <img alt="Changwon National University logo" class="logo" src="/assets/img/v7/1c587892cf3847ddfd08e6e39f4bd47c.png" />
+                <div>
+                  <h4 class="orgt" style="margin: 0px; font-size: 17px; font-weight: 600; line-height: 1.35">
+                    <a class="olink" href="https://www.changwon.ac.kr/">Changwon National University</a>
+                  </h4>
+                  <p style="margin: 2px 0px 0px; font-size: 15px; font-weight: 600">AI Research Intern, Visual AI Lab</p>
+                  <p class="mt" style="margin: 2px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">May to Jul 2018 · Korea</p>
+                  <p style="margin: 8px 0px 0px; font-size: 15px; line-height: 1.6">
+                    Selected as 1 of 1K+ VJTI students for an international internship.
+                  </p>
+                  <ul class="sub7">
+                    <li>Visual AI Research, Funded by the National Research Foundation of Korea</li>
+                    <li>Seminars for Korean Graduate Students</li>
+                  </ul>
+                  <details class="more">
+                    <summary><span class="op">Show details</span><span class="cl">Hide details</span></summary>
+                    <p class="subh">Visual AI Research, Funded by the National Research Foundation of Korea</p>
+                    <p class="bl">
+                      Research across image dehazing, colour gamut mapping and face recognition.
+                      <a href="https://islab.changwon.ac.kr">Lab website</a>
+                    </p>
+                    <p class="bl">
+                      Raised colour saturation on 4K displays about 7x by adding one parameter to a published method.
+                      <a href="https://github.com/cyberdrk/Color">Code on GitHub</a>
+                    </p>
+                    <p class="bl">Submitted a paper to IET Electronics Letters, 2018.</p>
+                    <p class="subh">Seminars for Korean Graduate Students</p>
+                    <p class="bl">Gave seminars and taught AI research to Korean graduate students.</p>
+                  </details>
+                </div>
+              </div>
+            </section>
+            <section class="s7" id="skills">
+              <h2 class="h7">
+                <span><i class="tw">Skills</i></span>
+              </h2>
+              <h3 class="h7s">Business</h3>
+              <div class="sk" style="border-top: 0px">
+                <p>Finance and Strategy</p>
+                <ul class="chips">
+                  <li>Credit underwriting</li>
+                  <li>Financial modelling</li>
+                  <li>Memo making</li>
+                  <li>Term sheets</li>
+                  <li>Due diligence</li>
+                  <li>Strategy and P&amp;L projects</li>
+                </ul>
+              </div>
+              <div class="sk">
+                <p>Global Markets and Trading</p>
+                <ul class="chips">
+                  <li>Institutional equity sales</li>
+                  <li>Investor coverage</li>
+                  <li>Discretionary trading</li>
+                </ul>
+              </div>
+              <h3 class="h7s">Technical</h3>
+              <div class="sk">
+                <p>Languages and Tools</p>
+                <ul class="chips">
+                  <li>Python</li>
+                  <li>MATLAB</li>
+                  <li>Git</li>
+                  <li>CI/CD</li>
+                  <li>Docker</li>
+                  <li>JIRA</li>
+                  <li>Linux</li>
+                  <li>C</li>
+                  <li>C++</li>
+                  <li>Embedded C</li>
+                  <li>Java</li>
+                </ul>
+              </div>
+              <div class="sk">
+                <p>Robotics Platforms</p>
+                <ul class="chips">
+                  <li>Robot Operating System (ROS)</li>
+                  <li>Gazebo</li>
+                </ul>
+              </div>
+              <div class="sk">
+                <p>Microcomputers</p>
+                <ul class="chips">
+                  <li>Raspberry Pi</li>
+                  <li>Arduino</li>
+                </ul>
+              </div>
+            </section>
+            <section class="s7" id="honours">
+              <h2 class="h7">
+                <span><i class="tw">Honours</i></span>
+              </h2>
+              <div class="hc">
+                <div>
+                  <img alt="Aditya Birla Group Scholar logo" class="logo" src="/assets/img/v7/2f59729dc94c5f1ac6847fe66b6a15ee.png" />
+                  <p class="orgt" style="margin: 12px 0px 0px; font-size: 20px; line-height: 1.3; font-weight: 600">Aditya Birla Group Scholar</p>
+                  <p class="hstat"><b>1 of 15</b> scholars chosen from the top 8 IIMs. The only one from IIM Calcutta. INR 300K scholarship.</p>
+                  <p class="mt" style="margin: 6px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Aditya Birla Group, 2022-23</p>
+                  <p style="margin: 8px 0px 0px; font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap">
+                    <a href="https://www.adityabirlascholars.net/">Aditya Birla Scholars</a
+                    ><a href="https://www.linkedin.com/feed/update/urn:li:activity:7043298166946840576">LinkedIn post</a>
+                  </p>
+                </div>
+                <div>
+                  <img alt="Female All Rounder Award logo" class="logo" src="/assets/img/v7/1c5d1552888d5867de5a93d9e3ab0b29.png" />
+                  <p class="orgt" style="margin: 12px 0px 0px; font-size: 18px; line-height: 1.3; font-weight: 600">Female All Rounder Award</p>
+                  <p class="hstat">
+                    The <b>Monalisa Gupta Memorial Award</b>, INR 88K, presented by Uday Kotak at the <b>IIM Calcutta Convocation</b>.
+                  </p>
+                  <p class="mt" style="margin: 6px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">IIM Calcutta, 2024</p>
+                  <p style="margin: 8px 0px 0px; font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap">
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7206170491760304128">LinkedIn post</a>
+                  </p>
+                </div>
+                <div>
+                  <img alt="Kyoto Government R&amp;D Funding logo" class="logo" src="/assets/img/v7/ebe6ea8c0d09541e72af2081aae1a483.png" />
+                  <p class="orgt" style="margin: 12px 0px 0px; font-size: 18px; line-height: 1.3; font-weight: 600">
+                    Kyoto Government R&amp;D Funding
+                  </p>
+                  <p class="hstat"><b>JPY 1.5m</b>, after a multi-robot demo at the Kyoto Smart City Expo, shown on live TV.</p>
+                  <p class="mt" style="margin: 6px 0px 0px; font-size: 14px; color: rgb(74, 90, 99)">Rapyuta Robotics, 2019</p>
+                </div>
+              </div>
+              <div style="margin-top: 20px">
+                <h3 class="h7s">Academic</h3>
+                <div class="hr7">
+                  <span class="yr">2019</span
+                  ><img
+                    alt="Department of Electrical Engineering, VJTI logo"
+                    class="logo"
+                    src="/assets/img/v7/b8191ade4d9dd705c65316842b45bc80.png"
+                  />
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Electrical Department Farewell Award Winner</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)">
+                        · <a class="olink" href="https://vjti.ac.in/">Department of Electrical Engineering, VJTI</a></span
+                      >
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">Two department awards for outstanding achievements.</p>
+                  </div>
+                </div>
+                <div class="hr7">
+                  <span class="yr">2015</span><span aria-hidden="true" class="logo mono">GoI</span>
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">INSPIRE Scholar</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)">
+                        · <a class="olink" href="https://online-inspire.gov.in/">Government of India</a></span
+                      >
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">
+                      Scholarship for science students in the Class XII board exams.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 20px">
+                <h3 class="h7s">Competitions</h3>
+                <div class="hr7">
+                  <span class="yr">2018</span><span aria-hidden="true" class="logo mono">SIH</span>
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Smart India Hackathon</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)">
+                        · <a class="olink" href="https://www.sih.gov.in/">Ministry of Railways, Government of India</a></span
+                      >
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">
+                      3rd place nationally of 100K+ participants. INR 50K award.<span
+                        style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px"
+                        ><a
+                          href="https://web.archive.org/web/20191003052053/http://www.vjti.ac.in/index.php/component/content/article/2-uncategorised/180-stuacc"
+                          style="font-size: 14px"
+                          >VJTI achievements page (archived)</a
+                        ><a
+                          href="https://web.archive.org/web/20191003052053im_/http://www.vjti.ac.in/images/Achievements/a6.jpg"
+                          style="font-size: 14px"
+                          >Photo (archived)</a
+                        ></span
+                      >
+                    </p>
+                  </div>
+                </div>
+                <div class="hr7">
+                  <span class="yr">2019</span><img alt="Aero India logo" class="logo" src="/assets/img/v7/b8191ade4d9dd705c65316842b45bc80.png" />
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Aero India Students’ Pavilion</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)"> · <a class="olink" href="https://aeroindia.gov.in/">Aero India</a></span>
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">Top 17 of 120+ entries, with an autonomous quadrotor.</p>
+                  </div>
+                </div>
+                <div class="hr7">
+                  <span class="yr">2023</span><img alt="IIM Calcutta logo" class="logo" src="/assets/img/v7/1c5d1552888d5867de5a93d9e3ab0b29.png" />
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Venture Capital Investment Challenge</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)"> · <a class="olink" href="https://www.iimcal.ac.in/">IIM Calcutta</a></span>
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">Campus finalist.</p>
+                  </div>
+                </div>
+                <div class="hr7">
+                  <span class="yr">2016-17</span><span aria-hidden="true" class="logo mono">IITB</span>
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">e-Yantra Robotics Competition</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)"> · <a class="olink" href="https://www.e-yantra.org/">IIT Bombay</a></span>
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">Pre-finalist.</p>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top: 20px">
+                <h3 class="h7s">Work</h3>
+                <div class="hr7">
+                  <span class="yr">2023</span
+                  ><img alt="Edelweiss Global Markets logo" class="logo" src="/assets/img/v7/892648ffcc0472d3fd25149e2c60cc1b.png" />
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Pre-Placement Offer</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)">
+                        · <a class="olink" href="https://www.edelweissfin.com/">Edelweiss Global Markets</a></span
+                      >
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">Sole PPO awardee, pan India.</p>
+                  </div>
+                </div>
+                <div class="hr7">
+                  <span class="yr">2020</span
+                  ><img alt="Rapyuta Robotics logo" class="logo" src="/assets/img/v7/ebe6ea8c0d09541e72af2081aae1a483.png" />
+                  <div>
+                    <p style="margin: 0px; font-size: 16px; line-height: 1.45">
+                      <span class="orgt" style="font-weight: 600">Spot Award</span
+                      ><span class="mt" style="color: rgb(74, 90, 99)">
+                        · <a class="olink" href="https://www.rapyuta-robotics.com/">Rapyuta Robotics</a></span
+                      >
+                    </p>
+                    <p style="margin: 2px 0px 0px; font-size: 15px; line-height: 1.5">
+                      For architecting and building the digital twin simulation stack.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="s7" id="projects">
+              <h2 class="h7">
+                <span><i class="tw">Projects</i></span>
+              </h2>
+              <div class="pj">
+                <a href="/projects/color-gamut-expansion/" style="text-decoration: none; display: block">
+                  <div style="position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: rgb(11, 36, 52)">
+                    <img
+                      alt=""
+                      src="/assets/img/v7/4e1f00906f652e5da38ca0e4a193bc16.jpg"
+                      style="width: 100%; height: 100%; object-fit: cover; display: block"
+                    /><span class="demo">Open the demo</span>
+                  </div>
+                  <p class="orgt" style="margin: 10px 0px 0px; font-size: 17px; font-weight: 500">Colour Gamut Expansion</p>
+                  <p style="margin: 2px 0px 0px; font-size: 14px; line-height: 1.5">Fills a 4K screen’s colour range with HD video.</p></a
+                ><a href="/projects/traviol/" style="text-decoration: none; display: block">
+                  <div style="position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: rgb(11, 36, 52)">
+                    <img
+                      alt=""
+                      src="/assets/img/v7/1ca79a608cb847a92eac046cfac78a7d.jpg"
+                      style="width: 100%; height: 100%; object-fit: cover; display: block"
+                    /><span class="demo">Open the demo</span>
+                  </div>
+                  <p class="orgt" style="margin: 10px 0px 0px; font-size: 17px; font-weight: 500">TraViol</p>
+                  <p style="margin: 2px 0px 0px; font-size: 14px; line-height: 1.5">Finds speeding cars and reads plates from one camera.</p></a
+                ><a href="https://github.com/cyberdrk/Yfinance-data-fetcher" style="text-decoration: none; display: block">
+                  <div style="position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: rgb(11, 36, 52)">
+                    <div
+                      style="
+                        width: 100%;
+                        height: 100%;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        color: rgb(159, 211, 214);
+                        font-size: 15px;
+                      "
+                    >
+                      Tickers to Excel
+                    </div>
+                    <span class="demo">Code on GitHub</span>
+                  </div>
+                  <p class="orgt" style="margin: 10px 0px 0px; font-size: 17px; font-weight: 500">Market Data Downloader</p>
+                  <p style="margin: 2px 0px 0px; font-size: 14px; line-height: 1.5">
+                    Pick tickers and fields, then download Excel or a Colab script.
+                  </p></a
+                >
+              </div>
+            </section>
+            <section class="s7" id="outside">
+              <h2 class="h7">
+                <span><i class="tw">Personal</i></span>
+              </h2>
+              <div style="display: grid; grid-template-columns: minmax(0px, 1fr) 280px; gap: 28px; align-items: start; margin-top: 4px">
+                <div>
+                  <h3 class="h7s">Adventure</h3>
+                  <ul style="margin: 4px 0px 0px; padding: 0px; list-style: none; font-size: 16px; line-height: 1.5">
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      <a class="olink" href="https://www.divessi.com/">SSI</a> Level I Freediver, certified in the Andamans. One of fewer than 70
+                      Indians internationally certified to dive past 60 feet on a single breath.
+                      <a href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/details/featured/">See it on LinkedIn</a>
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      <a class="olink" href="https://www.yai.org.in/">Yachting Association of India</a> Level 1 Sailor. 1 of 1.6K+ certified, trained
+                      on a 26 ft keelboat. <a href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/details/featured/">See the post</a>
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      Surfing in the Arabian Sea on an eight-foot foam board.
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      Skydiving from 15,000 ft in Portugal, and bungee jumping.
+                    </li>
+                  </ul>
+                  <h3 class="h7s">Emceeing</h3>
+                  <ul style="margin: 4px 0px 0px; padding: 0px; list-style: none; font-size: 16px; line-height: 1.5">
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      Anchored the IIM Calcutta alumni reunion in 2023 and 2025, for 270+ alumni with the Mumbai chapter President, a former CEO of
+                      Reliance Retail and Dabur.
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      Hosted a nationwide <a class="olink" href="https://tribal.nic.in/">Ministry of Tribal Affairs</a> event on my own.
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      Emceed the Ramanujan hostel farewell for 200+ students.
+                    </li>
+                  </ul>
+                  <h3 class="h7s">Other</h3>
+                  <ul style="margin: 4px 0px 0px; padding: 0px; list-style: none; font-size: 16px; line-height: 1.5">
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">Learning French, at A2 level.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">I read a lot and collect Tintin books.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">Quizzing.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">Board games.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">Heritage walks.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">14 solo trips so far.</li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">I enjoy watching golf.</li>
+                  </ul>
+                  <h3 class="h7s">Organisations I Support</h3>
+                  <ul style="margin: 4px 0px 0px; padding: 0px; list-style: none; font-size: 16px; line-height: 1.5">
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      <a href="https://www.akshayapatra.org/">Akshaya Patra Foundation</a>
+                    </li>
+                    <li style="padding: 7px 0px; border-top: 1px solid rgba(11, 36, 52, 0.12)">
+                      <a href="https://www.ogq.org/">Olympic Gold Quest (OGQ)</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="pflip" style="margin-top: 22px">
+                  <img alt="Dipti freediving in the Andamans" src="/assets/img/v7/f5f5483d9ba0673ab8c29d70ece9a7b1.jpg" /><img
+                    alt="Dipti sailing off Mumbai"
+                    src="/assets/img/v7/d1dc926d2c3c22b5663e10f4cc826a4f.jpg"
+                  />
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+        <footer class="foot" id="contact" style="padding: 56px 0px 52px; color: rgb(238, 246, 246); position: relative; z-index: 1">
+          <div class="wrap">
+            <div class="contact-h">
+              <svg
+                aria-hidden="true"
+                class="sub"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.2"
+                viewbox="0 0 120 64"
+              >
+                <path d="M14 40 Q14 26 34 26 L86 26 Q106 26 106 40 Q106 54 86 54 L34 54 Q14 54 14 40Z"></path>
+                <path d="M48 26 L52 14 L70 14 L74 26"></path>
+                <path d="M62 14 L62 4 L72 4"></path>
+                <circle cx="44" cy="40" r="4.5"></circle>
+                <circle cx="62" cy="40" r="4.5"></circle>
+                <circle cx="80" cy="40" r="4.5"></circle>
+                <path d="M106 40 L114 32 M106 40 L114 48"></path>
+                <path d="M8 34 Q4 30 8 26 M6 46 Q2 50 6 54"></path>
+              </svg>
+              <h2 class="flip"><span class="f1">Contact</span><span class="f2">19.0760° N, 72.8777° E</span></h2>
+            </div>
+            <p style="margin: 12px 0px 0px; color: rgb(207, 230, 232)">LinkedIn is the best way to reach me :) CV available on request.</p>
+            <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px">
+              <a class="ico" href="https://www.linkedin.com/in/dipti-kulkarni-34a731144/"
+                ><svg viewbox="0 0 24 24">
+                  <rect height="18" rx="3" width="18" x="3" y="3"></rect>
+                  <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg
+                >LinkedIn</a
+              >
+              <a class="ico" href="https://github.com/cyberdrk"
+                ><svg viewbox="0 0 24 24">
+                  <path
+                    d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"
+                  ></path></svg
+                >GitHub</a
+              >
+            </div>
+          </div>
+          <div class="wrap">
+            <p class="copy" style="margin: 28px 0px 0px; font-size: 13px; line-height: 1.5; color: rgb(159, 195, 203)">
+              © Copyright 2026 Dipti R. Kulkarni. Hosted by <a href="https://pages.github.com/" style="color: rgb(207, 230, 232)">GitHub Pages</a>.
+              Old website: <a href="https://cyberdrk.github.io/old/" style="color: rgb(207, 230, 232)">cyberdrk.github.io/old</a>
+            </p>
+          </div>
+        </footer>
+      </div>
+      <div aria-hidden="true" class="bub-layer"></div>
+    </div>
+    <script>
+      (function () {
+        var root = document.querySelector(".pg");
+        var theme = document.querySelector(".v7").parentElement;
+        var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+        var dark = null,
+          sea = false;
+        var btns = document.querySelectorAll("button.seabtn");
+        var seaBtn = btns[0],
+          darkBtn = btns[1];
+        var hello = document.querySelector("h1 .type");
+        function paint() {
+          var dk = dark === null ? !!(mq && mq.matches) : dark;
+          theme.className = dk ? "theme theme-dark" : "theme";
+          darkBtn.textContent = "Dark mode " + (dk ? "on" : "off");
+          darkBtn.setAttribute("aria-pressed", dk ? "true" : "false");
+          root.className = sea ? "pg sea-on" : "pg";
+          seaBtn.textContent = "Sea mode " + (sea ? "on" : "off");
+          seaBtn.setAttribute("aria-pressed", sea ? "true" : "false");
+          if (hello) {
+            var caret = hello.querySelector(".caret");
+            hello.textContent = sea ? "Hello, I’m Dipti :)" : "Hi, I’m Dipti.";
+            if (caret) hello.appendChild(caret);
+          }
+        }
+        darkBtn.addEventListener("click", function () {
+          var dk = dark === null ? !!(mq && mq.matches) : dark;
+          dark = !dk;
+          paint();
+        });
+        seaBtn.addEventListener("click", function () {
+          sea = !sea;
+          paint();
+        });
+        if (mq && mq.addEventListener) mq.addEventListener("change", paint);
+        paint();
+
+        // menu: smooth scroll and the current-section bubble
+        var ids = ["about", "education", "work", "skills", "honours", "projects", "outside", "contact"];
+        var navs = document.querySelectorAll(".toc a");
+        function mark(id) {
+          navs.forEach(function (a) {
+            var on = a.getAttribute("href") === "#" + id;
+            a.className = on ? "on" : "";
+            a.setAttribute("aria-current", on ? "location" : "false");
+          });
+        }
+        document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+          a.addEventListener("click", function (e) {
+            var id = a.getAttribute("href").slice(1),
+              el = document.getElementById(id);
+            if (!el) return;
+            e.preventDefault();
+            mark(id);
+            el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+          });
+        });
+        function spy() {
+          var cur = ids[0];
+          ids.forEach(function (i) {
+            var el = document.getElementById(i);
+            if (el && el.getBoundingClientRect().top < 160) cur = i;
+          });
+          if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = "contact";
+          mark(cur);
+        }
+        window.addEventListener("scroll", spy, { passive: true });
+        spy();
+
+        // headings type in as they come into view
+        if (!still && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("v7typing");
+          var io = new IntersectionObserver(
+            function (es) {
+              es.forEach(function (en) {
+                if (en.isIntersecting) {
+                  en.target.classList.add("seen");
+                  io.unobserve(en.target);
+                }
+              });
+            },
+            { rootMargin: "0px 0px -12% 0px" }
+          );
+          document.querySelectorAll(".h7").forEach(function (h) {
+            io.observe(h);
+          });
+        }
+
+        // sea mode: tap for bubbles, hold for one big bubble
+        var layer = document.querySelector(".bub-layer"),
+          t0 = 0,
+          held = null,
+          timer = null,
+          hx = 0,
+          hy = 0;
+        function bubble(cls, x, y, s, delay, life) {
+          var b = document.createElement("span");
+          b.className = cls;
+          b.style.cssText =
+            "left:" +
+            x +
+            "px;top:" +
+            y +
+            "px;width:" +
+            s +
+            "px;height:" +
+            s +
+            "px;margin:" +
+            -s / 2 +
+            "px 0 0 " +
+            -s / 2 +
+            "px;animation-delay:" +
+            delay +
+            "s";
+          layer.appendChild(b);
+          setTimeout(function () {
+            b.remove();
+          }, life);
+        }
+        root.addEventListener("pointerdown", function (e) {
+          if (!sea || !layer) return;
+          var r = root.getBoundingClientRect();
+          hx = Math.round(e.clientX - r.left);
+          hy = Math.round(e.clientY - r.top);
+          t0 = Date.now();
+          clearInterval(timer);
+          timer = setInterval(function () {
+            var h = Date.now() - t0;
+            if (h > 260) held = Math.round(Math.min(180, 24 + (h - 260) * 0.12));
+          }, 40);
+        });
+        function up() {
+          if (timer === null) return;
+          clearInterval(timer);
+          timer = null;
+          if (held) bubble("bub big", hx, hy, held, 0, 7200);
+          else
+            for (var i = 0; i < 6; i++) {
+              var s = 8 + Math.round(Math.random() * 16);
+              bubble("bub", Math.round(hx + (Math.random() - 0.5) * 50), Math.round(hy + (Math.random() - 0.5) * 20), s, (i * 0.08).toFixed(2), 3400);
+            }
+          held = null;
+        }
+        ["pointerup", "pointerleave", "pointercancel"].forEach(function (ev) {
+          root.addEventListener(ev, up);
+        });
+      })();
+    </script>
+  </body>
+</html>
