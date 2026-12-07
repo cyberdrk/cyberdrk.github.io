@@ -1574,3 +1574,10 @@ html,
 body {
   margin: 0;
 }
+
+.photo.js img {
+  animation: none !important;
+}
+.photo.js {
+  cursor: pointer;
+}
