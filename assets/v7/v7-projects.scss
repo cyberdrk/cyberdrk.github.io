@@ -341,3 +341,39 @@ html[data-theme="dark"] {
   background: #8fd0dc;
   color: #0b2434;
 }
+
+// Caesar cipher
+.cc-text {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.cc-row[hidden],
+.md-code[hidden] {
+  display: none;
+}
+.cc-row .md-group {
+  flex-basis: 100%;
+  margin: 0;
+}
+.cc-num {
+  flex: 0 0 90px;
+}
+.cc-range {
+  flex: 1 1 200px;
+  accent-color: #12506a;
+}
+.theme-dark .cc-range {
+  accent-color: #8fd0dc;
+}
