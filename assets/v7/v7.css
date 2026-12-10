@@ -1777,7 +1777,7 @@ html[data-theme="dark"] .fun-done {
 }
 
 /* Disco mode: the picked colour fills the page background */
-html.disco .pg {
+html.disco-pick .pg {
   background: var(--disco-bg) !important;
   transition: background 0.4s;
 }

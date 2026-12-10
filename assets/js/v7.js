@@ -267,12 +267,17 @@
   var MODES = ["normal", "disco", "matrix"];
   var NEXT_LABEL = { normal: "Disco", disco: "Matrix", matrix: "Normal" };
   var mode = "normal";
-  var hue = 265;
-  var satur = 55;
+  // Disco mode starts on the site's own light blue. A picked colour replaces it until the tab closes.
+  var hue = 186;
+  var satur = 40;
+  var picked = false;
   try {
     mode = sessionStorage.getItem("v7-fun") || "normal";
-    hue = +(sessionStorage.getItem("v7-hue") || hue);
-    satur = +(sessionStorage.getItem("v7-sat") || satur);
+    picked = sessionStorage.getItem("v7-hue") !== null;
+    if (picked) {
+      hue = +sessionStorage.getItem("v7-hue");
+      satur = +sessionStorage.getItem("v7-sat");
+    }
   } catch (e) {}
   if (MODES.indexOf(mode) < 0) mode = "normal";
 
@@ -292,7 +297,7 @@
   var panel = fun.querySelector(".fun-panel");
   var wheel = fun.querySelector(".fun-wheel");
   var SCENES = [
-    ["Aqua", 186, 70],
+    ["Light blue (default)", 186, 40, true],
     ["Ocean", 205, 80],
     ["Forest", 140, 45],
     ["Sunset", 24, 90],
@@ -310,7 +315,8 @@
     b.setAttribute("aria-label", c[0]);
     b.style.background = "hsl(" + c[1] + " " + c[2] + "% 60%)";
     b.addEventListener("click", function () {
-      setColour(c[1], c[2]);
+      if (c[3]) resetColour();
+      else setColour(c[1], c[2]);
     });
     sw.appendChild(b);
   });
@@ -381,6 +387,7 @@
   function setColour(h, s2) {
     hue = h;
     satur = s2;
+    picked = true;
     try {
       sessionStorage.setItem("v7-hue", h);
       sessionStorage.setItem("v7-sat", s2);
@@ -388,7 +395,20 @@
     applyDisco();
     drawWheel();
   }
+  function resetColour() {
+    hue = 186;
+    satur = 40;
+    picked = false;
+    try {
+      sessionStorage.removeItem("v7-hue");
+      sessionStorage.removeItem("v7-sat");
+    } catch (e) {}
+    applyDisco();
+    drawWheel();
+  }
   function applyDisco() {
+    html.classList.toggle("disco-pick", mode === "disco" && picked);
+    if (!picked) return;
     var dk = isDark();
     var l1 = dk ? 14 : 93;
     var l2 = dk ? 22 : 84;
@@ -526,6 +546,7 @@
       sessionStorage.setItem("v7-fun", m);
     } catch (e) {}
     html.classList.toggle("disco", m === "disco");
+    if (m !== "disco") html.classList.remove("disco-pick");
     html.classList.toggle("matrix", m === "matrix");
     if (m === "disco") applyDisco();
     if (m === "matrix") {
