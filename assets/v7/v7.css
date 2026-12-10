@@ -136,7 +136,7 @@ body {
   margin-left: 8px;
   min-height: 40px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 9px;
   border: 1px solid rgba(11, 36, 52, 0.3);
   background: transparent;
   color: inherit;
@@ -1212,6 +1212,7 @@ html.v7typing .h7.seen .tw {
 }
 .rail .seabtn {
   align-self: flex-start;
+  margin-left: 0;
 }
 .col {
   display: flex;
