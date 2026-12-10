@@ -12,8 +12,8 @@
     <meta property="og:description" content="{{ page.description | escape }}">
     <link rel="icon" href="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png">
     {% include v7-fonts.html %}
-    <link rel="stylesheet" href="{{ '/assets/v7/v7.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/v7/v7-projects.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/v7/v7.css' | relative_url | bust_file_cache }}">
+    <link rel="stylesheet" href="{{ '/assets/v7/v7-projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body>
     <div
@@ -43,6 +43,6 @@
       </div>
       <div class="bub-layer" aria-hidden="true"></div>
     </div>
-    <script src="{{ '/assets/js/v7.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/v7.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>
