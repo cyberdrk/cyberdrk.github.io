@@ -546,8 +546,8 @@
     rain = null;
   }
 
-  // Matrix mode: headings type themselves out, then a Turbo C++ style cursor (a blinking
-  // underscore, ready to insert) waits after the last heading typed.
+  // Matrix mode: headings type themselves out, then a Turbo C++ style cursor (the full green
+  // block shown when Insert is pressed) blinks after the last heading typed.
   var mxCur = document.createElement("span");
   mxCur.className = "tc-cur";
   mxCur.setAttribute("aria-hidden", "true");
@@ -557,7 +557,7 @@
   var mxTimer = null;
   var mxDone = [];
   function mxTargets() {
-    return Array.prototype.slice.call(document.querySelectorAll("h1 .type, .v7title, .h7 .tw, .h7s"));
+    return Array.prototype.slice.call(document.querySelectorAll("h1 .type, .v7title, .h7 .tw, .h7s, .v7content h2, .v7content h3"));
   }
   function mxNext() {
     if (mxBusy || !mxQueue.length) return;
@@ -566,7 +566,10 @@
     el.setAttribute("data-mx-typed", "");
     var full = el.getAttribute("data-mx");
     var keep = el.querySelector(".caret");
-    el.parentNode.insertBefore(mxCur, el.nextSibling);
+    // The cursor sits just after the green heading bar.
+    var bar = el.classList.contains("tw") ? el.parentNode : el;
+    bar.parentNode.insertBefore(mxCur, bar.nextSibling);
+    mxCur.style.fontSize = getComputedStyle(bar).fontSize;
     if (still) {
       el.textContent = full;
       return mxNext();
@@ -633,6 +636,7 @@
     });
     mxDone = [];
     if (mxCur.parentNode) mxCur.parentNode.removeChild(mxCur);
+    mxCur.style.fontSize = "";
     paint();
   }
 
