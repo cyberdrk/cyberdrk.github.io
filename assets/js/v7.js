@@ -262,7 +262,7 @@
     });
   }
 
-  // Floating bubble, bottom left: Normal -> Disco mode -> Matrix mode -> Normal.
+  // Floating bubble, bottom right: Normal -> Disco mode -> Matrix mode -> Normal.
   var html = document.documentElement;
   var MODES = ["normal", "disco", "matrix"];
   var NEXT_LABEL = { normal: "Disco", disco: "Matrix", matrix: "Normal" };
@@ -417,6 +417,8 @@
   // The Matrix: green code rain behind the page.
   var rain = null;
   var rainTimer = null;
+  // Falling streams of mirrored glyphs. Each stream has a bright white head and a green tail that fades.
+  // Glyphs in the tail change now and then. Visitors who ask for reduced motion get a slower fall.
   function startRain() {
     if (rain) return;
     rain = document.createElement("canvas");
@@ -424,40 +426,95 @@
     rain.setAttribute("aria-hidden", "true");
     root.insertBefore(rain, root.firstChild);
     var ctx = rain.getContext("2d");
-    var glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789DIPTI";
-    var size = 16;
-    var drops = [];
-    var resize = function () {
-      rain.width = window.innerWidth;
-      rain.height = window.innerHeight;
-      drops = [];
-      for (var i = 0; i < Math.ceil(rain.width / size); i++) drops.push(Math.random() * -40);
-      ctx.fillStyle = "#000";
-      ctx.fillRect(0, 0, rain.width, rain.height);
+    var glyphs = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ012345789Z:.=*+-<>¦";
+    var size = 22;
+    var cols = 0;
+    var rows = 0;
+    var grid = [];
+    var streams = [];
+    var pace = still ? 0.45 : 1;
+    var pick = function () {
+      return glyphs.charAt(Math.floor(Math.random() * glyphs.length));
     };
-    var frame = function () {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
-      ctx.fillRect(0, 0, rain.width, rain.height);
-      ctx.font = size + "px 'Share Tech Mono', monospace";
-      for (var i = 0; i < drops.length; i++) {
-        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
-        var y = drops[i] * size;
-        ctx.fillStyle = Math.random() > 0.975 ? "#d6ffe0" : "#00ff41";
-        ctx.fillText(ch, i * size, y);
-        if (y > rain.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
+    var spawn = function (c, first) {
+      return {
+        c: c,
+        y: first ? Math.random() * rows * 1.5 - rows * 0.5 : -Math.random() * rows * 0.8,
+        v: (0.25 + Math.random() * 0.5) * pace,
+        len: 14 + Math.floor(Math.random() * 30),
+      };
+    };
+    var resize = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      rain.width = window.innerWidth * dpr;
+      rain.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(window.innerWidth / size);
+      rows = Math.ceil(window.innerHeight / size) + 1;
+      grid = [];
+      streams = [];
+      for (var c = 0; c < cols; c++) {
+        var col = [];
+        for (var r = 0; r < rows; r++) col.push(pick());
+        grid.push(col);
+        streams.push(spawn(c, true));
+        if (Math.random() < 0.6) streams.push(spawn(c, true));
+      }
+    };
+    var last = 0;
+    var frame = function (t) {
+      if (!rain) return;
+      rainTimer = requestAnimationFrame(frame);
+      if (t - last < 33) return;
+      last = t;
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+      ctx.font = "600 " + size + "px 'Share Tech Mono', 'MS Gothic', monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (var k = 0; k < 60; k++) {
+        var gc = grid[Math.floor(Math.random() * cols)];
+        if (gc) gc[Math.floor(Math.random() * rows)] = pick();
+      }
+      for (var i = 0; i < streams.length; i++) {
+        var s = streams[i];
+        s.y += s.v;
+        var head = Math.floor(s.y);
+        if (head - s.len > rows) {
+          streams[i] = spawn(s.c, false);
+          continue;
+        }
+        var x = s.c * size + size / 2;
+        for (var d = 0; d < s.len; d++) {
+          var r = head - d;
+          if (r < 0 || r >= rows) continue;
+          var ch = grid[s.c][r];
+          ctx.save();
+          ctx.translate(x, r * size);
+          ctx.scale(-1, 1);
+          if (d === 0) {
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = "#f4fff6";
+          } else {
+            var fade = 1 - d / s.len;
+            ctx.shadowColor = "#00ff41";
+            ctx.shadowBlur = d < 3 ? 8 : 0;
+            ctx.fillStyle = d < 3 ? "rgba(140, 255, 160, " + (0.95 * fade + 0.05) + ")" : "rgba(0, 255, 65, " + (0.85 * fade + 0.15) + ")";
+          }
+          ctx.fillText(ch, 0, 0);
+          ctx.restore();
+        }
       }
     };
     resize();
     window.addEventListener("resize", resize);
     rain._resize = resize;
-    if (still) {
-      for (var n = 0; n < 60; n++) frame();
-    } else rainTimer = setInterval(frame, 50);
+    rainTimer = requestAnimationFrame(frame);
   }
   function stopRain() {
     if (!rain) return;
-    clearInterval(rainTimer);
+    cancelAnimationFrame(rainTimer);
     window.removeEventListener("resize", rain._resize);
     rain.remove();
     rain = null;

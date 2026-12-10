@@ -1643,10 +1643,10 @@ body {
   }
 }
 
-/* Floating bubble, bottom left: Disco mode and Matrix mode */
+/* Floating bubble, bottom right: Disco mode and Matrix mode */
 .fun {
   position: fixed;
-  left: 18px;
+  right: 18px;
   bottom: 18px;
   z-index: 60;
   font-family:
@@ -1692,7 +1692,7 @@ body {
 }
 .fun-panel {
   position: absolute;
-  left: 0;
+  right: 0;
   bottom: 76px;
   width: 236px;
   padding: 14px;
@@ -1806,7 +1806,7 @@ html.matrix .rain {
   z-index: 0;
   width: 100vw;
   height: 100vh;
-  opacity: 0.32;
+  opacity: 0.6;
   pointer-events: none;
 }
 html.matrix .pg > .theme {
@@ -1817,7 +1817,10 @@ html.matrix .pg *:not(svg):not(svg *) {
   color: #00ff41 !important;
   font-family: "Share Tech Mono", "Courier New", monospace !important;
   border-color: rgba(0, 255, 65, 0.35) !important;
-  text-shadow: 0 0 6px rgba(0, 255, 65, 0.45);
+  text-shadow:
+    0 0 2px #000,
+    0 0 8px #000,
+    0 0 6px rgba(0, 255, 65, 0.4);
 }
 html.matrix .pg *:not(img):not(canvas):not(svg):not(svg *) {
   background-color: transparent !important;
