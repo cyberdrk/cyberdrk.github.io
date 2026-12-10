@@ -1694,7 +1694,7 @@ body {
 .fun-panel {
   position: absolute;
   right: 0;
-  bottom: 76px;
+  bottom: 184px;
   width: 236px;
   padding: 14px;
   border-radius: 16px;
@@ -1782,7 +1782,7 @@ html.disco-pick .pg {
   background: var(--disco-bg) !important;
   transition: background 0.4s;
 }
-html.disco .fun-bub {
+.fun-bub.b-hue {
   background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 22%),
     conic-gradient(#ff6b6b, #ffd36b, #7fe08a, #6bd5ff, #9d8bff, #ff6bd0, #ff6b6b);
   color: #0b2434;
@@ -1863,6 +1863,11 @@ html.matrix .pg ::selection {
   background: #00ff41;
   color: #000;
 }
+.fun-bub.b-sea {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 9%, rgba(255, 255, 255, 0) 22%),
+    linear-gradient(180deg, #3fb7d6, #0d5a86 70%, #0a3a5c);
+  color: #fff;
+}
 html.matrix .fun-bub {
   background: #000;
   color: #00ff41;
@@ -1872,6 +1877,167 @@ html.matrix .fun-bub {
 }
 @media (prefers-reduced-motion: reduce) {
   .fun-bub {
+    animation: none;
+  }
+}
+
+/* Mode menu: four bubbles fan out from the main bubble on hover or tap */
+.fun-menu {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+}
+.fun-menu::before {
+  content: "";
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  width: 200px;
+  height: 200px;
+  border-radius: 200px 0 0 0;
+}
+.fun.open .fun-menu,
+.fun.open .fun-menu::before {
+  pointer-events: auto;
+}
+@media (hover: hover) {
+  .fun:not(.rest):hover .fun-menu,
+  .fun:not(.rest):hover .fun-menu::before {
+    pointer-events: auto;
+  }
+}
+.fun-opt {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font:
+    600 11px/1 Inter,
+    sans-serif;
+  color: #0b2434;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(0, 0) scale(0.3);
+  transition:
+    transform 0.28s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.2s;
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.55),
+    0 5px 14px rgba(11, 36, 52, 0.22);
+}
+.fun.open .fun-opt,
+.fun:not(.rest):hover .fun-opt {
+  opacity: 1;
+}
+.fun.open .o-normal,
+.fun:not(.rest):hover .o-normal {
+  transform: translate(-112px, 0) scale(1);
+}
+.fun.open .o-sea,
+.fun:not(.rest):hover .o-sea {
+  transform: translate(-97px, -56px) scale(1);
+  transition-delay: 0.04s;
+}
+.fun.open .o-hue,
+.fun:not(.rest):hover .o-hue {
+  transform: translate(-56px, -97px) scale(1);
+  transition-delay: 0.08s;
+}
+.fun.open .o-matrix,
+.fun:not(.rest):hover .o-matrix {
+  transform: translate(0, -112px) scale(1);
+  transition-delay: 0.12s;
+}
+@media (hover: none) {
+  .fun:not(.open):hover .fun-opt {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+}
+.fun-opt:hover {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.6),
+    0 0 0 3px rgba(47, 181, 181, 0.55);
+}
+.fun-opt:focus-visible {
+  outline: 3px solid #2fb5b5;
+  outline-offset: 2px;
+}
+.fun-opt[aria-checked="true"] {
+  box-shadow:
+    inset 0 0 10px rgba(255, 255, 255, 0.6),
+    0 0 0 3px #0b2434;
+}
+.o-normal {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 22%),
+    radial-gradient(circle at 25% 70%, rgba(127, 231, 224, 0.7), transparent 55%), rgba(225, 246, 246, 0.95);
+}
+.o-sea {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9) 0 9%, rgba(255, 255, 255, 0) 22%),
+    linear-gradient(180deg, #3fb7d6, #0d5a86 70%, #0a3a5c);
+  color: #fff;
+}
+.o-hue {
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0) 22%),
+    conic-gradient(#ff6b6b, #ffd36b, #7fe08a, #6bd5ff, #9d8bff, #ff6bd0, #ff6b6b);
+}
+.o-matrix {
+  background: #000;
+  color: #00ff41;
+  border-color: #00ff41;
+  font-family: "B612 Mono", "Courier New", monospace;
+  text-shadow: 0 0 6px rgba(0, 255, 65, 0.7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fun-opt {
+    transition: opacity 0.15s;
+  }
+}
+
+/* Matrix mode: headings type out, then a Turbo C++ cursor (blinking underscore) waits */
+.tc-cur {
+  display: none;
+}
+html.matrix .pg .tc-cur.tc-cur {
+  display: inline-block;
+  padding: 0;
+  outline: none;
+  border: 0;
+  border-radius: 0;
+  width: 0.6em;
+  height: 0.13em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background-color: #00ff41 !important;
+  box-shadow: 0 0 6px rgba(0, 255, 65, 0.8) !important;
+  animation: tc-blink 0.53s steps(1) infinite;
+}
+html.matrix .pg .tc-cur.tc-cur.typing {
+  animation: none;
+}
+@keyframes tc-blink {
+  50% {
+    opacity: 0;
+  }
+}
+html.matrix .pg .tw,
+html.matrix .pg .type {
+  clip-path: none !important;
+  animation: none !important;
+}
+html.matrix .pg .caret {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.matrix .pg .tc-cur.tc-cur {
     animation: none;
   }
 }
