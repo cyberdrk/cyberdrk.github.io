@@ -1,3 +1,8 @@
+---
+layout: null
+permalink: /
+---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -6,7 +11,7 @@
     <link rel="icon" href="/assets/img/v7/f601454fe7763f0cd685e534c6c16c9d.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/assets/v7/v7.css" />
+    <link rel="stylesheet" href="{{ '/assets/v7/v7.css' | relative_url | bust_file_cache }}" />
     <title>Dipti R. Kulkarni</title>
     <meta
       name="description"
@@ -952,6 +957,6 @@
       </div>
       <div aria-hidden="true" class="bub-layer"></div>
     </div>
-    <script src="/assets/js/v7.js"></script>
+    <script src="{{ '/assets/js/v7.js' | relative_url | bust_file_cache }}"></script>
   </body>
 </html>
