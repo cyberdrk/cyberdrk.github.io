@@ -262,10 +262,9 @@
     });
   }
 
-  // Floating bubble, bottom right: Normal -> Disco mode -> Matrix mode -> Normal.
+  // Floating bubble, bottom right. Hover (or tap) shows four mode bubbles: Normal, Sea, Hue, Matrix.
   var html = document.documentElement;
   var MODES = ["normal", "disco", "matrix"];
-  var NEXT_LABEL = { normal: "Disco", disco: "Matrix", matrix: "Normal" };
   var mode = "normal";
   // Disco mode starts on the site's own light blue. A picked colour replaces it until the tab closes.
   var hue = 186;
@@ -284,13 +283,19 @@
   var fun = document.createElement("div");
   fun.className = "fun";
   fun.innerHTML =
-    '<div class="fun-panel" id="fun-panel" role="dialog" aria-label="Disco mode colour" hidden>' +
+    '<div class="fun-panel" id="fun-panel" role="dialog" aria-label="Hue mode colour" hidden>' +
     '<p class="fun-title">Pick a colour</p>' +
     '<canvas class="fun-wheel" width="200" height="200" aria-label="Colour wheel. Click or drag to pick a colour." role="img"></canvas>' +
     '<div class="fun-sw" role="group" aria-label="Colour scenes"></div>' +
     '<div class="fun-row"><button type="button" class="fun-link" data-act="normal">Back to normal</button>' +
     '<button type="button" class="fun-done" data-act="close">Done</button></div></div>' +
-    '<button type="button" class="fun-bub" aria-controls="fun-panel"><span class="fun-lbl"></span></button>';
+    '<div class="fun-menu" id="fun-menu" role="menu" aria-label="Site modes">' +
+    '<button type="button" role="menuitemradio" class="fun-opt o-normal" data-mode="normal">Normal</button>' +
+    '<button type="button" role="menuitemradio" class="fun-opt o-sea" data-mode="sea">Sea</button>' +
+    '<button type="button" role="menuitemradio" class="fun-opt o-hue" data-mode="hue">Hue</button>' +
+    '<button type="button" role="menuitemradio" class="fun-opt o-matrix" data-mode="matrix">Matrix</button>' +
+    "</div>" +
+    '<button type="button" class="fun-bub" aria-haspopup="menu" aria-controls="fun-menu" aria-expanded="false"><span class="fun-lbl"></span></button>';
   document.body.appendChild(fun);
   var bub = fun.querySelector(".fun-bub");
   var lbl = fun.querySelector(".fun-lbl");
@@ -530,7 +535,8 @@
     resize();
     window.addEventListener("resize", resize);
     rain._resize = resize;
-    rainTimer = requestAnimationFrame(frame);
+    // Draw the first frame straight away, then keep going on each animation frame.
+    frame(performance.now());
   }
   function stopRain() {
     if (!rain) return;
@@ -538,6 +544,96 @@
     window.removeEventListener("resize", rain._resize);
     rain.remove();
     rain = null;
+  }
+
+  // Matrix mode: headings type themselves out, then a Turbo C++ style cursor (a blinking
+  // underscore, ready to insert) waits after the last heading typed.
+  var mxCur = document.createElement("span");
+  mxCur.className = "tc-cur";
+  mxCur.setAttribute("aria-hidden", "true");
+  var mxIO = null;
+  var mxQueue = [];
+  var mxBusy = false;
+  var mxTimer = null;
+  var mxDone = [];
+  function mxTargets() {
+    return Array.prototype.slice.call(document.querySelectorAll("h1 .type, .v7title, .h7 .tw, .h7s"));
+  }
+  function mxNext() {
+    if (mxBusy || !mxQueue.length) return;
+    var el = mxQueue.shift();
+    if (el.getAttribute("data-mx-typed") !== null) return mxNext();
+    el.setAttribute("data-mx-typed", "");
+    var full = el.getAttribute("data-mx");
+    var keep = el.querySelector(".caret");
+    el.parentNode.insertBefore(mxCur, el.nextSibling);
+    if (still) {
+      el.textContent = full;
+      return mxNext();
+    }
+    mxBusy = true;
+    mxCur.classList.add("typing");
+    var i = 0;
+    (function step() {
+      i++;
+      el.textContent = full.slice(0, i);
+      if (i < full.length) {
+        mxTimer = setTimeout(step, 55 + Math.random() * 45);
+      } else {
+        if (keep) el.appendChild(keep);
+        mxBusy = false;
+        mxCur.classList.remove("typing");
+        mxTimer = setTimeout(mxNext, 160);
+      }
+    })();
+  }
+  function mxStart() {
+    if (mxIO || !("IntersectionObserver" in window)) return;
+    mxIO = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) {
+            mxQueue.push(en.target);
+            mxIO.unobserve(en.target);
+          }
+        });
+        mxQueue.sort(function (a, b) {
+          return a.getBoundingClientRect().top - b.getBoundingClientRect().top;
+        });
+        mxNext();
+      },
+      { rootMargin: "0px 0px -10% 0px" }
+    );
+    // Blank every heading first, so none shows in full before its turn to type.
+    mxTargets().forEach(function (el) {
+      var keep = el.querySelector(".caret");
+      el.setAttribute("data-mx", el.textContent);
+      el.setAttribute("aria-label", el.textContent);
+      el.textContent = "";
+      if (keep) el.appendChild(keep);
+      mxDone.push(el);
+      mxIO.observe(el);
+    });
+  }
+  function mxStop() {
+    if (!mxIO) return;
+    mxIO.disconnect();
+    mxIO = null;
+    clearTimeout(mxTimer);
+    mxQueue = [];
+    mxBusy = false;
+    mxDone.forEach(function (el) {
+      var full = el.getAttribute("data-mx");
+      var keep = el.querySelector(".caret");
+      el.textContent = full;
+      if (keep) el.appendChild(keep);
+      el.removeAttribute("data-mx");
+      el.removeAttribute("data-mx-typed");
+      el.removeAttribute("aria-label");
+    });
+    mxDone = [];
+    if (mxCur.parentNode) mxCur.parentNode.removeChild(mxCur);
+    paint();
   }
 
   function setMode(m) {
@@ -559,11 +655,46 @@
       }
       startRain();
     } else stopRain();
-    lbl.textContent = NEXT_LABEL[m];
-    var what = { normal: "Turn on disco mode", disco: "Turn on Matrix mode", matrix: "Back to normal" }[m];
-    bub.setAttribute("aria-label", what);
-    bub.title = what;
+    if (m === "matrix") mxStart();
+    else mxStop();
     if (m !== "disco") closePanel();
+    label();
+  }
+  // The visible mode: Sea is sea mode with no Hue or Matrix on top.
+  function current() {
+    if (mode === "disco") return "hue";
+    if (mode === "matrix") return "matrix";
+    return sea ? "sea" : "normal";
+  }
+  var NAMES = { normal: "Normal", sea: "Sea", hue: "Hue", matrix: "Matrix" };
+  function label() {
+    var c = current();
+    lbl.textContent = NAMES[c];
+    bub.className = "fun-bub b-" + c;
+    bub.setAttribute("aria-label", "Site mode: " + NAMES[c] + ". Choose a mode");
+    fun.querySelectorAll(".fun-opt").forEach(function (o) {
+      o.setAttribute("aria-checked", o.getAttribute("data-mode") === c ? "true" : "false");
+    });
+  }
+  function setSea(on) {
+    if (sea === on) return;
+    sea = on;
+    try {
+      sessionStorage.setItem("v7-sea", sea ? "1" : "0");
+    } catch (e) {}
+    if (seaBtn) seaBtn.classList.remove("glimmer");
+    paint();
+  }
+  function pick(c) {
+    setSea(c === "sea");
+    setMode(c === "hue" ? "disco" : c === "matrix" ? "matrix" : "normal");
+    if (c === "hue") openPanel();
+    openMenu(false);
+    fun.classList.add("rest");
+  }
+  function openMenu(on) {
+    fun.classList.toggle("open", on);
+    bub.setAttribute("aria-expanded", on ? "true" : "false");
   }
   function openPanel() {
     panel.hidden = false;
@@ -573,18 +704,32 @@
     panel.hidden = true;
   }
   bub.addEventListener("click", function () {
-    var next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
-    setMode(next);
-    if (next === "disco") openPanel();
+    fun.classList.remove("rest");
+    openMenu(!fun.classList.contains("open"));
+    if (fun.classList.contains("open")) fun.querySelector(".fun-opt").focus({ preventScroll: true });
+  });
+  fun.addEventListener("mouseleave", function () {
+    fun.classList.remove("rest");
   });
   fun.addEventListener("click", function (e) {
-    var act = e.target.getAttribute && e.target.getAttribute("data-act");
+    var t = e.target;
+    var act = t.getAttribute && t.getAttribute("data-act");
     if (act === "close") closePanel();
-    if (act === "normal") setMode("normal");
+    if (act === "normal") pick("normal");
+    var m = t.getAttribute && t.getAttribute("data-mode");
+    if (m) pick(m);
+  });
+  document.addEventListener("click", function (e) {
+    if (!fun.contains(e.target)) openMenu(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) closePanel();
+    if (e.key !== "Escape") return;
+    if (fun.classList.contains("open")) {
+      openMenu(false);
+      bub.focus();
+    } else if (!panel.hidden) closePanel();
   });
+  if (seaBtn) seaBtn.addEventListener("click", label);
   if (darkBtn)
     darkBtn.addEventListener("click", function () {
       if (mode === "disco") applyDisco();
