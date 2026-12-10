@@ -478,7 +478,7 @@
         for (var r = 0; r < rows; r++) col.push(pick());
         grid.push(col);
         streams.push(spawn(c, true));
-        if (Math.random() < 0.6) streams.push(spawn(c, true));
+        if (Math.random() < 0.3) streams.push(spawn(c, true));
       }
     };
     var last = 0;
@@ -489,7 +489,7 @@
       last = t;
       ctx.fillStyle = "#000";
       ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
-      ctx.font = "600 " + size + "px 'Share Tech Mono', 'MS Gothic', monospace";
+      ctx.font = "400 " + size + "px 'Share Tech Mono', 'MS Gothic', monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       for (var k = 0; k < 60; k++) {
