@@ -4,14 +4,13 @@
   if (!root) return;
   var theme = document.querySelector(".theme");
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  var dark = null;
+  // Every visit starts in light mode with sea mode off. A choice lasts for the rest of the visit only.
+  var dark = false;
   var sea = false;
   try {
-    var saved = localStorage.getItem("v7-dark");
+    var saved = sessionStorage.getItem("v7-dark");
     if (saved === "1") dark = true;
-    if (saved === "0") dark = false;
-    sea = localStorage.getItem("v7-sea") === "1";
+    sea = sessionStorage.getItem("v7-sea") === "1";
   } catch (e) {}
   var btns = document.querySelectorAll("button.seabtn");
   var seaBtn = btns[0];
@@ -19,7 +18,7 @@
   var hello = document.querySelector("h1 .type");
 
   function isDark() {
-    return dark === null ? !!(mq && mq.matches) : dark;
+    return dark;
   }
   function paint() {
     var dk = isDark();
@@ -44,7 +43,7 @@
     darkBtn.addEventListener("click", function () {
       dark = !isDark();
       try {
-        localStorage.setItem("v7-dark", dark ? "1" : "0");
+        sessionStorage.setItem("v7-dark", dark ? "1" : "0");
       } catch (e) {}
       paint();
     });
@@ -52,11 +51,10 @@
     seaBtn.addEventListener("click", function () {
       sea = !sea;
       try {
-        localStorage.setItem("v7-sea", sea ? "1" : "0");
+        sessionStorage.setItem("v7-sea", sea ? "1" : "0");
       } catch (e) {}
       paint();
     });
-  if (mq && mq.addEventListener) mq.addEventListener("change", paint);
   paint();
 
   // In-page links scroll smoothly; the menu marks the section in view.
@@ -248,4 +246,270 @@
     if (seaBtn) seaBtn.addEventListener("click", stop);
     show();
   }
+
+  // Sea mode button shimmers until a visitor first tries it.
+  if (seaBtn) {
+    var tried = false;
+    try {
+      tried = sessionStorage.getItem("v7-sea-tried") === "1";
+    } catch (e) {}
+    if (!tried && !sea) seaBtn.classList.add("glimmer");
+    seaBtn.addEventListener("click", function () {
+      seaBtn.classList.remove("glimmer");
+      try {
+        sessionStorage.setItem("v7-sea-tried", "1");
+      } catch (e) {}
+    });
+  }
+
+  // Floating bubble, bottom left: Normal -> Disco mode -> Matrix mode -> Normal.
+  var html = document.documentElement;
+  var MODES = ["normal", "disco", "matrix"];
+  var NEXT_LABEL = { normal: "Disco", disco: "Matrix", matrix: "Normal" };
+  var mode = "normal";
+  var hue = 265;
+  var satur = 55;
+  try {
+    mode = sessionStorage.getItem("v7-fun") || "normal";
+    hue = +(sessionStorage.getItem("v7-hue") || hue);
+    satur = +(sessionStorage.getItem("v7-sat") || satur);
+  } catch (e) {}
+  if (MODES.indexOf(mode) < 0) mode = "normal";
+
+  var fun = document.createElement("div");
+  fun.className = "fun";
+  fun.innerHTML =
+    '<div class="fun-panel" id="fun-panel" role="dialog" aria-label="Disco mode colour" hidden>' +
+    '<p class="fun-title">Pick a colour</p>' +
+    '<canvas class="fun-wheel" width="200" height="200" aria-label="Colour wheel. Click or drag to pick a colour." role="img"></canvas>' +
+    '<div class="fun-sw" role="group" aria-label="Colour scenes"></div>' +
+    '<div class="fun-row"><button type="button" class="fun-link" data-act="normal">Back to normal</button>' +
+    '<button type="button" class="fun-done" data-act="close">Done</button></div></div>' +
+    '<button type="button" class="fun-bub" aria-controls="fun-panel"><span class="fun-lbl"></span></button>';
+  document.body.appendChild(fun);
+  var bub = fun.querySelector(".fun-bub");
+  var lbl = fun.querySelector(".fun-lbl");
+  var panel = fun.querySelector(".fun-panel");
+  var wheel = fun.querySelector(".fun-wheel");
+  var SCENES = [
+    ["Aqua", 186, 70],
+    ["Ocean", 205, 80],
+    ["Forest", 140, 45],
+    ["Sunset", 24, 90],
+    ["Gold", 45, 85],
+    ["Rose", 340, 70],
+    ["Lavender", 265, 55],
+    ["Warm white", 36, 30],
+  ];
+  var sw = fun.querySelector(".fun-sw");
+  SCENES.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "fun-chip";
+    b.title = c[0];
+    b.setAttribute("aria-label", c[0]);
+    b.style.background = "hsl(" + c[1] + " " + c[2] + "% 60%)";
+    b.addEventListener("click", function () {
+      setColour(c[1], c[2]);
+    });
+    sw.appendChild(b);
+  });
+
+  function drawWheel() {
+    var ctx = wheel.getContext("2d");
+    var r = wheel.width / 2;
+    var img = ctx.createImageData(wheel.width, wheel.height);
+    for (var y = 0; y < wheel.height; y++)
+      for (var x = 0; x < wheel.width; x++) {
+        var dx = x - r;
+        var dy = y - r;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var i = (y * wheel.width + x) * 4;
+        if (d > r) {
+          img.data[i + 3] = 0;
+          continue;
+        }
+        var h = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+        var rgb = hsl2rgb(h, d / r, 0.6 + 0.3 * (1 - d / r));
+        img.data[i] = rgb[0];
+        img.data[i + 1] = rgb[1];
+        img.data[i + 2] = rgb[2];
+        img.data[i + 3] = 255;
+      }
+    ctx.putImageData(img, 0, 0);
+    var a = (hue * Math.PI) / 180;
+    var rr = (satur / 100) * r;
+    ctx.beginPath();
+    ctx.arc(r + Math.cos(a) * rr, r + Math.sin(a) * rr, 9, 0, 2 * Math.PI);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#fff";
+    ctx.stroke();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(0,0,0,.35)";
+    ctx.stroke();
+  }
+  function hsl2rgb(h, s, l) {
+    var k = function (n) {
+      return (n + h / 30) % 12;
+    };
+    var a = s * Math.min(l, 1 - l);
+    var f = function (n) {
+      return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    };
+    return [Math.round(f(0) * 255), Math.round(f(8) * 255), Math.round(f(4) * 255)];
+  }
+  function pickAt(e) {
+    var b = wheel.getBoundingClientRect();
+    var x = ((e.clientX - b.left) / b.width) * wheel.width - wheel.width / 2;
+    var y = ((e.clientY - b.top) / b.height) * wheel.height - wheel.height / 2;
+    var d = Math.min(1, Math.sqrt(x * x + y * y) / (wheel.width / 2));
+    setColour(Math.round(((Math.atan2(y, x) * 180) / Math.PI + 360) % 360), Math.round(d * 100));
+  }
+  var dragging = false;
+  wheel.addEventListener("pointerdown", function (e) {
+    dragging = true;
+    wheel.setPointerCapture(e.pointerId);
+    pickAt(e);
+  });
+  wheel.addEventListener("pointermove", function (e) {
+    if (dragging) pickAt(e);
+  });
+  wheel.addEventListener("pointerup", function () {
+    dragging = false;
+  });
+
+  function setColour(h, s2) {
+    hue = h;
+    satur = s2;
+    try {
+      sessionStorage.setItem("v7-hue", h);
+      sessionStorage.setItem("v7-sat", s2);
+    } catch (e) {}
+    applyDisco();
+    drawWheel();
+  }
+  function applyDisco() {
+    var dk = isDark();
+    var l1 = dk ? 14 : 93;
+    var l2 = dk ? 22 : 84;
+    var l3 = dk ? 9 : 76;
+    var c = function (l, a) {
+      return "hsl(" + hue + " " + satur + "% " + l + "%" + (a === undefined ? "" : " / " + a) + ")";
+    };
+    html.style.setProperty(
+      "--disco-bg",
+      "radial-gradient(60% 40% at 15% 8%, " +
+        c(dk ? 26 : 97, 0.9) +
+        ", transparent 70%), " +
+        "radial-gradient(45% 35% at 85% 30%, " +
+        c(dk ? 20 : 88, 0.7) +
+        ", transparent 70%), " +
+        "linear-gradient(180deg, " +
+        c(l1) +
+        " 0%, " +
+        c(l2) +
+        " 55%, " +
+        c(l3) +
+        " 100%)"
+    );
+  }
+
+  // The Matrix: green code rain behind the page.
+  var rain = null;
+  var rainTimer = null;
+  function startRain() {
+    if (rain) return;
+    rain = document.createElement("canvas");
+    rain.className = "rain";
+    rain.setAttribute("aria-hidden", "true");
+    root.insertBefore(rain, root.firstChild);
+    var ctx = rain.getContext("2d");
+    var glyphs = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789DIPTI";
+    var size = 16;
+    var drops = [];
+    var resize = function () {
+      rain.width = window.innerWidth;
+      rain.height = window.innerHeight;
+      drops = [];
+      for (var i = 0; i < Math.ceil(rain.width / size); i++) drops.push(Math.random() * -40);
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, rain.width, rain.height);
+    };
+    var frame = function () {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.fillRect(0, 0, rain.width, rain.height);
+      ctx.font = size + "px 'Share Tech Mono', monospace";
+      for (var i = 0; i < drops.length; i++) {
+        var ch = glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        var y = drops[i] * size;
+        ctx.fillStyle = Math.random() > 0.975 ? "#d6ffe0" : "#00ff41";
+        ctx.fillText(ch, i * size, y);
+        if (y > rain.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    };
+    resize();
+    window.addEventListener("resize", resize);
+    rain._resize = resize;
+    if (still) {
+      for (var n = 0; n < 60; n++) frame();
+    } else rainTimer = setInterval(frame, 50);
+  }
+  function stopRain() {
+    if (!rain) return;
+    clearInterval(rainTimer);
+    window.removeEventListener("resize", rain._resize);
+    rain.remove();
+    rain = null;
+  }
+
+  function setMode(m) {
+    mode = m;
+    try {
+      sessionStorage.setItem("v7-fun", m);
+    } catch (e) {}
+    html.classList.toggle("disco", m === "disco");
+    html.classList.toggle("matrix", m === "matrix");
+    if (m === "disco") applyDisco();
+    if (m === "matrix") {
+      if (!document.getElementById("v7-mx-font")) {
+        var lk = document.createElement("link");
+        lk.id = "v7-mx-font";
+        lk.rel = "stylesheet";
+        lk.href = "https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap";
+        document.head.appendChild(lk);
+      }
+      startRain();
+    } else stopRain();
+    lbl.textContent = NEXT_LABEL[m];
+    var what = { normal: "Turn on disco mode", disco: "Turn on Matrix mode", matrix: "Back to normal" }[m];
+    bub.setAttribute("aria-label", what);
+    bub.title = what;
+    if (m !== "disco") closePanel();
+  }
+  function openPanel() {
+    panel.hidden = false;
+    drawWheel();
+  }
+  function closePanel() {
+    panel.hidden = true;
+  }
+  bub.addEventListener("click", function () {
+    var next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+    setMode(next);
+    if (next === "disco") openPanel();
+  });
+  fun.addEventListener("click", function (e) {
+    var act = e.target.getAttribute && e.target.getAttribute("data-act");
+    if (act === "close") closePanel();
+    if (act === "normal") setMode("normal");
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) closePanel();
+  });
+  if (darkBtn)
+    darkBtn.addEventListener("click", function () {
+      if (mode === "disco") applyDisco();
+    });
+  setMode(mode);
 })();
