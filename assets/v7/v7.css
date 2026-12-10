@@ -1807,7 +1807,7 @@ html.matrix .rain {
   z-index: 0;
   width: 100vw;
   height: 100vh;
-  opacity: 0.14;
+  opacity: 0.46;
   pointer-events: none;
 }
 html.matrix .pg > .theme {
@@ -1816,7 +1816,7 @@ html.matrix .pg > .theme {
 }
 html.matrix .pg *:not(svg):not(svg *) {
   color: #00ff41 !important;
-  font-family: "Share Tech Mono", "Courier New", monospace !important;
+  font-family: "B612 Mono", "Courier New", monospace !important;
   border-color: rgba(0, 255, 65, 0.35) !important;
   text-shadow:
     0 0 2px #000,
@@ -1845,6 +1845,10 @@ html.matrix .pg [class*="foot"] {
   background-color: rgba(0, 12, 4, 0.82) !important;
   box-shadow: none !important;
 }
+html.matrix .pg .who {
+  white-space: nowrap;
+  font-size: 15px;
+}
 html.matrix .pg a {
   color: #b6ffc8 !important;
 }
@@ -1863,7 +1867,7 @@ html.matrix .fun-bub {
   background: #000;
   color: #00ff41;
   border-color: #00ff41;
-  font-family: "Share Tech Mono", "Courier New", monospace;
+  font-family: "B612 Mono", "Courier New", monospace;
   box-shadow: 0 0 14px rgba(0, 255, 65, 0.6);
 }
 @media (prefers-reduced-motion: reduce) {
