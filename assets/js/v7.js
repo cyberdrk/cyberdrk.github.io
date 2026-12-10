@@ -554,7 +554,7 @@
         var lk = document.createElement("link");
         lk.id = "v7-mx-font";
         lk.rel = "stylesheet";
-        lk.href = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap";
+        lk.href = "https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap";
         document.head.appendChild(lk);
       }
       startRain();
