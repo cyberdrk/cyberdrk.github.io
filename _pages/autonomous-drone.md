@@ -162,6 +162,16 @@ A drone that is wired correctly still cannot fly safely until its sensors are ca
   </div>
 </div>
 
+### First Flights
+
+Every flight on this page is on a safety tether: a line held from the ground so the drone cannot fly away while we test it.
+
+<div class="dr-clips">
+  <figure class="dr-clip tall"><video src="/assets/video/drone/first-lift.mp4" poster="/assets/video/drone/first-lift.jpg" width="360" height="654" muted loop playsinline preload="none" aria-label="The drone lifts off a basketball court on a tether held by a teammate."></video><figcaption>10 February 2019. The first tethered lift, on the basketball court.</figcaption></figure>
+  <figure class="dr-clip"><video src="/assets/video/drone/hover-guards.mp4" poster="/assets/video/drone/hover-guards.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="The drone hovers low over a court with white propeller guards, on a tether."></video><figcaption>28 March 2019. A steady low hover with the propeller guards on.</figcaption></figure>
+  <figure class="dr-clip tall"><video src="/assets/video/drone/tether-climb.mp4" poster="/assets/video/drone/tether-climb.jpg" width="540" height="960" muted loop playsinline preload="none" aria-label="The drone takes off from a dirt ground, raising dust, and climbs to a few metres on two tether lines."></video><figcaption>30 March 2019. Take-off and climb on the VJTI ground.</figcaption></figure>
+</div>
+
 ## Outdoor Navigation
 
 A GPS waypoint is a point on the map given as latitude and longitude. We plan a route of waypoints on a laptop in Mission Planner, a free, open-source ground station program. The laptop sends the route to the drone over telemetry, a radio link that also streams live flight data back.
@@ -215,6 +225,10 @@ We capped the speeds to keep the drone under control: 3.5 m/s across, 2 m/s clim
 <div class="dr-gallery">
   <figure class="dr-photo wide"><img src="/assets/img/drone/mp-guided.jpg" alt="Our Mission Planner screen during a Guided mode flight. The drone icon hovers over the ground near the home point, with its purple flight track. The status panel shows a 3D GPS fix, 15 satellites, and a low-battery warning with a red FAILSAFE banner." loading="lazy" width="1400" height="729"><figcaption>Guided mode, 30 March 2019. The drone had a 3D GPS fix from 15 satellites. The red banner shows the low-battery failsafe working: the battery had dropped to 10.82 V.</figcaption></figure>
   <figure class="dr-photo wide"><img src="/assets/img/drone/mp-auto.jpg" alt="Our Mission Planner flight plan screen with a two-command mission: waypoint 1 at 1 m height, 4.7 m from home, then return to launch." loading="lazy" width="1400" height="731"><figcaption>Auto mode, 2 April 2019. A test mission: fly to waypoint 1, 4.7 m from home at 1 m height, then return to launch.</figcaption></figure>
+</div>
+
+<div class="dr-clips one">
+  <figure class="dr-clip"><video src="/assets/video/drone/guided-flight.mp4" poster="/assets/video/drone/guided-flight.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="The drone hovers and moves sideways over a dusty ground on two tether lines, with trees and a football goal behind."></video><figcaption>30 March 2019, 14:03. The drone moves over the ground on its tethers. This clip was recorded 1 minute before the Guided mode screen above, which is our only link between the two.</figcaption></figure>
 </div>
 
 The drone flies home on its own in four cases:
@@ -276,6 +290,18 @@ We tested the LIDAR and Hector SLAM live. These are our own screens.
   <figure class="dr-photo"><img src="/assets/img/drone/hector-map.jpg" alt="RViz showing a grey occupancy map with black walls built by Hector SLAM, the scanner's position as coloured axes and a green estimated path." loading="lazy" width="1128" height="814"><figcaption>A map built by Hector SLAM from our scans. The green line is the estimated path.</figcaption></figure>
   <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/lidar-wiring.png" alt="Our wiring diagram: the Pixhawk's TELEM2 port wired to the Raspberry Pi 3B+ serial pins, and the RPLidar A2 connected to the Pi over micro USB." loading="lazy" width="718" height="761"><figcaption>Our wiring for the Pixhawk, Raspberry Pi and LIDAR.</figcaption></figure>
   <figure class="dr-photo"><img src="/assets/img/drone/rplidar-terminal.png" alt="A terminal on our Raspberry Pi showing the RPLidar node starting under ROS Kinetic, reporting health status 0 and a 12 m maximum distance." loading="lazy" width="690" height="409"><figcaption>The LIDAR starting on our Pi under ROS.</figcaption></figure>
+</div>
+
+<div class="dr-clips">
+  <figure class="dr-clip"><video src="/assets/video/drone/lidar-capture.mp4" poster="/assets/video/drone/lidar-capture.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="A phone pans from the round LIDAR on a table to a laptop showing red scan points on a grid in RViz."></video><figcaption>10 May 2019. The LIDAR on the table and its live scan in RViz on the laptop. The red points are walls.</figcaption></figure>
+</div>
+
+After the bench tests we mounted the LIDAR on the drone and flew hover tests with it on board. These clips show the drone flying with the extra weight. They do not show autonomous indoor flight, which we tested in simulation.
+
+<div class="dr-clips">
+  <figure class="dr-clip"><video src="/assets/video/drone/lidar-hover.mp4" poster="/assets/video/drone/lidar-hover.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="The drone, with the round LIDAR on top, hovers low in a covered concrete yard on a tether."></video><figcaption>13 May 2019, 18:48. A hover in a covered yard, with the LIDAR on top.</figcaption></figure>
+  <figure class="dr-clip"><video src="/assets/video/drone/lidar-night.mp4" poster="/assets/video/drone/lidar-night.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="At night, the drone with the LIDAR hovers low over concrete on tether lines."></video><figcaption>13 May 2019, 19:40. The same test after dark.</figcaption></figure>
+  <figure class="dr-clip"><video src="/assets/video/drone/lidar-outdoor.mp4" poster="/assets/video/drone/lidar-outdoor.jpg" width="720" height="406" muted loop playsinline preload="none" aria-label="The drone with the LIDAR hovers low over a dirt ground under trees, on two tether lines."></video><figcaption>14 May 2019. A low hover outdoors, under trees.</figcaption></figure>
 </div>
 
 ## How Our Thinking Changed

@@ -632,4 +632,35 @@
       });
     });
   }
+
+  // 9. Flight clips: play muted while on screen, pause when scrolled away.
+  // Reduced motion: no autoplay; the poster and native controls stay.
+  var clips = $$(".dr-clip video");
+  clips.forEach(function (v) {
+    v.controls = still;
+    v.addEventListener("click", function () {
+      v.controls = true;
+    });
+  });
+  if (!still && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) {
+            if (v.preload === "none") v.preload = "auto";
+            var pr = v.play();
+            if (pr && pr.catch)
+              pr.catch(function () {
+                v.controls = true;
+              });
+          } else v.pause();
+        });
+      },
+      { threshold: 0.5 }
+    );
+    clips.forEach(function (v) {
+      vio.observe(v);
+    });
+  }
 })();

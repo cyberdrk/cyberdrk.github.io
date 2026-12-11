@@ -1065,3 +1065,42 @@ html[data-theme="dark"] .dr-steps li.on::before,
 html[data-theme="dark"] .dr-steps li.done::before {
   color: #0b2434;
 }
+
+// Flight clips
+.dr-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: start;
+  margin: 14px 0 10px;
+}
+.dr-clips.one {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+.dr-clip {
+  margin: 0;
+}
+.dr-clip video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--ocean-border);
+  background: #0b2434;
+}
+.dr-clip.tall video {
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  margin: 0 auto;
+}
+.dr-clip.tall figcaption {
+  text-align: center;
+}
+.dr-clip figcaption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--global-text-color-light);
+  margin-top: 8px;
+}
