@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dance coach: tests 0a and 0b</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 0 auto;
+         padding: 24px 20px 80px; line-height: 1.6; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  h2 { font-size: 18px; font-weight: 500; margin: 36px 0 6px; }
+  h3 { font-size: 16px; font-weight: 500; margin: 20px 0 6px; }
+  p, li { font-size: 15px; }
+  .muted { opacity: .7; font-size: 14px; }
+  .warn { border: 1px solid #c9741f88; background: #c9741f1a; border-radius: 8px;
+          padding: 10px 14px; font-size: 14px; margin: 12px 0; }
+  hr { border: 0; border-top: 1px solid #8883; margin: 36px 0 0; }
+  button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 1px solid #888;
+           background: transparent; color: inherit; cursor: pointer; margin: 0 8px 8px 0; }
+  button:disabled { opacity: .4; cursor: default; }
+  input { font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid #8886;
+          background: transparent; color: inherit; }
+  input[type=text] { width: 100%; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+  label { font-size: 14px; opacity: .8; }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: 15px; }
+  td { padding: 6px 8px; border-bottom: 1px solid #8884; }
+  td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+  pre { font-family: ui-monospace, monospace; font-size: 13px; background: #8881;
+        padding: 12px; border-radius: 8px; overflow-x: auto; white-space: pre-wrap;
+        max-height: 320px; }
+  code { font-family: ui-monospace, monospace; font-size: 14px; background: #8882;
+         padding: 1px 5px; border-radius: 4px; }
+  canvas { max-width: 100%; display: block; border-radius: 8px; }
+  #figures { width: 100%; margin-top: 14px; }
+  .box { border: 1px solid #8886; border-radius: 8px; padding: 12px 16px; margin-top: 14px;
+         white-space: pre-wrap; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<h1>Dance coach: tests 0a and 0b</h1>
+<p class="muted">Two tests that run before anything is built. Each can change the design.
+Everything happens in this browser tab. Nothing is sent anywhere except the one Gemini
+call in test 0a, which goes straight from here to Google.</p>
+
+<div class="warn"><strong>No API key is ever typed into this page.</strong> This page is
+public. An earlier version asked for the Gemini key here, which was wrong, and that field is
+gone. The key now lives in a Cloudflare Worker secret. This page calls the Worker, the Worker
+calls Google. See <code>worker/README.md</code> in the repo for the three commands that
+deploy it.</div>
+
+<hr>
+
+<h2>Test 0a: can Gemini read a dance into joint angles</h2>
+<p>Decides whether the common case needs zero clicks from you. One API call, about 20
+seconds. Default range is the Hype Boy chorus. Needs the Worker deployed first.</p>
+
+<div class="row">
+  <label style="width:110px">Worker URL</label>
+  <input type="text" id="proxy" autocomplete="off" spellcheck="false"
+         placeholder="https://dance-gemini-proxy.your-subdomain.workers.dev" style="flex:1">
+</div>
+<div class="row">
+  <label style="width:110px">Model</label>
+  <input type="text" id="model" value="gemini-2.5-flash" style="flex:1;min-width:200px">
+</div>
+<div class="row">
+  <label style="width:110px">Video URL</label>
+  <input type="text" id="url" value="https://www.youtube.com/watch?v=cVzMQzc4Qek" style="flex:1">
+</div>
+<div class="row">
+  <label style="width:110px">Range</label>
+  <input type="number" id="start" value="52" style="width:80px"> to
+  <input type="number" id="end" value="56" style="width:80px"> seconds
+  <button id="runA">Run test 0a</button>
+  <span id="statusA" class="muted"></span>
+</div>
+
+<canvas id="figures" width="1800" height="620"></canvas>
+<div class="box" id="verdictA">Not run yet.</div>
+<h3 class="muted" style="margin-top:18px">Raw response</h3>
+<pre id="rawA">Nothing yet.</pre>
+
+<p class="muted">What to judge: do the eight figures look like eight different positions
+from that clip, in the right order. They will not be exact. The question is whether a
+beginner could follow them. If they are all the same shape, or obviously random, 0a has
+failed and Gemini drops to finding timestamps only.</p>
+
+<hr>
+
+<h2>Test 0b: does tab capture feed MediaPipe</h2>
+<p>Two things, split, because they need different browsers.</p>
+<p><strong>0b-pose</strong> asks whether the pose model runs well enough on this machine.
+Choose a video file. Works in any browser, including Safari and Firefox.</p>
+<p><strong>0b-capture</strong> asks whether a shared tab can feed the model, which is what
+keeps link paste alive on the accurate route. Chromium only: Chrome, Edge, Brave, Arc or
+Opera. Safari and Firefox accept the call and return no audio track, so the beat grid has
+nothing to read and this half cannot pass there.</p>
+
+<ol>
+  <li>Open a dance clip in another tab and pause it at the start.</li>
+  <li>Press Start capture.</li>
+  <li>Choose <strong>Chrome Tab</strong>, pick that tab, and tick
+      <strong>Also share tab audio</strong>. The audio tick matters: the beat grid needs it.</li>
+  <li>Play the clip and let it run at least 30 seconds.</li>
+  <li>Press Stop.</li>
+</ol>
+
+<div class="row">
+  <label for="fileB" style="width:110px">0b-pose</label>
+  <input type="file" id="fileB" accept="video/*" disabled>
+</div>
+<div class="row">
+  <label style="width:110px">0b-capture</label>
+  <button id="startB" disabled>Start tab capture</button>
+  <button id="stopB" disabled>Stop and show verdict</button>
+  <span id="statusB" class="muted">Loading the pose model.</span>
+</div>
+
+<canvas id="out" width="1280" height="720"></canvas>
+
+<table>
+  <tr><td>Frames processed</td><td id="m-frames">0</td></tr>
+  <tr><td>Processing rate</td><td id="m-fps">0 fps</td></tr>
+  <tr><td>Mean joint confidence</td><td id="m-conf">0.0%</td></tr>
+  <tr><td>Frames with all 33 joints above 0.5</td><td id="m-good">0.0%</td></tr>
+  <tr><td>Tab audio shared</td><td id="m-audio">not started</td></tr>
+  <tr><td>Video size</td><td id="m-size">not started</td></tr>
+  <tr><td>Pose running on</td><td id="m-delegate">loading</td></tr>
+</table>
+
+<div class="box" id="verdictB">Not run yet.</div>
+
+<p class="muted">Paste both verdict blocks back into the chat. If 0a fails and 0b passes,
+the design still works, it just costs one share click per clip.</p>
+
+<script type="module">
+import { FilesetResolver, PoseLandmarker, DrawingUtils }
+  from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm";
+
+const $ = id => document.getElementById(id);
+const pct = n => (n * 100).toFixed(1) + "%";
+
+/* ---------------- Test 0a ---------------- */
+
+const JOINTS = ["l_shoulder","r_shoulder","l_elbow","r_elbow","l_hip","r_hip",
+                "l_knee","r_knee","torso_lean","head_turn"];
+
+const PROMPT = `This is a mirrored dance video, so the dancer's movements are already \
+flipped for a learner copying them. The given time range is one 8-count. Follow the single \
+dancer front and centre.
+
+For each of the 8 counts give the body position as joint angles in degrees. An angle of 0 \
+means that limb segment points straight down on screen, and angles increase clockwise as \
+the viewer sees it. So an arm straight out to the viewer's left is 90, straight up is 180, \
+straight out to the viewer's right is 270. Label the side by what the viewer sees: l_ is \
+the viewer's left.
+
+Each segment angle is absolute, not a bend. l_elbow is the direction of the left forearm, \
+not how much the elbow is bent. torso_lean is 0 when the torso is upright. head_turn is 0 \
+when facing the camera.
+
+Return JSON only: an array of exactly 8 objects, each with count (1 to 8), timestamp as \
+MM:SS, cue (five words or fewer, plain language a beginner can act on, never describing \
+rotation toward or away from the camera because that cannot be seen in 2D), and angles \
+with all ten keys: ${JOINTS.join(", ")}.`;
+
+$("runA").addEventListener("click", async () => {
+  const proxy = $("proxy").value.trim().replace(/\/$/, "");
+  if (!proxy) { $("statusA").textContent = "Deploy the Worker and paste its URL first."; return; }
+  if (!/^https:\/\//.test(proxy)) { $("statusA").textContent = "The Worker URL must be https."; return; }
+  const model = $("model").value.trim() || "gemini-2.5-flash";
+  const url = $("url").value.trim();
+  const s = Number($("start").value), e = Number($("end").value);
+  if (!(e > s)) { $("statusA").textContent = "End must be after start."; return; }
+
+  $("runA").disabled = true;
+  $("statusA").textContent = "Calling Gemini.";
+  $("verdictA").textContent = "Running.";
+
+  const body = {
+    model,
+    contents: [{ parts: [
+      { file_data: { file_uri: url },
+        video_metadata: { start_offset: s + "s", end_offset: e + "s" } },
+      { text: PROMPT }
+    ]}],
+    generationConfig: { temperature: 0, responseMimeType: "application/json" }
+  };
+
+  let txt = "";
+  try {
+    const r = await fetch(proxy, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body) });
+    const j = await r.json();
+    $("rawA").textContent = JSON.stringify(j, null, 2);
+    if (!r.ok) {
+      $("statusA").textContent = "HTTP " + r.status;
+      $("verdictA").textContent = "0a FAILED at the API call. HTTP " + r.status +
+        "\nRead the raw response. 403 means the Worker rejected this origin. 400 on the " +
+        "model name means swap the model. 400 on the file_uri means the video is not public.";
+      $("runA").disabled = false; return;
+    }
+    txt = j.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+  } catch (err) {
+    $("statusA").textContent = "Request failed.";
+    $("verdictA").textContent = "0a FAILED before the Worker answered: " + err.message +
+      "\nCheck the Worker URL, and that it was deployed with the secret set.";
+    $("runA").disabled = false; return;
+  }
+
+  let poses;
+  try {
+    poses = JSON.parse(txt);
+    if (!Array.isArray(poses)) poses = poses.counts || poses.poses || [];
+  } catch {
+    $("verdictA").textContent = "0a PARTIAL. Google answered but the JSON did not parse. " +
+      "The raw response is below.";
+    $("statusA").textContent = "Unparseable."; $("runA").disabled = false; return;
+  }
+
+  drawFigures(poses);
+  const missing = poses.filter(p => JOINTS.some(k => typeof p?.angles?.[k] !== "number"));
+  const shapes = new Set(poses.map(p => JOINTS.map(k => Math.round((p?.angles?.[k] ?? 0) / 15)).join(",")));
+  const lines = [
+    ["Returned 8 counts", poses.length === 8, poses.length + " counts"],
+    ["Every count has all 10 angles", missing.length === 0, (poses.length - missing.length) + " of " + poses.length],
+    ["The 8 positions differ from each other", shapes.size >= 6, shapes.size + " distinct shapes"],
+    ["Every cue is 5 words or fewer", poses.every(p => (p.cue || "").split(/\s+/).filter(Boolean).length <= 5), "checked"]
+  ];
+  const passed = lines.filter(l => l[1]).length;
+  const head = passed === 4
+    ? "0a MACHINE CHECKS PASS. Now judge the figures by eye against the video."
+    : "0a PARTIAL. " + passed + " of 4 machine checks passed.";
+  $("verdictA").textContent = head + "\n\n" +
+    lines.map(l => (l[1] ? "PASS  " : "FAIL  ") + l[0] + "   " + l[2]).join("\n") +
+    "\n\nThe machine cannot tell whether these are the right positions. Only you can.";
+  $("statusA").textContent = "Done.";
+  $("runA").disabled = false;
+});
+
+function drawFigures(poses) {
+  const c = $("figures"), g = c.getContext("2d");
+  const n = Math.max(poses.length, 1);
+  c.width = 220 * n; c.height = 620;
+  g.clearRect(0, 0, c.width, c.height);
+  const ink = getComputedStyle(document.body).color;
+
+  poses.forEach((p, i) => {
+    const cx = 110 + i * 220, a = p.angles || {};
+    const dir = deg => { const t = (deg ?? 0) * Math.PI / 180;
+                         return [-Math.sin(t), Math.cos(t)]; };
+    const seg = (x, y, deg, len) => { const [dx, dy] = dir(deg);
+                                      return [x + dx * len, y + dy * len]; };
+
+    const hipY = 300, L = 55, lean = a.torso_lean ?? 0;
+    const [ux, uy] = dir(180 + lean);                  // torso points up, tilted
+    const nx = cx + ux * L, ny = hipY + uy * L;        // neck
+    const px = -uy, py = ux;                           // perpendicular to torso
+
+    g.strokeStyle = ink; g.lineWidth = 5; g.lineCap = "round"; g.fillStyle = ink;
+
+    const line = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+
+    line(cx, hipY, nx, ny);                                              // torso
+    g.beginPath(); g.arc(nx + ux * 22, ny + uy * 22, 15, 0, 7); g.stroke(); // head
+
+    const lsx = nx - px * 20, lsy = ny - py * 20;
+    const rsx = nx + px * 20, rsy = ny + py * 20;
+    line(lsx, lsy, rsx, rsy);                                            // shoulders
+
+    const [lex, ley] = seg(lsx, lsy, a.l_shoulder, 42);
+    const [rex, rey] = seg(rsx, rsy, a.r_shoulder, 42);
+    line(lsx, lsy, lex, ley); line(rsx, rsy, rex, rey);                  // upper arms
+    const [lwx, lwy] = seg(lex, ley, a.l_elbow, 38);
+    const [rwx, rwy] = seg(rex, rey, a.r_elbow, 38);
+    line(lex, ley, lwx, lwy); line(rex, rey, rwx, rwy);                  // forearms
+
+    const lhx = cx - 16, rhx = cx + 16;
+    line(lhx, hipY, rhx, hipY);                                          // hips
+    const [lkx, lky] = seg(lhx, hipY, a.l_hip, 52);
+    const [rkx, rky] = seg(rhx, hipY, a.r_hip, 52);
+    line(lhx, hipY, lkx, lky); line(rhx, hipY, rkx, rky);                // thighs
+    const [lax, lay] = seg(lkx, lky, a.l_knee, 48);
+    const [rax, ray] = seg(rkx, rky, a.r_knee, 48);
+    line(lkx, lky, lax, lay); line(rkx, rky, rax, ray);                  // shins
+
+    g.font = "500 30px system-ui, sans-serif"; g.textAlign = "center";
+    g.fillText(String(p.count ?? i + 1), cx, 520);
+    g.font = "400 19px system-ui, sans-serif"; g.globalAlpha = .75;
+    g.fillText((p.cue || "").slice(0, 26), cx, 556);
+    g.fillText(p.timestamp || "", cx, 584);
+    g.globalAlpha = 1;
+  });
+}
+
+/* ---------------- Test 0b ---------------- */
+
+const canvas = $("out"), ctx = canvas.getContext("2d");
+let landmarker = null, stream = null, video = null, running = false, drawer = null;
+let frames = 0, confSum = 0, goodFrames = 0, poseFrames = 0, t0 = 0;
+let sourceMode = "capture";
+
+const MODEL_URL = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/" +
+                  "pose_landmarker_lite/float16/1/pose_landmarker_lite.task";
+let delegateUsed = "none";
+
+async function makeLandmarker(vision, delegate) {
+  return PoseLandmarker.createFromOptions(vision, {
+    baseOptions: { modelAssetPath: MODEL_URL, delegate },
+    runningMode: "VIDEO", numPoses: 1
+  });
+}
+
+try {
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
+  try {
+    landmarker = await makeLandmarker(vision, "GPU");
+    delegateUsed = "GPU";
+  } catch (gpuErr) {
+    landmarker = await makeLandmarker(vision, "CPU");
+    delegateUsed = "CPU";
+  }
+  drawer = new DrawingUtils(ctx);
+  $("m-delegate").textContent = delegateUsed;
+  $("statusB").textContent = delegateUsed === "GPU"
+    ? "Model ready on GPU."
+    : "Model ready on CPU. No WebGL here, so the frame rate will read low.";
+  $("startB").disabled = false;
+  $("fileB").disabled = false;
+} catch (err) {
+  $("statusB").textContent = "Model failed to load.";
+  $("m-delegate").textContent = "failed";
+  $("verdictB").textContent = "0b FAILED at model load on both GPU and CPU: " + err.message +
+    "\nThis is a network or browser problem rather than a design problem.";
+}
+
+$("fileB").addEventListener("change", async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  sourceMode = "file";
+  stream = null;
+  $("m-audio").textContent = "not applicable, file mode";
+
+  video = document.createElement("video");
+  video.src = URL.createObjectURL(file);
+  video.muted = true;
+  video.playsInline = true;
+  try { await video.play(); }
+  catch (err) {
+    $("statusB").textContent = "The browser would not play that file.";
+    $("verdictB").textContent = "0b-pose FAILED to decode the file: " + err.message +
+      "\nTry an mp4. A codec this browser cannot decode is a file problem, not a pose problem.";
+    return;
+  }
+
+  canvas.width = video.videoWidth || 1280;
+  canvas.height = video.videoHeight || 720;
+  $("m-size").textContent = canvas.width + " by " + canvas.height;
+  video.addEventListener("ended", stopAll);
+
+  frames = confSum = goodFrames = poseFrames = 0;
+  t0 = performance.now(); running = true;
+  $("startB").disabled = true; $("fileB").disabled = true; $("stopB").disabled = false;
+  $("statusB").textContent = "Reading the file. Let it run, or press Stop.";
+  loop();
+});
+
+$("startB").addEventListener("click", async () => {
+  sourceMode = "capture";
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true });
+  } catch (err) {
+    $("statusB").textContent = "Capture refused or cancelled.";
+    $("verdictB").textContent = "0b FAILED at capture. " + err.name + ": " + err.message;
+    return;
+  }
+  const audioOk = stream.getAudioTracks().length > 0;
+  $("m-audio").textContent = audioOk ? "yes" : "NO, not supported or box unticked";
+
+  video = document.createElement("video");
+  video.srcObject = stream; video.muted = true;
+  await video.play();
+  canvas.width = video.videoWidth || 1280;
+  canvas.height = video.videoHeight || 720;
+  $("m-size").textContent = canvas.width + " by " + canvas.height;
+  stream.getVideoTracks()[0].addEventListener("ended", stopAll);
+
+  frames = confSum = goodFrames = poseFrames = 0;
+  t0 = performance.now(); running = true;
+  $("startB").disabled = true; $("fileB").disabled = true; $("stopB").disabled = false;
+  $("statusB").textContent = "Capturing. Play the clip now.";
+  loop();
+});
+
+$("stopB").addEventListener("click", stopAll);
+
+function loop() {
+  if (!running) return;
+  const now = performance.now();
+  let result = null;
+  try { result = landmarker.detectForVideo(video, now); } catch { /* frame not ready */ }
+
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+  frames++;
+
+  if (result?.landmarks?.length) {
+    const lm = result.landmarks[0];
+    const vis = lm.map(p => (p.visibility === undefined ? 1 : p.visibility));
+    confSum += vis.reduce((a, b) => a + b, 0) / vis.length;
+    poseFrames++;
+    if (vis.every(v => v > 0.5)) goodFrames++;
+    drawer.drawConnectors(lm, PoseLandmarker.POSE_CONNECTIONS, { color: "#1D9E75", lineWidth: 3 });
+    drawer.drawLandmarks(lm, { color: "#D85A30", radius: 3 });
+  }
+
+  const secs = (now - t0) / 1000;
+  $("m-frames").textContent = frames;
+  $("m-fps").textContent = secs > 0 ? (frames / secs).toFixed(1) + " fps" : "0 fps";
+  $("m-conf").textContent = poseFrames ? pct(confSum / poseFrames) : "0.0%";
+  $("m-good").textContent = frames ? pct(goodFrames / frames) : "0.0%";
+  requestAnimationFrame(loop);
+}
+
+function stopAll() {
+  if (!running) return;
+  running = false;
+  $("stopB").disabled = true; $("startB").disabled = false; $("fileB").disabled = false;
+  $("statusB").textContent = "Stopped.";
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  if (video && !stream) { video.pause(); }
+
+  const secs = (performance.now() - t0) / 1000;
+  const fps = frames / secs;
+  const conf = poseFrames ? confSum / poseFrames : 0;
+  const good = frames ? goodFrames / frames : 0;
+  const audio = $("m-audio").textContent === "yes";
+
+  const fileMode = sourceMode === "file";
+  const checks = [
+    ["Ran for at least " + (fileMode ? 10 : 30) + " seconds", secs >= (fileMode ? 10 : 30),
+      secs.toFixed(0) + "s"],
+    ["Processing rate above 20 fps", fps > 20, fps.toFixed(1) + " fps on " + delegateUsed],
+    ["Mean joint confidence above 85%", conf > 0.85, pct(conf)],
+    ["All 33 joints on over 80% of frames", good > 0.80, pct(good)]
+  ];
+  if (!fileMode) checks.push(["Tab audio shared", audio, audio ? "yes" : "no"]);
+
+  const passed = checks.filter(c => c[1]).length;
+  const label = fileMode ? "0b-pose" : "0b-capture";
+  const head = passed === checks.length
+      ? label + " PASSES."
+      : passed >= checks.length - 1
+        ? label + " PARTIAL. Usable, with the failing rows to fix."
+        : label + " FAILS on this machine.";
+  const tail = fileMode
+    ? "\n\nThis says the pose model runs here. It says nothing about tab capture, " +
+      "which needs Chrome, Edge, Brave, Arc or Opera."
+    : "";
+  $("verdictB").textContent = head + "\n\n" +
+    checks.map(c => (c[1] ? "PASS  " : "FAIL  ") + c[0] + "   " + c[2]).join("\n") +
+    tail + "\n\nPaste this whole block back into the chat.";
+}
+</script>
+</body>
+</html>
