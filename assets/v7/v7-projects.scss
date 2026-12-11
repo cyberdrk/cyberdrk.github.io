@@ -916,3 +916,152 @@ html.matrix .dr-svg {
 html.matrix .dr-svg .step text {
   font-size: 10.5px;
 }
+
+// Drone page, version 2
+.dr-hero {
+  margin: 0 0 24px;
+}
+.dr-hero img {
+  max-height: 520px;
+  object-fit: cover;
+}
+.dr-tiles.three {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.dr-tiles.stack {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  font-size: 14px;
+}
+.dr-build {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 12px 0 18px;
+}
+.dr-track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+.dr-track::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--ocean-border);
+}
+.dr-track li {
+  position: relative;
+  margin: 0 0 4px;
+}
+.dr-track button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 6px 10px 6px 4px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--global-text-color);
+  text-align: left;
+  cursor: pointer;
+}
+.dr-track button span {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--global-theme-color);
+  color: var(--global-theme-color);
+  background: var(--ocean-glass);
+  transition: background 0.3s;
+}
+.dr-track li.done span,
+.dr-track li.on span {
+  background: var(--global-theme-color);
+  color: #fff;
+}
+.dr-track li.on button {
+  background: var(--ocean-glass);
+  border-color: var(--ocean-border);
+  font-weight: 600;
+}
+.dr-build-card {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--ocean-glass);
+  border: 1px solid var(--ocean-border);
+  min-height: 210px;
+}
+.dr-build-card h3 {
+  margin: 2px 0 8px;
+  font-size: 20px;
+}
+.dr-build-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.dr-build-n {
+  font-size: 13px !important;
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+.dr-svg .lidar {
+  fill: var(--ink);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.dr-svg .lens {
+  fill: var(--hl);
+}
+.dr-svg .wall-ghost {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2;
+  stroke-dasharray: 4 5;
+}
+.dr-svg .hit {
+  fill: var(--ink);
+}
+.dr-svg .beam {
+  stroke: var(--warn);
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+.dr-svg .trail.thin {
+  stroke: var(--good);
+  stroke-width: 2.5;
+}
+.dr-svg .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  fill: none;
+}
+html.matrix .dr-track button span {
+  background-color: rgba(0, 20, 6, 0.9) !important;
+}
+@media (max-width: 760px) {
+  .dr-build {
+    grid-template-columns: 1fr;
+  }
+}
+html[data-theme="dark"] .dr-track li.done span,
+html[data-theme="dark"] .dr-track li.on span,
+html[data-theme="dark"] .dr-steps li.on::before,
+html[data-theme="dark"] .dr-steps li.done::before {
+  color: #0b2434;
+}

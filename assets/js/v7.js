@@ -557,7 +557,7 @@
   var mxTimer = null;
   var mxDone = [];
   function mxTargets() {
-    return Array.prototype.slice.call(document.querySelectorAll("h1 .type, .v7title, .h7 .tw, .h7s, .v7content h2, .v7content h3"));
+    return Array.prototype.slice.call(document.querySelectorAll("h1 .type, .v7title, .h7 .tw, .h7s, .v7content h2, .v7content h3:not([id])"));
   }
   function mxNext() {
     if (mxBusy || !mxQueue.length) return;

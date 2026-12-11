@@ -2,21 +2,23 @@
 layout: v7project
 title: Autonomous Quadcopter
 permalink: /projects/autonomous-drone/
-description: My B.Tech capstone at VJTI. Three of us built a drone from parts that flies a GPS route on its own, and designed it to find its way indoors with one camera.
+description: My B.Tech capstone at VJTI. Five of us built a drone from parts. It flies GPS missions on its own outdoors, and maps rooms with a spinning laser for flight where GPS does not work.
 nav: false
 ---
 
 <div class="dr-facts">
   <div><b>2018-19</b><span>Final-year project, VJTI Mumbai</span></div>
-  <div><b>3</b><span>Students on the team</span></div>
+  <div><b>5</b><span>Students on the team</span></div>
   <div><b>~INR 60K</b><span>Cost of the build</span></div>
   <div><b>~75%</b><span>Below the cost of a DJI Matrice 100 developer kit</span></div>
   <div><b>Highest</b><span>Grade for the capstone</span></div>
 </div>
 
+<figure class="dr-photo dr-hero"><img src="/assets/img/drone/drone-field.jpg" alt="Our quadcopter on a dirt ground, propellers spinning, with white propeller guards, a GPS on a mast and the round LIDAR scanner on top." width="1024" height="889"><figcaption>The final build on the VJTI ground, with the LIDAR on top and propeller guards on.</figcaption></figure>
+
 ## The Problem
 
-Caves, flooded streets and collapsed buildings are dangerous places to send people. Wheeled robots get stuck on rubble, mud and water. A drone flies over all three.
+Mines, caves, flooded streets and collapsed buildings are dangerous places to send people. Wheeled robots get stuck on rubble, mud and steep slopes. A drone flies over all of them.
 
 Every drone in the 2018 news stories we collected had one thing in common: a pilot. A pilot needs long training, and can only fly the drone while they can see it. That limit is called line of sight. Once a hill or a wall is in the way, the pilot loses control.
 
@@ -48,17 +50,46 @@ We asked one question: can a drone fly to a place on its own, with no pilot and 
 
 <div class="dr-two">
   <div><b>Outdoors</b><span>Fly a route of GPS points on its own, and come home when the job ends or something goes wrong.</span></div>
-  <div><b>Indoors</b><span>Find its way where GPS does not work, such as inside a building or a cave, using a camera.</span></div>
+  <div><b>Indoors</b><span>Work out where it is and map its surroundings where GPS does not work, such as inside a building or a mine.</span></div>
 </div>
+
+## System at a Glance
+
+The drone has a brain, senses, muscles and a link to the ground. Dots show which way data flows.
+
+<figure class="dr-fig" data-anim="glance">
+  <svg class="dr-svg" viewBox="0 0 680 360" role="img" aria-labelledby="glance-t">
+    <title id="glance-t">System diagram. A laptop and a radio transmitter on the ground link to the Pixhawk flight controller. The GPS and compass feed the Pixhawk. The LIDAR feeds the Raspberry Pi, which talks to the Pixhawk. The Pixhawk drives four speed controllers and motors.</title>
+    <rect class="paper" x="0" y="0" width="680" height="360" rx="12"/>
+    <path id="gl-l0" class="arrow" d="M170 80 C230 80 240 150 270 165"/>
+    <path id="gl-l1" class="arrow" d="M170 280 C230 280 240 210 270 195"/>
+    <path id="gl-l2" class="arrow" d="M340 92 V138"/>
+    <path id="gl-l3" class="arrow" d="M580 92 V128"/>
+    <path id="gl-l4" class="arrow" d="M500 165 H414"/>
+    <path id="gl-l5" class="arrow" d="M342 222 V262"/>
+    <g class="node"><rect x="20" y="46" width="150" height="68" rx="10"/><text x="95" y="76" text-anchor="middle">Laptop</text><text class="sm" x="95" y="96" text-anchor="middle">Mission Planner</text></g>
+    <g class="node"><rect x="20" y="246" width="150" height="68" rx="10"/><text x="95" y="276" text-anchor="middle">Radio transmitter</text><text class="sm" x="95" y="296" text-anchor="middle">Manual backup</text></g>
+    <g class="node"><rect x="270" y="24" width="140" height="68" rx="10"/><text x="340" y="54" text-anchor="middle">GPS and compass</text><text class="sm" x="340" y="74" text-anchor="middle">Senses: outdoors</text></g>
+    <g class="node"><rect x="510" y="24" width="140" height="68" rx="10"/><text x="580" y="54" text-anchor="middle">LIDAR</text><text class="sm" x="580" y="74" text-anchor="middle">Senses: indoors</text></g>
+    <g class="node on"><rect x="270" y="138" width="144" height="84" rx="10"/><text x="342" y="172" text-anchor="middle">Pixhawk</text><text class="sm" x="342" y="192" text-anchor="middle">Brain: flies the drone</text></g>
+    <g class="node"><rect x="500" y="128" width="160" height="74" rx="10"/><text x="580" y="160" text-anchor="middle">Raspberry Pi</text><text class="sm" x="580" y="180" text-anchor="middle">Brain: heavy computing</text></g>
+    <g class="node"><rect x="250" y="262" width="184" height="68" rx="10"/><text x="342" y="292" text-anchor="middle">4 speed controllers</text><text class="sm" x="342" y="312" text-anchor="middle">Muscles: 4 motors</text></g>
+    <text class="lbl" x="24" y="134">Telemetry, 433 MHz</text>
+    <text class="lbl" x="24" y="236">Radio, 2.4 GHz</text>
+    <text class="lbl" x="424" y="156">MAVLink</text>
+    <g id="gl-dots"></g>
+  </svg>
+  <figcaption>The Pixhawk flies the drone. The Raspberry Pi does the work that needs more computing power. <button type="button" class="dr-replay">Replay</button></figcaption>
+</figure>
 
 ## What We Built
 
-We bought each part and built the drone ourselves, then labelled every part for our review panel.
+We bought each part and built the drone ourselves. The first photo is from 2018, with a note on each part for our review panel.
 
 <div class="dr-gallery">
-  <figure class="dr-photo wide"><img src="/assets/img/drone/drone-labelled.jpg" alt="Our quadcopter in the lab, with a handwritten note on each part: GPS, Pixhawk flight controller, radio receiver, frame, battery, ESC, motor and propeller." loading="lazy" width="1003" height="552"><figcaption>Our drone, with each part labelled.</figcaption></figure>
-  <figure class="dr-photo"><img src="/assets/img/drone/drone-top.jpg" alt="Our quadcopter seen from above, next to its FlySky radio controller." loading="lazy" width="1200" height="675"><figcaption>From above, with the radio controller.</figcaption></figure>
-  <figure class="dr-photo"><img src="/assets/img/drone/drone-lab.jpg" alt="Our quadcopter on a desk in the VJTI Internet of Things lab." loading="lazy" width="800" height="545"><figcaption>In the VJTI Internet of Things lab.</figcaption></figure>
+  <figure class="dr-photo wide"><img src="/assets/img/drone/drone-labelled.jpg" alt="Our quadcopter in the lab in 2018, with a handwritten note on each part: GPS, Pixhawk flight controller, radio receiver, frame, battery, ESC, motor and propeller." loading="lazy" width="1003" height="552"><figcaption>The 2018 build, with each part labelled. The final report lists 1000 kV motors, and the final build adds a LIDAR.</figcaption></figure>
+  <figure class="dr-photo"><img src="/assets/img/drone/drone-field-2.jpg" alt="Our quadcopter standing on the ground with propeller guards, a GPS mast and an enclosure for the electronics." loading="lazy" width="900" height="900"><figcaption>The final build, ready to fly.</figcaption></figure>
+  <figure class="dr-photo"><img src="/assets/img/drone/drone-top.jpg" alt="Our quadcopter seen from above, next to its FlySky radio transmitter." loading="lazy" width="1200" height="675"><figcaption>From above, with the radio transmitter.</figcaption></figure>
 </div>
 
 ## Parts
@@ -71,7 +102,7 @@ Pick a part to see what it does and why we chose it.
       <rect class="paper" x="0" y="0" width="420" height="420" rx="12"/>
       <g data-part="frame" class="pt">
         <path class="arm" d="M110 110 L310 310 M310 110 L110 310"/>
-        <rect class="plate" x="160" y="160" width="100" height="100" rx="16"/>
+        <rect class="plate" x="155" y="155" width="110" height="110" rx="16"/>
       </g>
       <g data-part="gear" class="pt">
         <path class="gear" d="M150 270 Q130 300 120 330 M270 270 Q290 300 300 330 M150 150 Q130 120 120 90 M270 150 Q290 120 300 90"/>
@@ -92,13 +123,14 @@ Pick a part to see what it does and why we chose it.
         <rect class="box" x="140" y="275" width="22" height="12" rx="3" transform="rotate(-45 151 281)"/>
         <rect class="box" x="258" y="275" width="22" height="12" rx="3" transform="rotate(45 269 281)"/>
       </g>
-      <g data-part="battery" class="pt"><rect class="box" x="178" y="232" width="64" height="22" rx="4"/></g>
-      <g data-part="fc" class="pt"><rect class="box dark" x="186" y="186" width="48" height="40" rx="5"/></g>
-      <g data-part="gps" class="pt"><path class="mast" d="M210 186 V150"/><circle class="box" cx="210" cy="140" r="14"/></g>
-      <g data-part="rc" class="pt"><rect class="box" x="166" y="196" width="16" height="22" rx="3"/><path class="mast" d="M170 196 L160 176 M178 196 L182 174"/></g>
-      <g data-part="telemetry" class="pt"><rect class="box" x="238" y="196" width="16" height="22" rx="3"/><path class="mast" d="M246 196 V170"/></g>
-      <g data-part="pi" class="pt"><rect class="box green" x="176" y="164" width="30" height="18" rx="3"/></g>
-      <g data-part="camera" class="pt"><rect class="box green" x="214" y="166" width="14" height="14" rx="2"/><circle class="lens" cx="221" cy="173" r="3.5"/></g>
+      <g data-part="battery" class="pt"><rect class="box" x="176" y="238" width="68" height="20" rx="4"/></g>
+      <g data-part="power" class="pt"><rect class="box" x="162" y="214" width="22" height="16" rx="3"/></g>
+      <g data-part="fc" class="pt"><rect class="box dark" x="188" y="196" width="44" height="36" rx="5"/></g>
+      <g data-part="gps" class="pt"><path class="mast" d="M245 200 L280 150"/><circle class="box" cx="286" cy="142" r="13"/></g>
+      <g data-part="rc" class="pt"><rect class="box" x="236" y="214" width="16" height="20" rx="3"/><path class="mast" d="M240 234 L232 252 M248 234 L256 252"/></g>
+      <g data-part="telemetry" class="pt"><rect class="box" x="164" y="190" width="16" height="20" rx="3"/><path class="mast" d="M172 190 L160 168"/></g>
+      <g data-part="pi" class="pt"><rect class="box green" x="186" y="166" width="48" height="24" rx="3"/></g>
+      <g data-part="lidar" class="pt"><path class="mast" d="M210 155 V166"/><circle class="lidar" cx="210" cy="135" r="20"/><circle class="lens" cx="210" cy="135" r="6"/></g>
     </svg>
   </div>
   <div class="dr-parts-side">
@@ -115,6 +147,20 @@ Pick a part to see what it does and why we chose it.
 Our wiring diagram shows how the parts connect. The battery feeds a power module and a power distribution board. Four speed controllers then drive the four motors. Two of the propellers spin clockwise and two spin anticlockwise, so the drone does not spin on the spot.
 
 <figure class="dr-photo dr-diagram dr-solo"><img src="/assets/img/drone/wiring-diagram.png" alt="Our hardware wiring diagram: LiPo battery, XT60 connectors, power module, power distribution board, four ESCs and motors, Pixhawk flight controller, telemetry radio, RC receiver, GPS, buzzer, safety switch, and the ground station laptop and RC transmitter." loading="lazy" width="838" height="1113"><figcaption>Our hardware wiring diagram.</figcaption></figure>
+
+## From Parts to First Flight
+
+A drone that is wired correctly still cannot fly safely until its sensors are calibrated. These are the 8 steps we followed, in order.
+
+<div class="dr-build" data-anim="build">
+  <ol class="dr-track" aria-label="Build steps"></ol>
+  <div class="dr-build-card" aria-live="polite">
+    <p class="dr-build-n" id="dr-build-n">Step 1 of 8</p>
+    <h3 id="dr-build-t">Assemble</h3>
+    <p id="dr-build-d"></p>
+    <p class="dr-part-why" id="dr-build-w"></p>
+  </div>
+</div>
 
 ## Outdoor Navigation
 
@@ -149,73 +195,163 @@ A GPS waypoint is a point on the map given as latitude and longitude. We plan a 
     <figcaption>A mission of 5 waypoints, drawn for this page. <button type="button" class="dr-replay">Replay</button></figcaption>
   </figure>
   <ol class="dr-steps">
-    <li data-step="0"><b>Plan.</b> Click waypoints on the map in Mission Planner. A mission can hold as many waypoints as needed, anywhere in the world.</li>
-    <li data-step="1"><b>Upload.</b> The laptop sends the mission to the drone over telemetry.</li>
-    <li data-step="2"><b>Fly.</b> The flight controller reads the GPS and flies to each waypoint in turn, with no pilot.</li>
-    <li data-step="3"><b>Return home.</b> The drone flies back to where it took off.</li>
+    <li data-step="0"><b>Plan.</b> Click waypoints on the map in Mission Planner. Each waypoint has a height above the take-off point.</li>
+    <li data-step="1"><b>Upload.</b> The laptop writes the mission to the Pixhawk over telemetry. The Pixhawk stores it.</li>
+    <li data-step="2"><b>Fly.</b> The Pixhawk reads the GPS and flies to each waypoint in turn, with no pilot.</li>
+    <li data-step="3"><b>Return home.</b> The drone flies back to where it was armed and lands.</li>
   </ol>
+</div>
+
+ArduCopter, the autopilot software on the Pixhawk, has several flight modes. We used three of them to fly without a pilot.
+
+<div class="dr-tiles three">
+  <div><b>Return to Launch</b>Flies back to the point where the drone was armed. By default it climbs to 15 m first, to clear obstacles. We set 1 m for our low test flights.</div>
+  <div><b>Guided</b>Click any point on the live map and pick "Fly to Here". The drone flies there and hovers until it gets the next point.</div>
+  <div><b>Auto</b>Flies a mission of waypoints and commands stored on the Pixhawk. The pilot's sticks are ignored, except to turn the nose.</div>
+</div>
+
+We capped the speeds to keep the drone under control: 3.5 m/s across, 2 m/s climbing and 1.5 m/s descending. These two screens are from our own test flights on the VJTI ground.
+
+<div class="dr-gallery">
+  <figure class="dr-photo wide"><img src="/assets/img/drone/mp-guided.jpg" alt="Our Mission Planner screen during a Guided mode flight. The drone icon hovers over the ground near the home point, with its purple flight track. The status panel shows a 3D GPS fix, 15 satellites, and a low-battery warning with a red FAILSAFE banner." loading="lazy" width="1400" height="729"><figcaption>Guided mode, 30 March 2019. The drone had a 3D GPS fix from 15 satellites. The red banner shows the low-battery failsafe working: the battery had dropped to 10.82 V.</figcaption></figure>
+  <figure class="dr-photo wide"><img src="/assets/img/drone/mp-auto.jpg" alt="Our Mission Planner flight plan screen with a two-command mission: waypoint 1 at 1 m height, 4.7 m from home, then return to launch." loading="lazy" width="1400" height="731"><figcaption>Auto mode, 2 April 2019. A test mission: fly to waypoint 1, 4.7 m from home at 1 m height, then return to launch.</figcaption></figure>
 </div>
 
 The drone flies home on its own in four cases:
 
 <div class="dr-tiles four">
-  <div>The mission is complete.</div>
+  <div>The mission ends with a return command.</div>
   <div>The battery runs low.</div>
-  <div>Something goes wrong in flight.</div>
-  <div>The drone flies out of radio range.</div>
+  <div>The radio link drops. A failsafe on the throttle channel detects this.</div>
+  <div>The drone flies out of range.</div>
 </div>
 
 ## Indoor Navigation
 
-GPS cannot tell two corners of a room apart, and it does not work inside a building or a cave. Indoors, the drone has to work out where it is from what it sees.
+GPS cannot tell two corners of a room apart, and it does not work inside a building or a mine. Indoors, the drone has to work out where it is from what it senses.
 
-We added a companion computer: a small second computer on the drone that does heavy work the flight controller cannot. We chose a Raspberry Pi 3 Model B+ with a Raspberry Pi camera. The Pi talks to the flight controller through DroneKit, a Python library for reading a drone's state and sending it movement commands.
+We mounted a LIDAR on top: a sensor that spins a laser and measures the distance to everything around it. Ours is the RPLidar A2M8. It scans a full 360 degrees, takes up to 8,000 distance readings a second and reaches 12 m (8 m guaranteed).
+
+<figure class="dr-fig" data-anim="lidar">
+  <svg class="dr-svg" viewBox="0 0 680 360" role="img" aria-labelledby="lidar-t">
+    <title id="lidar-t">Top view of a room. A drone moves through it while a laser beam spins around it. Each point the beam hits is added to a map, and the map of the walls fills in.</title>
+    <rect class="paper" x="0" y="0" width="680" height="360" rx="12"/>
+    <path class="wall-ghost" d="M40 40 H420 V150 H640 V320 H40 Z M230 200 H320 V250 H230 Z M500 190 H580 V240 H500 Z"/>
+    <g id="lidar-map"></g>
+    <path id="lidar-path" class="trail thin" d="M90 280 L90 100 L250 90 L380 120 L450 260 L610 280"/>
+    <line id="lidar-beam" class="beam" x1="90" y1="280" x2="90" y2="280"/>
+    <circle id="lidar-bot" class="bot" cx="90" cy="280" r="8"/>
+    <text id="lidar-status" class="status" x="660" y="30" text-anchor="end">0 points mapped</text>
+    <text class="lbl" x="40" y="345">Faint lines: the real room. Dots: what the LIDAR has mapped. Line: the drone's estimated path.</text>
+  </svg>
+  <figcaption>The map fills in as the laser spins and the drone moves. <button type="button" class="dr-replay">Replay</button></figcaption>
+</figure>
+
+The map comes from Hector SLAM. SLAM stands for Simultaneous Localisation and Mapping: building a map of an unknown place and working out your position in it at the same time. Hector SLAM matches each new scan against the map built so far to work out how far the drone moved. It needs no wheel or motor data, which suits a drone, and it relies on the LIDAR's fast scans, 10 a second by default.
+
+The LIDAR plugs into the Raspberry Pi. The Pi runs ROS, the Robot Operating System: a set of open-source tools that lets programs on different machines share sensor data. The laptop has far more computing power than the Pi, so the Pi sends each scan over Wi-Fi and the laptop builds the map.
 
 <figure class="dr-fig" data-anim="pipe">
-  <svg class="dr-svg" viewBox="0 0 680 200" role="img" aria-labelledby="pipe-t">
-    <title id="pipe-t">Images flow from the Pi camera to the Raspberry Pi, which runs visual SLAM and sends commands through DroneKit to the Pixhawk flight controller, which drives the motors.</title>
-    <rect class="paper" x="0" y="0" width="680" height="200" rx="12"/>
-    <g class="node" data-n="0"><rect x="20" y="62" width="120" height="76" rx="10"/><text x="80" y="96" text-anchor="middle">Pi Camera</text><text class="sm" x="80" y="116" text-anchor="middle">Takes images</text></g>
-    <g class="node" data-n="1"><rect x="180" y="62" width="150" height="76" rx="10"/><text x="255" y="96" text-anchor="middle">Raspberry Pi</text><text class="sm" x="255" y="116" text-anchor="middle">OpenCV, visual SLAM</text></g>
-    <g class="node" data-n="2"><rect x="370" y="62" width="120" height="76" rx="10"/><text x="430" y="96" text-anchor="middle">DroneKit</text><text class="sm" x="430" y="116" text-anchor="middle">Sends commands</text></g>
-    <g class="node" data-n="3"><rect x="530" y="62" width="130" height="76" rx="10"/><text x="595" y="96" text-anchor="middle">Pixhawk</text><text class="sm" x="595" y="116" text-anchor="middle">Drives the motors</text></g>
-    <path class="arrow" d="M140 100 H176 M330 100 H366 M490 100 H526"/>
-    <circle id="pipe-dot" class="dot" cx="140" cy="100" r="7"/>
-    <text id="pipe-status" class="status" x="340" y="34" text-anchor="middle">Image captured</text>
+  <svg class="dr-svg" viewBox="0 0 680 270" role="img" aria-labelledby="pipe-t">
+    <title id="pipe-t">Data flow. The LIDAR sends scans to the Raspberry Pi over USB. The Pi shares them over a Wi-Fi ROS network with the laptop, which runs Hector SLAM. The Pi talks to the Pixhawk over a serial cable using MAVLink.</title>
+    <rect class="paper" x="0" y="0" width="680" height="270" rx="12"/>
+    <g class="node" data-n="0"><rect x="20" y="50" width="150" height="76" rx="10"/><text x="95" y="84" text-anchor="middle">LIDAR</text><text class="sm" x="95" y="104" text-anchor="middle">Scans the room</text></g>
+    <g class="node" data-n="1"><rect x="260" y="50" width="160" height="76" rx="10"/><text x="340" y="84" text-anchor="middle">Raspberry Pi</text><text class="sm" x="340" y="104" text-anchor="middle">ROS, rplidar_ros</text></g>
+    <g class="node" data-n="2"><rect x="510" y="50" width="150" height="76" rx="10"/><text x="585" y="84" text-anchor="middle">Laptop</text><text class="sm" x="585" y="104" text-anchor="middle">Hector SLAM, RViz</text></g>
+    <g class="node" data-n="3"><rect x="260" y="176" width="160" height="76" rx="10"/><text x="340" y="210" text-anchor="middle">Pixhawk</text><text class="sm" x="340" y="230" text-anchor="middle">Flies the drone</text></g>
+    <path class="arrow" d="M170 88 H256 M420 88 H506 M340 126 V172"/>
+    <text class="lbl" x="213" y="80" text-anchor="middle">USB</text>
+    <text class="lbl" x="463" y="80" text-anchor="middle">Wi-Fi, ROS</text>
+    <text class="lbl" x="350" y="154">MAVLink, 921,600 baud</text>
+    <circle id="pipe-dot" class="dot" cx="170" cy="88" r="7"/>
+    <text id="pipe-status" class="status" x="20" y="30">Scan taken</text>
   </svg>
-  <figcaption>How the drone turns what it sees into movement. <button type="button" class="dr-replay">Replay</button></figcaption>
+  <figcaption>Where each piece of indoor data goes. MAVLink is the message format drones use. MAVROS carries it into ROS. <button type="button" class="dr-replay">Replay</button></figcaption>
 </figure>
 
-The Pi runs visual SLAM, short for Simultaneous Localisation and Mapping. SLAM builds a map of an unknown room and works out where the drone sits in that map at the same time. We wrote it in Python with OpenCV, an open-source computer vision library.
+We tested the LIDAR and Hector SLAM live. These are our own screens.
 
-SLAM leans on an Extended Kalman Filter (EKF). An EKF predicts where the drone is now from where it was a moment ago, then corrects that guess with each new image. The loop below repeats for every frame.
+<div class="dr-gallery">
+  <figure class="dr-photo"><img src="/assets/img/drone/lidar-scan.jpg" alt="RViz showing a live 2D laser scan from our RPLidar as red points outlining the walls around the sensor." loading="lazy" width="1129" height="607"><figcaption>A live laser scan from our LIDAR, shown in RViz, the ROS viewer.</figcaption></figure>
+  <figure class="dr-photo"><img src="/assets/img/drone/hector-map.jpg" alt="RViz showing a grey occupancy map with black walls built by Hector SLAM, the scanner's position as coloured axes and a green estimated path." loading="lazy" width="1128" height="814"><figcaption>A map built by Hector SLAM from our scans. The green line is the estimated path.</figcaption></figure>
+  <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/lidar-wiring.png" alt="Our wiring diagram: the Pixhawk's TELEM2 port wired to the Raspberry Pi 3B+ serial pins, and the RPLidar A2 connected to the Pi over micro USB." loading="lazy" width="718" height="761"><figcaption>Our wiring for the Pixhawk, Raspberry Pi and LIDAR.</figcaption></figure>
+  <figure class="dr-photo"><img src="/assets/img/drone/rplidar-terminal.png" alt="A terminal on our Raspberry Pi showing the RPLidar node starting under ROS Kinetic, reporting health status 0 and a 12 m maximum distance." loading="lazy" width="690" height="409"><figcaption>The LIDAR starting on our Pi under ROS.</figcaption></figure>
+</div>
 
-<figure class="dr-fig" data-anim="slam">
-  <svg class="dr-svg" viewBox="-14 0 694 320" role="img" aria-labelledby="slam-t">
-    <title id="slam-t">The SLAM loop: feature extraction, data association, EKF prediction, EKF update, mapping and feature update. On the right, a map of a room fills in as the drone moves and its position estimate gets tighter.</title>
-    <rect class="paper" x="-14" y="0" width="694" height="320" rx="12"/>
-    <circle class="ring" cx="165" cy="160" r="105"/>
-    <g class="step" data-s="0"><rect x="105" y="22" width="120" height="34" rx="17"/><text x="165" y="44" text-anchor="middle">Feature extraction</text></g>
-    <g class="step" data-s="1"><rect x="225" y="88" width="104" height="34" rx="17"/><text x="277" y="110" text-anchor="middle">Data association</text></g>
-    <g class="step" data-s="2"><rect x="225" y="198" width="104" height="34" rx="17"/><text x="277" y="220" text-anchor="middle">EKF prediction</text></g>
-    <g class="step" data-s="3"><rect x="113" y="264" width="104" height="34" rx="17"/><text x="165" y="286" text-anchor="middle">EKF update</text></g>
-    <g class="step" data-s="4"><rect x="2" y="198" width="104" height="34" rx="17"/><text x="54" y="220" text-anchor="middle">Mapping</text></g>
-    <g class="step" data-s="5"><rect x="2" y="88" width="104" height="34" rx="17"/><text x="54" y="110" text-anchor="middle">Feature update</text></g>
-    <text class="sm" x="165" y="156" text-anchor="middle">Repeats for</text>
-    <text class="sm" x="165" y="174" text-anchor="middle">every image</text>
-    <rect class="room" x="380" y="30" width="270" height="260" rx="6"/>
-    <g id="slam-feats"></g>
-    <path id="slam-path" class="trail" d="M420 260 L420 160 L500 90 L600 90 L610 200 L520 250"/>
-    <ellipse id="slam-ell" class="ell" cx="420" cy="260" rx="30" ry="22"/>
-    <circle id="slam-bot" class="bot" cx="420" cy="260" r="7"/>
-    <text class="lbl" x="515" y="310" text-anchor="middle">Map of the room, built as the drone moves</text>
-  </svg>
-  <figcaption>The loop on the left runs for every image. Dots are features the camera has mapped, such as corners and edges. The ring around the drone is how unsure it is of its position. <button type="button" class="dr-replay">Replay</button></figcaption>
-</figure>
+## How Our Thinking Changed
+
+Our 2018 plan used a single camera for indoor navigation. By 2019 we had moved to a LIDAR.
+
+<div class="dr-table-wrap">
+<table class="dr-table">
+  <thead><tr><th></th><th>2018 plan</th><th>2019 build</th></tr></thead>
+  <tbody>
+    <tr><td>Sensor</td><td>One Raspberry Pi camera</td><td>RPLidar A2M8, a 360-degree LIDAR</td></tr>
+    <tr><td>Method</td><td>Visual SLAM with an Extended Kalman Filter, in Python and OpenCV</td><td>Hector SLAM on ROS Kinetic</td></tr>
+    <tr><td>Where it runs</td><td>All on the Pi</td><td>The Pi collects scans. The laptop builds the map.</td></tr>
+  </tbody>
+</table>
+</div>
+
+We changed for three reasons, all from our literature review:
+
+- **Computing load.** Visual SLAM needs far more processing than a Pi can give in real time. A LIDAR gives distances directly.
+- **Scale.** EKF SLAM slows down as the map grows: its work rises with the square of the number of landmarks.
+- **Accuracy.** Hector SLAM locates the sensor quickly and accurately because the LIDAR updates so often.
 
 <div class="dr-gallery two">
-  <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/companion-diagram.png" alt="Our diagram: the Raspberry Pi 3 Model B+ wired to the Pixhawk's TELEM2 port, running MAVProxy and DroneKit, with a telemetry link to a ground station laptop running ArduPilot and a network link to a second ground station running MAVProxy." loading="lazy" width="786" height="596"><figcaption>Our companion computer setup.</figcaption></figure>
-  <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/slam-diagram.png" alt="Our diagram of the visual SLAM loop: Pi Camera, feature extraction, data association, EKF prediction, EKF update, mapping and feature update." loading="lazy" width="493" height="423"><figcaption>Our visual SLAM loop.</figcaption></figure>
+  <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/companion-diagram.png" alt="Our 2018 diagram: the Raspberry Pi 3 Model B+ wired to the Pixhawk's TELEM2 port, running MAVProxy and DroneKit, with a telemetry link to a ground station laptop and a network link to a second ground station." loading="lazy" width="786" height="596"><figcaption>The 2018 companion computer plan.</figcaption></figure>
+  <figure class="dr-photo dr-diagram"><img src="/assets/img/drone/slam-diagram.png" alt="Our 2018 diagram of the camera-based SLAM loop: Pi Camera, feature extraction, data association, EKF prediction, EKF update, mapping and feature update." loading="lazy" width="493" height="423"><figcaption>The 2018 camera-based SLAM loop.</figcaption></figure>
+</div>
+
+## Simulation
+
+Crashing a real drone costs parts and time. We tested indoor autonomous flight first in Gazebo, a 3D robot simulator, with no GPS. A laptop played the companion computer's role, sending commands to the autopilot in Guided mode through MAVROS.
+
+<div class="dr-flow" data-anim="sim">
+  <figure class="dr-fig">
+    <svg class="dr-svg" viewBox="0 0 400 360" role="img" aria-labelledby="sim-t">
+      <title id="sim-t">Top view of the simulation. A drone takes off, flies a 3 metre by 3 metre square, and lands where it started.</title>
+      <rect class="paper" x="0" y="0" width="400" height="360" rx="12"/>
+      <path class="grid" d="M50 30 V320 M120 30 V320 M190 30 V320 M260 30 V320 M330 30 V320 M50 30 H350 M50 100 H350 M50 170 H350 M50 240 H350 M50 310 H350"/>
+      <path class="route" d="M85 275 H295 V65 H85 Z"/>
+      <path id="sim-trail" class="trail" d="M85 275 H295 V65 H85 Z"/>
+      <g id="sim-drone" class="drone" transform="translate(85 275)">
+        <path d="M-14 -14 L14 14 M-14 14 L14 -14"/>
+        <rect x="-6" y="-6" width="12" height="12" rx="3"/>
+        <circle class="prop" cx="-14" cy="-14" r="7"/><circle class="prop" cx="14" cy="-14" r="7"/>
+        <circle class="prop" cx="-14" cy="14" r="7"/><circle class="prop" cx="14" cy="14" r="7"/>
+      </g>
+      <text class="lbl" x="200" y="345" text-anchor="middle">Square: 3 m by 3 m</text>
+    </svg>
+    <figcaption>The simulated test, drawn for this page. <button type="button" class="dr-replay">Replay</button></figcaption>
+  </figure>
+  <ol class="dr-steps">
+    <li><b>Start.</b> Launch the drone in an empty Gazebo world.</li>
+    <li><b>Connect.</b> Check the MAVROS link to the autopilot.</li>
+    <li><b>Map.</b> Start SLAM, with no GPS.</li>
+    <li><b>Take off.</b> Send the take-off command.</li>
+    <li><b>Fly the square.</b> Send the 4 corners of a 3 m by 3 m square.</li>
+    <li><b>Land.</b> Return to the start and land.</li>
+  </ol>
+</div>
+
+We also studied reinforcement learning as a next step: a method where a program learns what to do by trial and error, guided by rewards. The report covers the method and its open problems. It does not report a trained model.
+
+## Software Stack
+
+<div class="dr-tiles stack">
+  <div><b>ArduCopter 3.6.7</b>Open-source autopilot for multirotors, on the Pixhawk.</div>
+  <div><b>Mission Planner</b>Ground station: set-up, calibration, missions and live data.</div>
+  <div><b>MAVLink</b>The message format between drone, Pi and ground station.</div>
+  <div><b>MAVProxy</b>A command-line ground station, used to test the Pi to Pixhawk link.</div>
+  <div><b>MAVROS</b>Carries MAVLink messages into ROS.</div>
+  <div><b>ROS Kinetic</b>Shares sensor data between the Pi and the laptop.</div>
+  <div><b>Ubuntu 16.04</b>The operating system for ROS on the laptop.</div>
+  <div><b>Hector SLAM</b>Builds the indoor map from LIDAR scans.</div>
+  <div><b>RViz</b>Shows scans and maps on the laptop.</div>
+  <div><b>Gazebo</b>3D simulator for indoor flight tests.</div>
+  <div><b>Python</b>Scripts on the Pi and the laptop.</div>
 </div>
 
 ## Design Choices
@@ -225,9 +361,10 @@ SLAM leans on an Extended Kalman Filter (EKF). An EKF predicts where the drone i
   <thead><tr><th>Decision</th><th>What we chose</th><th>Why</th></tr></thead>
   <tbody>
     <tr><td>How many rotors</td><td>4 (a quadcopter)</td><td>Compared with 6 or 8 rotors: faster response, less power, less weight, and simpler to build and steer.</td></tr>
-    <tr><td>Companion computer</td><td>Raspberry Pi 3 Model B+</td><td>Small enough to carry, enough computing power for vision, and cheap.</td></tr>
-    <tr><td>Camera</td><td>One Raspberry Pi camera</td><td>We compared it with depth cameras such as the Microsoft Kinect and Intel RealSense. The Pi camera costs less. More SLAM methods are published for a single camera. Its low resolution keeps the computing load small enough for the Pi.</td></tr>
+    <tr><td>Indoor sensor</td><td>A 360-degree LIDAR</td><td>Distances come straight from the sensor, so the Pi has less to compute. Hector SLAM works well with its fast scans.</td></tr>
+    <tr><td>Who builds the map</td><td>The laptop</td><td>The laptop has more computing power. ROS lets the Pi share scans with it over Wi-Fi.</td></tr>
     <tr><td>Radio links</td><td>Radio control and telemetry</td><td>Radio control is manual and telemetry is automatic. With two links, one is always a backup.</td></tr>
+    <tr><td>Testing</td><td>Simulate before flying</td><td>Gazebo let us test indoor flight without risking the real drone.</td></tr>
     <tr><td>Build or buy</td><td>Build from parts</td><td>Labs abroad ran SLAM on commercial drones such as the Parrot Bebop. In 2018 those drones were not sold in India. They could not be reprogrammed, and their parts were hard to replace or upgrade. Every part of ours can be swapped for a cheaper or better one.</td></tr>
   </tbody>
 </table>
@@ -238,20 +375,20 @@ SLAM leans on an Extended Kalman Filter (EKF). An EKF predicts where the drone i
 The same drone can carry different payloads or software for different jobs.
 
 <div class="dr-tiles">
+  <div><b>Mines and heritage sites</b>Map a mine to check its structure, or survey an archaeological site.</div>
   <div><b>Farming</b>Fit a sprayer to spread seeds, water or fertiliser.</div>
   <div><b>Defence</b>Fit a camera to watch borders and unexplored areas.</div>
-  <div><b>Disaster response</b>Add a human detection program to find people in floods or rubble.</div>
-  <div><b>Medical transport</b>Carry blood or organs between hospitals and blood banks.</div>
-  <div><b>Heritage</b>Survey monuments and tall structures for archaeologists.</div>
-  <div><b>Delivery</b>Carry food, packages and supplies to a door.</div>
+  <div><b>Disaster response</b>Find people in floods or rubble, and drop relief supplies.</div>
+  <div><b>Medical supplies</b>Carry blood and medicine to places that are hard to reach.</div>
+  <div><b>Delivery</b>Carry packets and parcels for logistics and postal services.</div>
 </div>
 
 ## Team
 
-- Dipti Kulkarni, Harsh Kokane and Tejas Panchbhai, B.Tech Electronics Engineering, VJTI Mumbai.
-- Guide: Dr R. D. Daruwala, Professor, Department of Electronics Engineering.
-- Lab support: Dr Rizwan Ansari and the Internet of Things Lab team.
+- Aditi Sharma, Dipti Kulkarni, Harsh Kokane, Ruhi Dongre and Tejas Panchbhai, B.Tech Electronics Engineering, VJTI Mumbai, 2015 to 2019.
+- Guides: Dr R. D. Daruwala and Dr R. A. Ansari, Department of Electronics Engineering.
+- Lab: the VJTI Internet of Things Lab.
 - I secured INR 1L+ of project and research funding, working with 4 institute departments.
-- We presented the project at the Vidnyan Sanshodhan Puraskar Spardha 2018, a science research competition run by the Marathi Vidnyan Parishad, Mumbai.
+- Dipti, Harsh and Tejas presented the 2018 version at the Vidnyan Sanshodhan Puraskar Spardha 2018, a science research competition run by the Marathi Vidnyan Parishad, Mumbai.
 
 <script defer src="{{ '/assets/js/drone-demo.js' | relative_url | bust_file_cache }}"></script>
