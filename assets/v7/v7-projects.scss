@@ -377,3 +377,542 @@ html[data-theme="dark"] {
 .theme-dark .cc-range {
   accent-color: #8fd0dc;
 }
+
+// Autonomous quadcopter
+.dr-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 28px;
+}
+.dr-facts > div,
+.dr-two > div,
+.dr-tiles > div {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ocean-glass);
+  border: 1px solid var(--ocean-border);
+}
+.dr-facts b {
+  display: block;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--global-theme-color);
+  line-height: 1.2;
+}
+.dr-facts span,
+.dr-two span {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--global-text-color-light);
+  margin-top: 4px;
+}
+.dr-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+.dr-two b {
+  font-size: 17px;
+}
+.dr-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 12px 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dr-tiles.four {
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.dr-tiles b {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: var(--global-theme-color);
+}
+.dr-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0 8px;
+}
+.dr-gallery .wide {
+  grid-column: 1 / -1;
+}
+.dr-photo {
+  margin: 0;
+}
+.dr-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--ocean-border);
+}
+.dr-photo figcaption,
+.dr-fig figcaption {
+  font-size: 14px;
+  color: var(--global-text-color-light);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.dr-diagram img {
+  background: #fff;
+  padding: 10px;
+  box-sizing: border-box;
+}
+.dr-solo {
+  max-width: 560px;
+  margin: 14px auto 8px;
+}
+.dr-fig {
+  margin: 16px 0 10px;
+}
+.dr-replay {
+  margin-left: 6px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--ocean-border);
+  background: var(--ocean-glass);
+  color: var(--global-theme-color);
+  cursor: pointer;
+}
+
+// Diagrams draw from these colours, so every site mode stays readable
+.dr-svg {
+  --paper: #f3fafa;
+  --ink: #0b2434;
+  --muted: #5a6d76;
+  --line: #c9dfe2;
+  --accent: #1f9fa3;
+  --accent-soft: rgba(47, 181, 181, 0.18);
+  --warn: #d4553f;
+  --good: #1f8a5b;
+  --hl: #e0a81e;
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+html[data-theme="dark"] .dr-svg {
+  --paper: #10293a;
+  --ink: #e3eef1;
+  --muted: #9fb3bb;
+  --line: #2b4a5c;
+  --accent: #5fd0d3;
+  --accent-soft: rgba(95, 208, 211, 0.18);
+  --warn: #ff8a73;
+  --good: #5fd39a;
+}
+html.matrix .dr-svg {
+  --paper: rgba(0, 18, 6, 0.9);
+  --ink: #00ff41;
+  --muted: #3fbf5f;
+  --line: #0f5a22;
+  --accent: #00ff41;
+  --accent-soft: rgba(0, 255, 65, 0.15);
+  --warn: #ff5a5a;
+  --good: #00ff41;
+  --hl: #b6ffc8;
+  font-family: "B612 Mono", "Courier New", monospace;
+}
+.dr-svg .paper {
+  fill: var(--paper);
+  stroke: var(--line);
+}
+.dr-svg text {
+  fill: var(--ink);
+  font-size: 14px;
+}
+.dr-svg .sm,
+.dr-svg .lbl {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.dr-svg .status {
+  font-size: 15px;
+  font-weight: 600;
+  fill: var(--accent);
+}
+.dr-svg .status.ok {
+  fill: var(--good);
+}
+.dr-svg .status.bad {
+  fill: var(--warn);
+}
+.dr-svg .ink {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.dr-svg .ground {
+  fill: var(--line);
+}
+.dr-svg .hill {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.dr-svg .sight {
+  stroke: var(--good);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+.dr-svg .sight.lost {
+  stroke: var(--warn);
+}
+.dr-svg .drone path {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dr-svg .drone rect {
+  fill: var(--ink);
+}
+.dr-svg .drone .prop {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+// map
+.dr-svg .water {
+  fill: var(--accent-soft);
+}
+.dr-svg .park {
+  fill: rgba(31, 138, 91, 0.12);
+}
+.dr-svg .road {
+  stroke: var(--line);
+  stroke-width: 10;
+  fill: none;
+}
+.dr-svg .route {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  opacity: 0.6;
+}
+.dr-svg .trail {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dr-svg .home {
+  fill: var(--hl);
+}
+.dr-svg .pinlbl {
+  font-weight: 700;
+  fill: #0b2434;
+}
+.dr-svg .wp circle {
+  fill: var(--paper);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.dr-svg .wp text {
+  font-weight: 700;
+  font-size: 13px;
+}
+.dr-svg .wp {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.dr-svg .wp.on {
+  opacity: 1;
+}
+.dr-svg .box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.dr-svg .ink-line {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.dr-svg .pulse {
+  fill: var(--hl);
+  opacity: 0;
+}
+.dr-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.dr-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: s;
+}
+.dr-steps li {
+  position: relative;
+  padding: 10px 12px 10px 44px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  line-height: 1.5;
+  counter-increment: s;
+  transition:
+    background 0.3s,
+    border-color 0.3s;
+}
+.dr-steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1.5px solid var(--global-theme-color);
+  color: var(--global-theme-color);
+}
+.dr-steps li.on {
+  background: var(--ocean-glass);
+  border-color: var(--ocean-border);
+}
+.dr-steps li.on::before,
+.dr-steps li.done::before {
+  background: var(--global-theme-color);
+  color: #fff;
+}
+// pipeline
+.dr-svg .node rect {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 2;
+  transition:
+    stroke 0.25s,
+    fill 0.25s;
+}
+.dr-svg .node text {
+  font-weight: 600;
+}
+.dr-svg .node .sm {
+  font-weight: 400;
+}
+.dr-svg .node.on rect {
+  stroke: var(--accent);
+  fill: var(--accent-soft);
+  stroke-width: 3;
+}
+.dr-svg .arrow {
+  stroke: var(--muted);
+  stroke-width: 2;
+  fill: none;
+}
+.dr-svg .dot {
+  fill: var(--hl);
+  opacity: 0;
+}
+// slam
+.dr-svg .ring {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-dasharray: 6 6;
+}
+.dr-svg .step rect {
+  fill: var(--paper);
+  stroke: var(--line);
+  stroke-width: 2;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+.dr-svg .step text {
+  font-size: 12px;
+  font-weight: 600;
+}
+.dr-svg .step.on rect {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+.dr-svg .step.on text {
+  fill: var(--paper);
+}
+.dr-svg .room {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.dr-svg .feat {
+  fill: var(--hl);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.dr-svg .feat.on {
+  opacity: 1;
+}
+.dr-svg .ell {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.dr-svg .bot {
+  fill: var(--ink);
+}
+// parts explorer
+.dr-parts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 12px 0 18px;
+}
+.dr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dr-chips .md-chip {
+  font-size: 13px;
+  padding: 5px 10px;
+}
+.dr-part-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--ocean-glass);
+  border: 1px solid var(--ocean-border);
+  min-height: 190px;
+}
+.dr-part-card h3 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.dr-part-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.dr-part-spec {
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+.dr-part-why {
+  color: var(--global-text-color-light);
+}
+.dr-svg .pt {
+  cursor: pointer;
+  transition: opacity 0.25s;
+}
+.dr-parts.picking .dr-svg .pt {
+  opacity: 0.35;
+}
+.dr-parts.picking .dr-svg .pt.on {
+  opacity: 1;
+}
+.dr-svg .pt.on .box,
+.dr-svg .pt.on .motor,
+.dr-svg .pt.on .plate,
+.dr-svg .pt.on .propd {
+  stroke: var(--hl);
+  stroke-width: 4;
+}
+.dr-svg .pt.on .arm,
+.dr-svg .pt.on .gear,
+.dr-svg .pt.on .mast {
+  stroke: var(--hl);
+}
+.dr-svg .arm {
+  stroke: var(--ink);
+  stroke-width: 14;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.dr-svg .plate {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.dr-svg .gear {
+  stroke: var(--muted);
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 2 8;
+}
+.dr-svg .motor {
+  fill: #c98a3c;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.dr-svg .propd {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.dr-svg .box.dark {
+  fill: var(--ink);
+}
+.dr-svg .box.green {
+  fill: #2e8b57;
+}
+.dr-svg .lens {
+  fill: var(--ink);
+}
+.dr-svg .mast {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+// table
+.dr-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.dr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.dr-table th,
+.dr-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ocean-line);
+}
+.dr-table th {
+  font-weight: 600;
+  color: var(--global-theme-color);
+}
+.dr-table td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .dr-flow,
+  .dr-parts,
+  .dr-two,
+  .dr-gallery {
+    grid-template-columns: 1fr;
+  }
+  .dr-table td:first-child {
+    white-space: normal;
+  }
+}
+html.matrix .dr-svg .step text {
+  font-size: 10.5px;
+}
